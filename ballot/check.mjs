@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import {randomUUID} from 'node:crypto';
-import {play,expire} from './api.mjs';
+import {play,stats,expire} from './api.mjs';
+import worker from './worker.mjs';
 const sql=new DatabaseSync(':memory:');
 sql.exec(readFileSync(new URL('schema.sql',import.meta.url),'utf8'));
 const db={prepare(q){const s=sql.prepare(q);return {bind(...a){return {first:()=>s.get(...a),run:()=>s.run(...a)}}}}};
@@ -16,6 +17,7 @@ const send=(body,{origin=new URL(base).origin,path='/api/round'}={})=>play(new R
 const ids=trio.map(t=>t.id);
 const round={ids,favorite:ids[2],guesses:['agy','codex','claude']};
 
+assert.equal((await (await stats(db)).json()).plays,null,'empty counts stay hidden');
 const first=await (await send(round)).json();
 assert.deepEqual(first.arms,['agy','claude','codex']);
 assert.deepEqual(first.limited,[false,false,true]);
@@ -23,6 +25,14 @@ assert.equal(first.crowd,null,'small tallies stay hidden');
 for(let i=0;i<5;i++)await send(round);
 const later=await (await send(round)).json();
 assert.equal(later.crowd.plays,7);assert.equal(later.crowd.same,100);assert.equal(later.crowd.correct,'1.0');
+const live=await (await stats(db)).json();
+assert.equal(live.plays,7);assert.equal(live.today,7);assert.equal(live.correct,'1.0');
+const seen=[],wenv={ASSETS:{fetch:r=>{seen.push(new URL(r.url).pathname);return new Response('ok')}},DB:db};
+assert.equal((await worker.fetch(new Request('https://x.example/agent-bakeoff'),wenv)).headers.get('Location'),'https://x.example/agent-bakeoff/');
+for(const u of ['/agent-bakeoff/site.css','/site.css','/agent-bakeoff/'])await worker.fetch(new Request('https://x.example'+u),wenv);
+assert.deepEqual(seen,['/site.css','/site.css','/'],'forwarded paths reach the same assets');
+assert.equal((await (await worker.fetch(new Request('https://x.example/agent-bakeoff/api/stats'),wenv)).json()).plays,7);
+assert.equal((await worker.fetch(new Request('https://x.example/agent-bakeoff/api/round',{method:'POST'}),wenv)).status,503,'no secrets, no reveal');
 assert.equal((await send(round,{origin:'https://elsewhere.example'})).status,403);
 assert.equal((await send(round,{path:'/api/ticket'})).status,404);
 assert.equal((await send({...round,ids:[ids[0],ids[1],other.id]})).status,400,'mixed briefs are not a lineup');
@@ -35,4 +45,4 @@ assert.deepEqual(Object.keys(sql.prepare('SELECT * FROM plays').get()).sort(),['
 sql.exec("UPDATE issue_limit SET bucket='0-old'");
 await expire(db);
 assert.equal(sql.prepare('SELECT count(*) AS n FROM issue_limit').get().n,0);
-console.log('Passed reveal, crowd threshold, origin, route, lineup validation, rate cap, stored fields and cleanup checks.');
+console.log('Passed reveal, crowd threshold, origin, route, lineup validation, rate cap, stored fields, live counts, Worker routing and cleanup checks.');

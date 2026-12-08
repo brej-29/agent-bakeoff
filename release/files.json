@@ -10,6 +10,7 @@
   "ballot/check.mjs",
   "ballot/schema.sql",
   "ballot/worker.mjs",
+  "deploy/README.md",
   "release/README.md",
   "release/files.json",
   "release/gate.mjs",
@@ -87,5 +88,6 @@
   "site/index.html",
   "site/serve.mjs",
   "site/share.png",
-  "site/site.css"
+  "site/site.css",
+  "wrangler.jsonc"
 ]

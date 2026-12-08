@@ -4,7 +4,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {randomBytes} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
-import {play,expire} from '../ballot/api.mjs';
+import {play,stats,expire} from '../ballot/api.mjs';
 // Local preview of the static site plus the optional practice service. BASE_PATH=/agent-bakeoff/ mimics a subpath host.
 const root=fileURLToPath(new URL('../',import.meta.url));
 const work=path.join(root,'.local');
@@ -31,6 +31,7 @@ http.createServer(async(req,res)=>{
   const url=new URL(req.url,'http://'+req.headers.host);
   if(!url.pathname.startsWith(base)){res.writeHead(302,{Location:base}).end();return}
   const name=decodeURIComponent(url.pathname.slice(base.length))||'index.html';
+  if(name==='api/stats'&&api&&req.method==='GET'){const r=await stats(db);res.writeHead(r.status,Object.fromEntries(r.headers));res.end(await r.text());return}
   if(name==='api/round'&&api){
    let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>600){res.writeHead(413).end();return}}
    const request=new Request(url,{method:req.method,headers:req.headers,...(req.method==='POST'?{body:raw}:{})});

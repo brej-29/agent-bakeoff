@@ -25,7 +25,7 @@ The site serves selected HTML, CSS, JavaScript and textual vector files from eac
 All site paths are relative, so the same files work at a domain root or under a subpath such as `/agent-bakeoff/`.
 
 - **Static host (GitHub Pages or Cloudflare Pages).** Run `node release/site-assets.mjs CANDIDATE_NAME`. Publish the resulting `-web` directory as is. It includes `.nojekyll` and the static answer key.
-- **Cloudflare Worker.** Run `node release/site-assets.mjs CANDIDATE_NAME --worker`. The `-worker` directory omits the answer key. Use it as the ASSETS binding with ballot/worker.mjs as the entry, set up as in [the ballot notes](../ballot/README.md).
+- **Cloudflare Worker.** Run `node release/site-assets.mjs CANDIDATE_NAME --worker`. It writes `dist/worker`, which omits the answer key and is the folder [wrangler.jsonc](../wrangler.jsonc) deploys. Steps, including the portfolio forwarder, are in [the deploy notes](../deploy/README.md).
 - **Under brejesh.is-a.dev/agent-bakeoff.** That domain points at the owner's Cloudflare Pages portfolio project. Either copy the `-web` directory into the portfolio's output as `agent-bakeoff/`, or deploy this site as its own Pages project or Worker and add a small Pages Function to the portfolio at `functions/agent-bakeoff/[[path]].js` that forwards `/agent-bakeoff/*` to it. The page calls `api/round` relative to itself, so the forwarded path reaches the Worker unchanged.
 
 Keep the project root, SQLite files, operator scripts and private catalog outside static hosting. The social card URL in index.html assumes https://brejesh.is-a.dev/agent-bakeoff/; change it if the origin changes. Verify the final hosted file list and bytes against the reviewed candidate before any transfer.

@@ -1,0 +1,14 @@
+// The Agent Bakeoff as its own Cloudflare Worker: static site, reveal route and live counts.
+// Steps are in deploy/README.md. Nothing here is a secret; secrets are set with wrangler secret put.
+{
+  "name": "agent-bakeoff",
+  "main": "ballot/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "binding": "ASSETS", "directory": "dist/worker" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "agent-bakeoff", "database_id": "PASTE_THE_ID_FROM_D1_CREATE" }
+  ],
+  "triggers": { "crons": ["17 3 * * *"] },
+  "observability": { "enabled": false }
+}

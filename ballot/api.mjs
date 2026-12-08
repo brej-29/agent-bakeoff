@@ -32,6 +32,12 @@ export async function play(request,{db,catalog,key,client}){
  const crowd=tally.plays>=5?{plays:tally.plays,same:Math.round(100*tally.same/tally.plays),correct:Number(tally.correct).toFixed(1)}:null;
  return reply({mode:'practice',arms:builds.map(b=>b.arm),limited:builds.map(b=>!!b.limited),crowd});
 }
+// Aggregate counts for the live line on the page. Shown only from five rounds up, cached for a minute.
+export async function stats(db){
+ const t=await db.prepare("SELECT count(*) AS plays, coalesce(sum(day=?),0) AS today, avg(correct) AS correct FROM plays").bind(Math.floor(Date.now()/86400000)).first();
+ const data=t.plays>=5?{plays:t.plays,today:t.today,correct:Number(t.correct).toFixed(1)}:{plays:null};
+ return Response.json(data,{headers:{...headers,"Cache-Control":"public, max-age=60"}});
+}
 export async function expire(db){
  await db.prepare('DELETE FROM issue_limit WHERE bucket < ?').bind(String(Math.floor(Date.now()/86400000)-1)+'-').run();
 }

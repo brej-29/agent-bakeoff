@@ -53,11 +53,15 @@ function wire(scope,i){
  scope.querySelector('.pin').onclick=()=>{if(round.revealed)return;round.ribbon=i;sync(i)};
  for(const input of scope.querySelectorAll('.tags input'))input.onchange=()=>{if(!round.revealed)tag(i,input.value)};
 }
+// Each AI built one entry, so a repeated name moves and the last open entry fills itself. Say so out loud.
 function tag(i,arm){
+ const moved=round.tags.findIndex((t,j)=>j!==i&&t===arm);
  round.tags=round.tags.map((t,j)=>j===i?arm:t===arm?null:t);
  const open=round.tags.flatMap((t,j)=>t?[]:[j]);
- if(open.length===1)round.tags[open[0]]=arms.find(a=>!round.tags.includes(a));
+ let note=moved>=0?"Entry "+(moved+1)+" lost "+names[arm]+", since each AI built one entry. ":"";
+ if(open.length===1){const a=arms.find(a=>!round.tags.includes(a));round.tags[open[0]]=a;note=(open[0]===moved?"":note)+"Entry "+(open[0]+1)+" is now "+names[a]+", the one left. "}
  sync();
+ if(note)$('progress').textContent=note+$('progress').textContent;
 }
 // One function paints every control from state, in the lineup and in the viewer.
 function sync(pinned){
@@ -254,3 +258,20 @@ try{
  $('brief-name').textContent='The lineup could not load';
  $('brief-job').textContent='Reload the page to try again. The scoreboard and story below still work.';
 }
+
+// Live counts from the Cloudflare service. Static hosts have no such route, so the line stays hidden there.
+let liveTimer;
+async function live(){
+ if(document.hidden)return;
+ try{
+  const r=await fetch('api/stats');
+  if(!r.ok||!r.headers.get('Content-Type')?.includes('application/json')){clearInterval(liveTimer);return}
+  const s=await r.json();
+  if(!s.plays)return;
+  const text=s.plays.toLocaleString('en')+' rounds played so far'+(s.today?', '+s.today.toLocaleString('en')+' today.':'.');
+  if($('live-text').textContent===text)return;
+  $('live-text').textContent=text;$('live-avg').textContent=' Players name '+s.correct+' of 3 builders a round on average.';$('live').hidden=false;
+  $('live').classList.remove('tick');void $('live').offsetWidth;$('live').classList.add('tick');
+ }catch{}
+}
+live();liveTimer=setInterval(live,60000);

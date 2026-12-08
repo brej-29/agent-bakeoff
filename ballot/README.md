@@ -4,6 +4,7 @@ The game works on any static host. This optional service does two things when it
 
 - It keeps the answer key on the server. The page asks `api/round` for the builders only after a visitor locks in a favourite and three guesses.
 - It shows anonymous crowd tallies for a lineup, such as how many players pinned the same favourite, once at least five rounds have been played on it.
+- It feeds the live line under the intro (`api/stats`): rounds played in total and today, and the average number of builders named. It appears from five rounds up and is cached for a minute.
 
 If `api/round` is missing or fails, the page falls back to the static key file. A Worker deployment leaves that file out, so the reveal then depends on the service.
 
@@ -23,8 +24,10 @@ Cloudflare Workers Free with D1 is enough. The owner supplies:
 - the static files from `node release/site-assets.mjs NAME --worker` as the `ASSETS` binding, with [worker.mjs](worker.mjs) as the entry
 - a daily cron trigger for cleanup
 
+[wrangler.jsonc](../wrangler.jsonc) declares all of this, and [the deploy notes](../deploy/README.md) give the commands.
+
 Keep provider request logging off and publish the retention settings with the deployment. [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) · [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/)
 
 ## Check
 
-`node ballot/check.mjs` exercises the reveal, the crowd threshold, origin and route checks, lineup validation, the rate cap, the stored fields and cleanup against an in-memory SQLite database.
+`node ballot/check.mjs` exercises the reveal, the crowd threshold, origin and route checks, lineup validation, the rate cap, the stored fields, the live counts, the Worker routing behind the forwarder and cleanup against an in-memory SQLite database.

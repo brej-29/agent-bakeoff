@@ -21,6 +21,17 @@
 <link rel="preload" href="fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<script>
+(function(){var d=document.documentElement,m=document.querySelector("meta[name=theme-color]");
+function set(t,save){d.dataset.theme=t;m.content=t==="dark"?"#121518":"#c9ced1";var b=document.getElementById("theme");if(b)b.setAttribute("aria-pressed",t==="dark");if(save)try{localStorage.setItem("theme",t)}catch(e){}}
+var t;try{t=localStorage.getItem("theme")}catch(e){}
+set(t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+document.addEventListener("DOMContentLoaded",function(){set(d.dataset.theme)});
+document.addEventListener("click",function(e){if(e.target.closest("#theme"))set(d.dataset.theme==="dark"?"light":"dark",true);
+var m=document.getElementById("menu"),n=document.getElementById("sections");if(!m)return;
+var open=e.target.closest("#menu")?m.getAttribute("aria-expanded")!=="true":false;
+if(open||e.target.closest("#menu")||e.target.closest("#sections a")){m.setAttribute("aria-expanded",open);n.classList.toggle("open",open)}});})();
+</script>
 <script type="module" src="game.js"></script>
 <script type="module" src="details.js"></script>
 </head>
@@ -28,14 +39,17 @@
 <a class="skip" href="#play">Skip to the game</a>
 <header class="top">
  <a class="mark" href="./"><span aria-hidden="true">AB</span>Agent Bakeoff</a>
- <nav aria-label="Sections"><a href="#play">Play</a><a href="#scoreboard">Scoreboard</a><a href="#contestants">The AIs</a><a href="#how">How it worked</a><a href="#details">Details</a></nav>
+ <div class="end"><button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="sections">Sections</button>
+ <nav aria-label="Sections" id="sections"><a href="#play">Play</a><a href="#scoreboard">Scoreboard</a><a href="#contestants">The AIs</a><a href="#how">How it worked</a><a href="#details">Details</a></nav>
+ <button type="button" class="theme" id="theme" aria-pressed="false"><span class="label">Dark mode</span></button></div>
 </header>
 
 <main>
 <section class="lineup" id="play" aria-labelledby="play-title">
  <div class="intro">
   <h1 id="play-title">Three AIs. One brief. You judge.</h1>
-  <p class="lede">Claude, Codex and Gemini were each given the same instructions and built the same app. Try all three, pin your ribbon on the best, then guess which AI made each one.</p>
+  <div class="ledecol"><p class="lede">Claude, Codex and Gemini were each given the same instructions and built the same app. Try all three, pin your ribbon on the best, then guess which AI made each one.</p>
+  <p class="live" id="live" hidden><span class="pulse" aria-hidden="true"></span><span><span id="live-text"></span><span id="live-avg" class="avg"></span></span></p></div>
  </div>
 
  <div class="brief" id="brief">
@@ -163,7 +177,7 @@
 </section>
 
 <section class="story fine" id="limits" aria-labelledby="limits-title">
- <h2 id="limits-title">The fine print</h2>
+ <div><h2 id="limits-title">The fine print</h2><p class="sectionlede">What these results can and cannot tell you.</p></div>
  <ul>
   <li>Three apps and three tries each is a small sample. These results describe these builds, not every possible task.</li>
   <li>Each AI is a bundle of model, coding tool and subscription. The results cannot separate them.</li>

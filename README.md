@@ -46,7 +46,7 @@ The page in [site/](site/) is a blind game. Each round shows the three builds of
 
 The builds run inside sandboxed frames with no network access. The export dropped binary assets from twelve builds, all by Codex (nine) and Claude (three festival timelines). Every missing font is restored from the same open-source family the build requested, using unmodified [Fontsource](https://fontsource.org/) files listed in [site/fonts/OFL-NOTICES.txt](site/fonts/OFL-NOTICES.txt). Three Codex festival builds still miss their original photos. Any image that cannot load is hidden in every build alike, and the "missing assets" note appears only after the reveal, so it cannot give the builder away.
 
-On a static host the answer key is [site/builds/key.json](site/builds/key.json), loaded only when a visitor reveals. With the optional Cloudflare Worker in [ballot/](ballot/), the key stays on the server and the page shows anonymous crowd tallies. See [release/README.md](release/README.md) for both deployments.
+On a static host the answer key is [site/builds/key.json](site/builds/key.json), loaded only when a visitor reveals. With the optional Cloudflare Worker in [ballot/](ballot/), the key stays on the server and the page shows anonymous crowd tallies and a live count of rounds played. See [release/README.md](release/README.md) for both deployments and [deploy/README.md](deploy/README.md) for the Cloudflare project and the portfolio forwarder.
 
 ## What a reader can reproduce
 

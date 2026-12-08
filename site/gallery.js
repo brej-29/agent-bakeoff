@@ -79,12 +79,12 @@ export function preview(card,title,{mini=false}={}){
  let current,objectURL,attempt=0;
  function release(){if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null}}
  function fail(){
-  box.replaceChildren();
+  box.replaceChildren();box.classList.add('failed');
   const b=document.createElement('button');b.type='button';b.className='retry';b.textContent='This build did not load. Try again';b.onclick=start;box.append(b);
  }
  function onMessage(e){if(current&&e.source===current.contentWindow&&e.data==='build:ready')box.classList.add('ready')}
  async function start(){
-  const version=++attempt;current=null;box.replaceChildren();box.classList.remove('ready');release();
+  const version=++attempt;current=null;box.replaceChildren();box.classList.remove('ready','failed');release();
   try{
    if(!idPattern.test(card.id))throw Error();
    const res=await fetch(here('builds/'+card.id+'.json'),{credentials:'omit',signal:AbortSignal.timeout(15000)});
