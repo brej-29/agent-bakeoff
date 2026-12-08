@@ -148,6 +148,7 @@ canvas{display:block;width:100%;height:auto;border:2px solid var(--ink);border-r
 .boardhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 40px;margin-bottom:22px}
 .boardhead h2,.files h2,.story h2,.details h2,.archive h2{font:900 clamp(2.4rem,5vw,4.4rem)/.9 var(--display);text-transform:uppercase}
 .boardhead p{color:#a9b0b7;max-width:52ch}
+.boardnote{max-width:70ch}
 .departures{border:6px solid #2e343b;border-radius:6px;background:#111417;padding:6px 18px}
 .dep{display:grid;grid-template-columns:minmax(140px,.7fr) minmax(300px,1.7fr) minmax(170px,.9fr) minmax(0,1.3fr);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #2a3037}
 .dep:last-child{border:0}
@@ -167,8 +168,9 @@ canvas{display:block;width:100%;height:auto;border:2px solid var(--ink);border-r
 .files,.story,.details,.archive{padding:clamp(48px,7vw,96px) var(--side)}
 .files{background:var(--wall)}
 .sectionlede{font-size:1.12rem;max-width:62ch;margin-top:12px}
-.sectionnote{margin-top:18px;font-size:.92rem;color:var(--muted);max-width:80ch}
+.sectionnote{margin-top:18px;font-size:.92rem;color:var(--muted);max-width:70ch}
 .profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:28px}
+.profile,.finalcard,.casefile{--muted:#5a4822}
 .profile{background:var(--manila);border:1px solid var(--manila-edge);padding:0 0 22px;border-radius:3px}
 .profile>*:not(.placard){margin-inline:22px}
 .placard{background:var(--ink);color:#fff;padding:14px 22px 16px;margin-bottom:18px;display:grid;gap:4px}
@@ -191,7 +193,7 @@ canvas{display:block;width:100%;height:auto;border:2px solid var(--ink);border-r
 .whys b{display:block}
 .whys a{display:inline-flex;min-height:44px;align-items:center;font-weight:650}
 .nextgrid p{margin-top:8px}
-.fine ul{margin-top:20px;padding-left:1.2em;max-width:80ch;display:grid;gap:10px}
+.fine ul{margin-top:20px;padding-left:1.2em;max-width:68ch;display:grid;gap:10px}
 
 /* Details */
 .details{background:var(--card)}
@@ -201,7 +203,7 @@ canvas{display:block;width:100%;height:auto;border:2px solid var(--ink);border-r
 .details summary::-webkit-details-marker{display:none}
 .details summary::after{content:"+";margin-left:auto;font-size:1.8rem}
 .details details[open] summary::after{content:"−"}
-.details details>*:not(summary){margin-bottom:18px;max-width:90ch}
+.details details>*:not(summary){margin-bottom:18px;max-width:70ch}
 .details details>.layers{max-width:none}
 .layers{display:grid;gap:22px}
 .layer h3{font:800 1.25rem/1.1 var(--display);text-transform:uppercase;margin-bottom:8px}
