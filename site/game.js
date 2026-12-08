@@ -8,9 +8,10 @@ const traits={
  codex:'The perfectionist: slowest and biggest, but the fewest accessibility problems.',
  agy:'The sprinter: fastest and cheapest, with one bug that kept coming back.'
 };
-const calm=matchMedia('(prefers-reduced-motion: reduce)');
 let cards=[],runs=[],key=null,game,round,service=true;
 
+// Restart a one-shot CSS animation by toggling its class.
+const replay=(el,cls,ms=700)=>{if(!el||still())return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),ms)};
 const minutes=s=>Math.floor(s/60)+' min '+Math.round(s%60)+' s';
 const runFor=(card,arm)=>runs.find(r=>r.block===card.block&&r.prompt===card.prompt&&r.arm===arm);
 const ribbonText=list=>{
@@ -32,6 +33,7 @@ function startRound(){
  $('brief-job').textContent=briefs[prompt].job;
  $('brief-link').href='rounds/mid-cli/briefs/'+briefFiles[prompt];
  $('casefile').hidden=true;
+ replay($('brief'),'swap');
  dispose($('wall'));$('wall').classList.remove('revealed');$('wall').replaceChildren(...round.entries.map(entry));
  sync();
 }
@@ -61,6 +63,7 @@ function tag(i,arm){
  let note=moved>=0?"Entry "+(moved+1)+" lost "+names[arm]+", since each AI built one entry. ":"";
  if(open.length===1){const a=arms.find(a=>!round.tags.includes(a));round.tags[open[0]]=a;note=(open[0]===moved?"":note)+"Entry "+(open[0]+1)+" is now "+names[a]+", the one left. "}
  sync();
+ for(const k of new Set([moved,open.length===1?open[0]:-1]))if(k>=0&&k!==i)replay(document.querySelectorAll('.entry')[k],'nudged',1000);
  if(note)$('progress').textContent=note+$('progress').textContent;
 }
 // One function paints every control from state, in the lineup and in the viewer.
@@ -74,12 +77,14 @@ function sync(pinned){
   pin.disabled=round.revealed;
   for(const input of scope.querySelectorAll('.tags input')){input.checked=round.tags[i]===input.value;input.disabled=round.revealed}
   scope.classList.toggle('picked',round.ribbon===i);
-  if(pinned===i&&!calm.matches)scope.classList.add('dropping'),setTimeout(()=>scope.classList.remove('dropping'),600);
+  if(pinned===i&&!still())scope.classList.add('dropping'),setTimeout(()=>scope.classList.remove('dropping'),600);
  }
  const steps={'step-try':round.tried||round.ribbon!==null,'step-pin':round.ribbon!==null,'step-tag':round.tags.every(Boolean),'step-reveal':round.revealed};
  const current=Object.keys(steps).find(k=>!steps[k]);
  for(const [k,v] of Object.entries(steps)){$(k).classList.toggle('done',v);$(k).toggleAttribute('aria-current',k===current)}
+ const wasOff=$('reveal').disabled;
  $('reveal').disabled=!done||round.revealed;
+ if(wasOff&&!$('reveal').disabled)replay($('reveal'),'sweep');
  $('reveal').hidden=round.revealed;
  const missing=[round.ribbon===null&&'pin your ribbon on one build',!round.tags.every(Boolean)&&'tag all three builders'].filter(Boolean);
  $('progress').textContent=round.revealed?'Revealed. See how you did below.':missing.length?'To reveal: '+missing.join(' and ')+'.':'Ready. Lock in your answers to see who built what.';
@@ -98,7 +103,7 @@ async function answers(){
 }
 function flip(el,word){
  const target=word.toUpperCase();
- if(calm.matches){el.textContent=word;return Promise.resolve()}
+ if(still()){el.textContent=word;return Promise.resolve()}
  const glyphs='ABCDEGILMNORSUX',spans=[...target].map(()=>{const s=document.createElement('span');s.setAttribute('aria-hidden','true');return s});
  const label=document.createElement('b');label.className='sr';label.textContent=word;
  el.replaceChildren(label,...spans);
@@ -141,10 +146,10 @@ async function reveal(){
  if(crowd)$('crowd').textContent='Across '+crowd.plays+' plays of this lineup, '+crowd.same+'% pinned their ribbon on the same build as you, and players named '+crowd.correct+' of 3 on average.';
  $('next').textContent=game.round<2?'Next round':'See your result';
  $('casefile').hidden=false;$('casefile').focus({preventScroll:true});
- $('casefile').scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'nearest'});
+ $('casefile').scrollIntoView({behavior:still()?'auto':'smooth',block:'nearest'});
 }
 function next(){
- if(game.round<2){game.round++;startRound();$('play').scrollIntoView({behavior:calm.matches?'auto':'smooth'});return}
+ if(game.round<2){game.round++;startRound();$('play').scrollIntoView({behavior:still()?'auto':'smooth'});return}
  finish();
 }
 
@@ -159,7 +164,7 @@ function finish(){
  $('casefile').hidden=true;$('final').hidden=false;
  drawCard(score,title).catch(()=>{});
  $('final').focus({preventScroll:true});
- $('final').scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'});
+ $('final').scrollIntoView({behavior:still()?'auto':'smooth',block:'start'});
 }
 function shareText(){
  return 'I named '+$('final-score').textContent+' of 9 AI builders on Agent Bakeoff. '+$('final-ribbons').textContent+' Can you tell Claude, Codex and Gemini apart?';
@@ -199,7 +204,7 @@ $('share').onclick=async()=>{
 };
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText()+' '+pageURL());say('Copied your result.')}catch{say('Copy is blocked in this browser. Select the text above instead.')}};
 $('download').onclick=async()=>{const a=document.createElement('a');a.href=URL.createObjectURL(await cardBlob());a.download='agent-bakeoff-result.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-$('again').onclick=()=>{newGame();$('play').scrollIntoView({behavior:calm.matches?'auto':'smooth'})};
+$('again').onclick=()=>{newGame();$('play').scrollIntoView({behavior:still()?'auto':'smooth'})};
 $('reveal').onclick=reveal;
 $('next').onclick=next;
 

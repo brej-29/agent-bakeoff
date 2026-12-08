@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#c9ced1">
+<title>The numbers, explained: Agent Bakeoff</title>
+<meta name="description" content="Speed, price, working features, accessibility and certainty for 27 builds by Claude, Codex and Gemini, drawn as animated charts with plain explanations.">
+<meta property="og:title" content="The numbers, explained: Agent Bakeoff">
+<meta property="og:description" content="27 builds by three AI coding assistants, measured nine ways and drawn as animated charts.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://brejesh.is-a.dev/agent-bakeoff/numbers.html">
+<meta property="og:image" content="https://brejesh.is-a.dev/agent-bakeoff/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="page.js"></script>
+<script type="module" src="numbers.js"></script>
+</head>
+<body class="numbers">
+<a class="skip" href="#main">Skip to the numbers</a>
+<header class="top">
+ <a class="mark" href="./"><span aria-hidden="true">AB</span>Agent Bakeoff</a>
+ <div class="end"><button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="sections">Menu</button>
+ <nav aria-label="Sections" id="sections"><a href="./">The game</a><a href="#speed">Speed</a><a href="#work">Working</a><a href="#footprint">Footprint</a><a href="#sure">Certainty</a><a href="#overall">Overall</a></nav>
+ <button type="button" class="toggle motion" id="motion" aria-pressed="false"><span class="label">Pause motion</span></button>
+ <button type="button" class="toggle theme" id="theme" aria-pressed="false"><span class="label">Dark mode</span></button></div>
+</header>
+
+<main id="main">
+<section class="nhero" aria-labelledby="n-title">
+ <div>
+  <p class="kicker"><a href="./">Back to the game</a></p>
+  <h1 id="n-title">The numbers, explained.</h1>
+  <p class="lede">Every chart on this page is drawn live from the 27 build records. Each starts with what it means in plain words. The study's own name for the measurement follows in small print.</p>
+  <ul class="key" aria-label="Colours and shapes">
+   <li><i class="mk claude" aria-hidden="true"></i>Claude</li>
+   <li><i class="mk codex" aria-hidden="true"></i>Codex</li>
+   <li><i class="mk agy" aria-hidden="true"></i>Gemini</li>
+  </ul>
+ </div>
+ <figure class="grid27fig">
+  <div class="grid27" id="grid27" role="img" aria-label="27 builds: three apps, built on three days, by three AIs."></div>
+  <figcaption>Every tile is one build. Columns are the three apps, rows are the three days, and each AI built each app once a day.</figcaption>
+ </figure>
+</section>
+
+<section class="nsec" id="strip-sec" aria-labelledby="strip-title">
+ <h2 id="strip-title">Nine ways to measure a build</h2>
+ <p class="sectionlede">The study planned nine layers of evidence. Four produced rankings, two produced counts worth showing, and three are still to come.</p>
+ <ol class="strip" id="strip"></ol>
+</section>
+
+<section class="nsec" id="speed" aria-labelledby="speed-title">
+ <h2 id="speed-title">Speed and price</h2>
+ <p class="tech">L1, resources: wall time and API list-price equivalent</p>
+ <p class="sectionlede">How long each build took from start to finish, and what its recorded tokens would cost at each provider's list price. Press replay to watch the builds finish in real order, with time compressed.</p>
+ <div class="chartbar">
+  <div class="seg" role="group" aria-label="Show which app" id="speed-filter">
+   <button type="button" aria-pressed="true" data-p="all">All apps</button><button type="button" aria-pressed="false" data-p="A">Script explorer</button><button type="button" aria-pressed="false" data-p="B">Festival timeline</button><button type="button" aria-pressed="false" data-p="C">Transit and climate</button>
+  </div>
+  <button type="button" class="replay" id="race">Replay the race</button>
+  <p class="clock" aria-hidden="true"><span id="clock">0:00</span> elapsed</p>
+ </div>
+ <figure class="chart"><div id="scatter"></div><figcaption id="speed-cap"></figcaption></figure>
+</section>
+
+<section class="nsec" id="work" aria-labelledby="work-title">
+ <h2 id="work-title">Did it work, and was the grader fair?</h2>
+ <p class="tech">L3, functionality: hidden behaviour checks, before and after two dated grader fixes</p>
+ <p class="sectionlede">A robot inspector clicked through each build and checked it against the brief. Twice it turned out the inspector itself was wrong, for example clicking a control that was not visible yet. Each fix was applied to every build at once. Step through the three versions and watch which builds move.</p>
+ <div class="chartbar">
+  <div class="seg" role="group" aria-label="Grader version" id="stage">
+   <button type="button" aria-pressed="false" data-s="0">Original grader</button><button type="button" aria-pressed="false" data-s="1">First fix</button><button type="button" aria-pressed="true" data-s="2">Second fix</button>
+  </div>
+  <button type="button" class="replay" id="stage-play">Play the fixes</button>
+ </div>
+ <figure class="chart"><div id="dots"></div><figcaption id="work-cap" aria-live="polite"></figcaption></figure>
+ <div class="pick">
+  <label class="runpick">Follow one build<select id="run"></select></label>
+  <div id="history" class="history" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="nsec" id="footprint" aria-labelledby="foot-title">
+ <h2 id="foot-title">What the browser saw</h2>
+ <p class="tech">L2, browser audit: payload size, serious accessibility findings, runtime errors and outside requests</p>
+ <p class="sectionlede">Smaller is lighter to download. Fewer accessibility findings means fewer barriers for people using screen readers or keyboards, as far as an automated scanner can tell. Each square below is one finding, summed over the nine builds of each AI.</p>
+ <div class="twocol">
+  <figure class="chart"><div id="bytes"></div><figcaption>Average per build, in kilobytes. Code and fonts are recorded separately.</figcaption></figure>
+  <figure class="chart"><div id="tokens"></div><figcaption id="tokens-cap"></figcaption></figure>
+ </div>
+</section>
+
+<section class="nsec" id="sure" aria-labelledby="sure-title">
+ <h2 id="sure-title">How sure can we be?</h2>
+ <p class="tech">Pooled means with 95% bootstrap intervals over briefs and runs, 10,000 resamples</p>
+ <p class="sectionlede">Three apps built three times is not much. To see how much a result could wobble, the study re-drew its own builds at random 10,000 times and recomputed each average. The bar around each dot covers the middle 95% of those re-draws. When bars overlap a lot, the order between them is not settled.</p>
+ <div class="controls"><label>Measurement<select id="metric"></select></label><label>App<select id="prompt"><option value="all">All three apps</option><option value="A">Script explorer</option><option value="B">Festival timeline</option><option value="C">Transit and climate</option></select></label><label>Days<select id="scope"><option>All blocks</option><option>Block 1</option><option>Block 2</option><option>Block 3</option></select></label></div>
+ <figure class="chart"><div id="chartsure"></div><figcaption id="metricnote" aria-live="polite"></figcaption></figure>
+</section>
+
+<section class="nsec" id="counts" aria-labelledby="counts-title">
+ <h2 id="counts-title">Checks you can count</h2>
+ <p class="tech">L3 hooks, L7 hands-on access, L8 verified claims, L9 maintenance evidence</p>
+ <p class="sectionlede">Some results are small counts, and percentages would hide that. Each square is one check: filled means passed or present, hollow means failed or missing.</p>
+ <div class="waffles" id="waffles"></div>
+</section>
+
+<section class="nsec" id="overall" aria-labelledby="overall-title">
+ <h2 id="overall-title">One weighted score, six ways</h2>
+ <p class="tech">Secondary composite with six weight sensitivity scenarios</p>
+ <p class="sectionlede">The front page names no overall winner on purpose. The study did compute one weighted score as a secondary result. To test whether the order depends on the weights, it moved ten points of weight between layers in six different ways. Watch whether the bars swap places.</p>
+ <div class="chartbar">
+  <label class="inline">Days<select id="oscope"><option>All blocks</option><option>Blocks 1+2</option><option>Block 1</option><option>Block 2</option><option>Block 3</option></select></label>
+  <button type="button" class="replay" id="cycle">Pause the scenarios</button>
+  <p class="clock" id="scenario" aria-live="polite"></p>
+ </div>
+ <figure class="chart"><div id="bars"></div><figcaption id="overall-cap"></figcaption></figure>
+</section>
+
+<section class="nsec" id="evidence" aria-labelledby="ev-title">
+ <h2 id="ev-title">Check it yourself</h2>
+ <p class="sectionlede">Run <code>node analysis/check.mjs</code> with Node 24 to rebuild every mean, rank, interval and composite from the public rows. The hidden tests stay sealed until the flagship round, with their SHA-256 fingerprints published now.</p>
+ <ul class="links"><li><a href="rounds/mid-cli/protocol.md">Protocol</a></li><li><a href="rounds/mid-cli/changes.md">Dated changes</a></li><li><a href="rounds/mid-cli/runs.json">Per-build numbers</a></li><li><a href="rounds/mid-cli/endpoints.json">Endpoints and intervals</a></li><li><a href="rounds/mid-cli/secondary.json">Weighted scenarios</a></li><li><a href="rounds/mid-cli/commitments.json">Commitments</a></li><li><a href="rounds/mid-cli/data.md">Field guide</a></li><li><a href="README.md">Repository guide</a></li></ul>
+ <p><a class="go golink" href="./">Back to the game</a></p>
+</section>
+</main>
+
+<footer class="foot">
+ <p><b>Agent Bakeoff</b>, mid tier round, December 2026.</p>
+ <p>Code MIT. Study text and numbers CC BY 4.0.</p>
+</footer>
+</body>
+</html>

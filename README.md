@@ -8,7 +8,7 @@ This is the mid-tier CLI round of a pre-registered comparison of Claude Code, An
 
 **Inspect the engineering.** Follow the [protocol](rounds/mid-cli/protocol.md) from randomized dispatch through offline grading. The [change record](rounds/mid-cli/changes.md) explains how a transit build went from 0/1 to 13/13 without a change to the build. The [commitments](rounds/mid-cli/commitments.json) anchor the private originals.
 
-**Check the numbers.** Each prompt has three builds per arm. Average the recorded scores within each prompt, then weight the prompts equally. Pooled results follow. Parentheses give shared competition ranks.
+**Check the numbers.** The site's [numbers page](site/numbers.html) draws them as animated charts with plain explanations. Each prompt has three builds per arm. Average the recorded scores within each prompt, then weight the prompts equally. Pooled results follow. Parentheses give shared competition ranks.
 
 | Primary endpoint | Gemini | Claude | Codex |
 | --- | ---: | ---: | ---: |

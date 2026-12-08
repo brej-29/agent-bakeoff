@@ -21,17 +21,7 @@
 <link rel="preload" href="fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
-<script>
-(function(){var d=document.documentElement,m=document.querySelector("meta[name=theme-color]");
-function set(t,save){d.dataset.theme=t;m.content=t==="dark"?"#121518":"#c9ced1";var b=document.getElementById("theme");if(b)b.setAttribute("aria-pressed",t==="dark");if(save)try{localStorage.setItem("theme",t)}catch(e){}}
-var t;try{t=localStorage.getItem("theme")}catch(e){}
-set(t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
-document.addEventListener("DOMContentLoaded",function(){set(d.dataset.theme)});
-document.addEventListener("click",function(e){if(e.target.closest("#theme"))set(d.dataset.theme==="dark"?"light":"dark",true);
-var m=document.getElementById("menu"),n=document.getElementById("sections");if(!m)return;
-var open=e.target.closest("#menu")?m.getAttribute("aria-expanded")!=="true":false;
-if(open||e.target.closest("#menu")||e.target.closest("#sections a")){m.setAttribute("aria-expanded",open);n.classList.toggle("open",open)}});})();
-</script>
+<script src="page.js"></script>
 <script type="module" src="game.js"></script>
 <script type="module" src="details.js"></script>
 </head>
@@ -39,9 +29,10 @@ if(open||e.target.closest("#menu")||e.target.closest("#sections a")){m.setAttrib
 <a class="skip" href="#play">Skip to the game</a>
 <header class="top">
  <a class="mark" href="./"><span aria-hidden="true">AB</span>Agent Bakeoff</a>
- <div class="end"><button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="sections">Sections</button>
- <nav aria-label="Sections" id="sections"><a href="#play">Play</a><a href="#scoreboard">Scoreboard</a><a href="#contestants">The AIs</a><a href="#how">How it worked</a><a href="#details">Details</a></nav>
- <button type="button" class="theme" id="theme" aria-pressed="false"><span class="label">Dark mode</span></button></div>
+ <div class="end"><button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="sections">Menu</button>
+ <nav aria-label="Sections" id="sections"><a href="#play">Play</a><a href="#scoreboard">Scoreboard</a><a href="#contestants">The AIs</a><a href="#how">How it worked</a><a href="numbers.html">The numbers</a></nav>
+ <button type="button" class="toggle motion" id="motion" aria-pressed="false"><span class="label">Pause motion</span></button>
+ <button type="button" class="toggle theme" id="theme" aria-pressed="false"><span class="label">Dark mode</span></button></div>
 </header>
 
 <main>
@@ -117,7 +108,7 @@ if(open||e.target.closest("#menu")||e.target.closest("#sections a")){m.setAttrib
   <div class="dep"><span class="award">Leanest code</span><span class="flap" data-text="CLAUDE">Claude</span><span class="result">96 KB a build</span><span class="others">Gemini 112 KB, Codex 290 KB</span></div>
   <div class="dep"><span class="award">Most accurate self-report</span><span class="flap" data-text="GEMINI">Gemini</span><span class="result">100% of claims held up</span><span class="others">Codex 97.2%, Claude 94.4%</span></div>
  </div>
- <p class="boardnote">No overall winner is declared on the front page: each award is ranked on its own. The weighted overall score and its uncertainty are in <a href="#details">the details</a>.</p>
+ <p class="boardnote">No overall winner is declared on the front page: each award is ranked on its own. The weighted overall score and its uncertainty are in <a href="numbers.html#overall">the numbers page</a>.</p>
 </section>
 
 <section class="files" id="contestants" aria-labelledby="files-title">
@@ -187,38 +178,13 @@ if(open||e.target.closest("#menu")||e.target.closest("#sections a")){m.setAttrib
  </ul>
 </section>
 
-<section class="details" id="details" aria-labelledby="details-title">
- <h2 id="details-title">Details for the curious</h2>
- <p class="sectionlede">The measurement layers, intervals, amendments and raw numbers behind the scoreboard. Technical terms start here.</p>
- <details>
-  <summary>All nine layers, with 95% intervals</summary>
-  <div id="layers" class="layers"><p>Loading the measurements.</p></div>
- </details>
- <details>
-  <summary>Compare one measurement by brief and block</summary>
-  <div class="controls"><label>Measurement<select id="metric"></select></label><label>Brief<select id="prompt"><option value="all">All three briefs</option><option value="A">A, script explorer</option><option value="B">B, festival timeline</option><option value="C">C, transit and climate</option></select></label><label>Runs<select id="scope"><option>All blocks</option><option>Block 1</option><option>Block 2</option><option>Block 3</option></select></label></div>
-  <div id="chart" aria-live="polite"></div><p id="metricnote"></p>
- </details>
- <details>
-  <summary>How a transit build went from 0 of 1 to 13 of 13 without changing</summary>
-  <p>The first grader tried to click an invisible control, timed out and lost checks it had already completed. Two dated amendments fixed grader problems like this for every agent. Pick any build record to see its three recorded grades.</p>
-  <label class="runpick">Build record<select id="run"></select></label>
-  <div id="history" class="history" aria-live="polite"></div>
-  <p><a href="rounds/mid-cli/changes.md">Read the dated amendments</a></p>
- </details>
- <details>
-  <summary>The weighted overall score</summary>
-  <p>The secondary composite ranks Codex 64.42%, Claude 51.60% and Gemini 33.97%. Functionality and hook coverage weigh 35 of 65, three browser audit measures 20 of 65 and verified claims 10 of 65. The order held under all six weight changes we tried. Three briefs are limited evidence for a general ranking. <a href="rounds/mid-cli/secondary.json">See all six scenarios</a></p>
- </details>
- <details>
-  <summary>Layers without an overall rank</summary>
-  <p>L4 judge scoring was deferred: no AI judge agreed closely enough with human calibration. L5 visitor preference and L6 native-reader review were not part of the 27 builds. On L7, script explorer keyboard and clipboard checks passed 2 of 6 for Gemini and 6 of 6 for Claude and Codex. On L9, all three wrote 9 of 9 READMEs, and files with test-like names appeared in 2, 3 and 0 of 9 builds for Gemini, Claude and Codex. A file name alone says little about test quality.</p>
- </details>
- <details>
-  <summary>Evidence and reproduction</summary>
-  <p>Run <code>node analysis/check.mjs</code> with Node 24 to rebuild every mean, rank, interval and composite from the public rows. The hidden tests stay sealed until the flagship round, with their SHA-256 commitments published now.</p>
-  <ul class="links"><li><a href="rounds/mid-cli/protocol.md">Protocol</a></li><li><a href="rounds/mid-cli/changes.md">Dated changes</a></li><li><a href="rounds/mid-cli/runs.json">Per-build numbers</a></li><li><a href="rounds/mid-cli/endpoints.json">Endpoints and intervals</a></li><li><a href="rounds/mid-cli/commitments.json">Commitments</a></li><li><a href="rounds/mid-cli/data.md">Field guide</a></li><li><a href="README.md">Repository guide</a></li><li><a href="LICENSE">License</a></li><li><a href="fonts/OFL-NOTICES.txt">Font licenses</a></li></ul>
- </details>
+<section class="details teaser" id="details" aria-labelledby="details-title">
+ <div>
+  <h2 id="details-title">The numbers, explained</h2>
+  <p class="sectionlede">Watch the 27 builds race against the clock, see the grader fixes move scores, count every accessibility finding and test how much each result could wobble. Animated charts, plain words first, technical names in small print.</p>
+  <a class="go golink" href="numbers.html">Open the numbers</a>
+ </div>
+ <div class="teasergrid" aria-hidden="true"><i class="tile claude"></i><i class="tile codex"></i><i class="tile agy"></i><i class="tile codex"></i><i class="tile agy"></i><i class="tile claude"></i><i class="tile agy"></i><i class="tile claude"></i><i class="tile codex"></i></div>
 </section>
 
 <section class="archive" id="all" aria-labelledby="all-title">
