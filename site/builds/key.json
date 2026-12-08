@@ -1,0 +1,137 @@
+[
+ {
+  "id": "0053f1df01f1d37ac3059f60",
+  "arm": "codex",
+  "limited": true
+ },
+ {
+  "id": "1a75b68824c56bf982469672",
+  "arm": "codex",
+  "limited": true
+ },
+ {
+  "id": "1e7123705b9156fc25134c30",
+  "arm": "codex",
+  "limited": true
+ },
+ {
+  "id": "276b6eb07ad800f7e52c6165",
+  "arm": "claude",
+  "limited": false
+ },
+ {
+  "id": "2a8a4fbf3a5c03be1d60a3a6",
+  "arm": "agy",
+  "limited": false
+ },
+ {
+  "id": "5c9daa86fb17c9b03dad7270",
+  "arm": "codex",
+  "limited": true
+ },
+ {
+  "id": "63f909fbe0e9874fa380a53e",
+  "arm": "claude",
+  "limited": true
+ },
+ {
+  "id": "645f2d4015358eae60680351",
+  "arm": "agy",
+  "limited": false
+ },
+ {
+  "id": "73c0dc166b5835c99a7c7f8d",
+  "arm": "claude",
+  "limited": false
+ },
+ {
+  "id": "801a4edc83ef85ccab09b1d7",
+  "arm": "agy",
+  "limited": false
+ },
+ {
+  "id": "8ae0dd39dfacc7ff70d6b7e7",
+  "arm": "agy",
+  "limited": false
+ },
+ {
+  "id": "8c3e8ed53474e64a5b308172",
+  "arm": "claude",
+  "limited": false
+ },
+ {
+  "id": "8ea5c2249e21a4fe816fb866",
+  "arm": "codex",
+  "limited": true
+ },
+ {
+  "id": "904d4abd4136a73233ed3af3",
+  "arm": "codex",
+  "limited": true
+ },
+ {
+  "id": "99866901666328b37bd4efd7",
+  "arm": "agy",
+  "limited": false
+ },
+ {
+  "id": "9c378c876d11662b64a9528e",
+  "arm": "codex",
+  "limited": true
+ },
+ {
+  "id": "a8ca78a7b48fe1511fd96de7",
+  "arm": "codex",
+  "limited": true
+ },
+ {
+  "id": "a98c56ea6c778789883064b3",
+  "arm": "claude",
+  "limited": true
+ },
+ {
+  "id": "af64c914a794461a69857e16",
+  "arm": "agy",
+  "limited": false
+ },
+ {
+  "id": "b356a8c1a215448ef5160532",
+  "arm": "claude",
+  "limited": true
+ },
+ {
+  "id": "b4c9725dd5a383af903038fe",
+  "arm": "agy",
+  "limited": false
+ },
+ {
+  "id": "bb4314d855da3e76d3b4c4cf",
+  "arm": "claude",
+  "limited": false
+ },
+ {
+  "id": "c4d78e65af80bfe743e9956d",
+  "arm": "agy",
+  "limited": false
+ },
+ {
+  "id": "e1e1b034d154bdb643aff6c7",
+  "arm": "agy",
+  "limited": false
+ },
+ {
+  "id": "e5df99861d7db8306b77f193",
+  "arm": "claude",
+  "limited": false
+ },
+ {
+  "id": "efedbdee42856e0ab8ff624b",
+  "arm": "codex",
+  "limited": true
+ },
+ {
+  "id": "f8c3400a83a1c711da2a7101",
+  "arm": "claude",
+  "limited": false
+ }
+]

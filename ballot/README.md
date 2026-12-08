@@ -1,0 +1,30 @@
+# Practice service for the lineup game
+
+The game works on any static host. This optional service does two things when it is deployed:
+
+- It keeps the answer key on the server. The page asks `api/round` for the builders only after a visitor locks in a favourite and three guesses.
+- It shows anonymous crowd tallies for a lineup, such as how many players pinned the same favourite, once at least five rounds have been played on it.
+
+If `api/round` is missing or fails, the page falls back to the static key file. A Worker deployment leaves that file out, so the reveal then depends on the service.
+
+## What is stored
+
+One row per completed round: the three build IDs, the favourite build ID, how many builders were named (0 to 3) and the day number. There is no cookie, account, IP address, fingerprint or free text. A daily keyed digest of the network address limits recording to 300 rounds per network per day. Rounds over the limit still reveal but are not counted. The scheduled cleanup removes rate buckets older than a day.
+
+These are practice tallies for fun. They are not the study's L5 design preference, which needs its own dated public protocol, eligible pairs, exclusions and aggregation rules before any collection. Shared devices, repeat plays, prior familiarity and coordinated voting would all limit interpretation.
+
+## Cloudflare setup
+
+Cloudflare Workers Free with D1 is enough. The owner supplies:
+
+- a D1 database bound as `DB`, created from [schema.sql](schema.sql)
+- a secret `BALLOT_SECRET` used only for the rate-limit digest, separate from any study credential
+- a secret `REVIEWED_CATALOG` holding the build-to-agent catalog as JSON
+- the static files from `node release/site-assets.mjs NAME --worker` as the `ASSETS` binding, with [worker.mjs](worker.mjs) as the entry
+- a daily cron trigger for cleanup
+
+Keep provider request logging off and publish the retention settings with the deployment. [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) · [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/)
+
+## Check
+
+`node ballot/check.mjs` exercises the reveal, the crowd threshold, origin and route checks, lineup validation, the rate cap, the stored fields and cleanup against an in-memory SQLite database.

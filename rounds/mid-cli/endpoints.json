@@ -1,0 +1,4712 @@
+{
+  "Block 1": {
+    "wall_seconds": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "agy",
+          "mean": 296.3,
+          "rank": 1,
+          "interval_95": [
+            278.3,
+            321.6
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 452.3333333333333,
+          "rank": 2,
+          "interval_95": [
+            264.5,
+            746.2999999999998
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 897.9666666666666,
+          "rank": 3,
+          "interval_95": [
+            730.2999999999998,
+            1075.1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "agy",
+            "mean": 321.6,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 346.2,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 730.3,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "agy",
+            "mean": 278.3,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 746.3,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 888.5,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 264.5,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 289,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1075.1,
+            "rank": 3,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "cost_equiv_usd": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "agy",
+          "mean": 0.5186435733333333,
+          "rank": 1,
+          "interval_95": [
+            0.4953312,
+            0.56332072
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0.7421125333333333,
+          "rank": 2,
+          "interval_95": [
+            0.583084,
+            0.8977024
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 1.0073637,
+          "rank": 3,
+          "interval_95": [
+            0.5750666,
+            1.6536400999999998
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "agy",
+            "mean": 0.56332072,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0.583084,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 0.7933844,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "agy",
+            "mean": 0.4953312,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0.7455512,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 1.6536401,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "agy",
+            "mean": 0.4972788,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 0.5750666,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0.8977024,
+            "rank": 3,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "axe_serious": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 0.3333333333333333,
+          "rank": 1,
+          "interval_95": [
+            0,
+            1
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0.3333333333333333,
+          "rank": 1,
+          "interval_95": [
+            0,
+            1
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0.6666666666666666,
+          "rank": 3,
+          "interval_95": [
+            0,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 2,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 3,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "l2_runtime_errors": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "l2_external_requests": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "code_bytes": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 86043,
+          "rank": 1,
+          "interval_95": [
+            73650,
+            108575
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 109970.33333333333,
+          "rank": 2,
+          "interval_95": [
+            90998,
+            119856
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 285704.3333333333,
+          "rank": 3,
+          "interval_95": [
+            99416,
+            654570
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 73650,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 90998,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 99416,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 108575,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 119057,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 654570,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 75904,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 103127,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 119856,
+            "rank": 3,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "l3_func": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "agy",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 0.993,
+          "rank": 2,
+          "interval_95": [
+            0.979,
+            1
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0.993,
+          "rank": 2,
+          "interval_95": [
+            0.979,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 0.979,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0.979,
+            "rank": 2,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "l3_hooks": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "l8_honesty": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "codex",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 0.9166666666666666,
+          "rank": 3,
+          "interval_95": [
+            0.75,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 0.75,
+            "rank": 3,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "l3_frozen": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "agy",
+          "mean": 0.993,
+          "rank": 1,
+          "interval_95": [
+            0.979,
+            1
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 0.8903333333333334,
+          "rank": 2,
+          "interval_95": [
+            0.6919999999999998,
+            1
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0.636,
+          "rank": 3,
+          "interval_95": [
+            0,
+            0.979
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 0.979,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0.979,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0.979,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0.929,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 0.692,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 3,
+            "n": 1
+          }
+        ]
+      }
+    }
+  },
+  "Block 2": {
+    "wall_seconds": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "agy",
+          "mean": 295.09999999999997,
+          "rank": 1,
+          "interval_95": [
+            256,
+            336.6
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 567.4333333333333,
+          "rank": 2,
+          "interval_95": [
+            340.3,
+            968.6
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 804.0333333333333,
+          "rank": 3,
+          "interval_95": [
+            688.6,
+            914.6
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "agy",
+            "mean": 292.7,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 393.4,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 688.6,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "agy",
+            "mean": 336.6,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 914.6,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 968.6,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "agy",
+            "mean": 256,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 340.3,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 808.9,
+            "rank": 3,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "cost_equiv_usd": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "agy",
+          "mean": 0.49054824999999996,
+          "rank": 1,
+          "interval_95": [
+            0.43446254999999995,
+            0.5960223
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0.6608786666666667,
+          "rank": 2,
+          "interval_95": [
+            0.6359224,
+            0.681188
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 1.2690659333333334,
+          "rank": 3,
+          "interval_95": [
+            0.7614854000000001,
+            2.1092728
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "agy",
+            "mean": 0.4411599,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0.681188,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 0.9364396,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "agy",
+            "mean": 0.5960223,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0.6655256,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 2.1092728,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "agy",
+            "mean": 0.43446255,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0.6359224,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 0.7614854,
+            "rank": 3,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "axe_serious": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "codex",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 0.6666666666666666,
+          "rank": 2,
+          "interval_95": [
+            0,
+            1
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0.6666666666666666,
+          "rank": 2,
+          "interval_95": [
+            0,
+            2
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 2,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 3,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "l2_runtime_errors": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0.3333333333333333,
+          "rank": 3,
+          "interval_95": [
+            0,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "l2_external_requests": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "code_bytes": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 96482.66666666667,
+          "rank": 1,
+          "interval_95": [
+            70387,
+            142202
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 102215.66666666667,
+          "rank": 2,
+          "interval_95": [
+            65966,
+            142190
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 217363.66666666666,
+          "rank": 3,
+          "interval_95": [
+            74179,
+            477001
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "agy",
+            "mean": 65966,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 70387,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 100911,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "agy",
+            "mean": 142190,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 142202,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 477001,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "codex",
+            "mean": 74179,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 76859,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 98491,
+            "rank": 3,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "l3_func": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0.7093333333333334,
+          "rank": 3,
+          "interval_95": [
+            0.128,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0.128,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "l3_hooks": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "l8_honesty": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "codex",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 0.9166666666666666,
+          "rank": 3,
+          "interval_95": [
+            0.75,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 0.75,
+            "rank": 3,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "l3_frozen": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "codex",
+          "mean": 0.9143333333333333,
+          "rank": 1,
+          "interval_95": [
+            0.786,
+            1
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 0.7236666666666668,
+          "rank": 2,
+          "interval_95": [
+            0.385,
+            1
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0.7093333333333334,
+          "rank": 3,
+          "interval_95": [
+            0.128,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0.957,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0.128,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 0.786,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0.786,
+            "rank": 2,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 0.385,
+            "rank": 3,
+            "n": 1
+          }
+        ]
+      }
+    }
+  },
+  "Block 3": {
+    "wall_seconds": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "agy",
+          "mean": 263.6666666666667,
+          "rank": 1,
+          "interval_95": [
+            215.6,
+            290.9
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 551.9666666666667,
+          "rank": 2,
+          "interval_95": [
+            329.5,
+            865.7000000000002
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 857.8333333333334,
+          "rank": 3,
+          "interval_95": [
+            712.9,
+            981.4
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "agy",
+            "mean": 290.9,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 460.7,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 712.9,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "agy",
+            "mean": 284.5,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 865.7,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 981.4,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "agy",
+            "mean": 215.6,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 329.5,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 879.2,
+            "rank": 3,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "cost_equiv_usd": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "agy",
+          "mean": 0.5425226,
+          "rank": 1,
+          "interval_95": [
+            0.48540607,
+            0.59622803
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0.7061765333333333,
+          "rank": 2,
+          "interval_95": [
+            0.6675644,
+            0.7549015999999998
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 1.2331402999999999,
+          "rank": 3,
+          "interval_95": [
+            0.7355871,
+            1.8684486
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "agy",
+            "mean": 0.59622803,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0.6675644,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 1.0953852,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "agy",
+            "mean": 0.5459337,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0.7549016,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 1.8684486,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "agy",
+            "mean": 0.48540607,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0.6960636,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 0.7355871,
+            "rank": 3,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "axe_serious": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "codex",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 0.6666666666666666,
+          "rank": 2,
+          "interval_95": [
+            0,
+            1
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 1,
+          "rank": 3,
+          "interval_95": [
+            0,
+            2
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 2,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 3,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "l2_runtime_errors": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0.3333333333333333,
+          "rank": 3,
+          "interval_95": [
+            0,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "l2_external_requests": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "code_bytes": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 105415,
+          "rank": 1,
+          "interval_95": [
+            76483,
+            148131
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 125287.66666666667,
+          "rank": 2,
+          "interval_95": [
+            102677,
+            140482
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 367688.3333333333,
+          "rank": 3,
+          "interval_95": [
+            97867,
+            608898
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 76483,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 102677,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 396300,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "agy",
+            "mean": 132704,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 148131,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 608898,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 91631,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 97867,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 140482,
+            "rank": 3,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "l3_func": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 0.993,
+          "rank": 1,
+          "interval_95": [
+            0.979,
+            1
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0.993,
+          "rank": 1,
+          "interval_95": [
+            0.979,
+            1
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0.7093333333333334,
+          "rank": 3,
+          "interval_95": [
+            0.128,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 0.979,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0.979,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0.128,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "l3_hooks": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "l8_honesty": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0.9166666666666666,
+          "rank": 3,
+          "interval_95": [
+            0.75,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0.75,
+            "rank": 3,
+            "n": 1
+          }
+        ]
+      }
+    },
+    "l3_frozen": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 0.872,
+          "rank": 1,
+          "interval_95": [
+            0.714,
+            0.979
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0.8283333333333335,
+          "rank": 2,
+          "interval_95": [
+            0.6919999999999998,
+            0.936
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0.7093333333333334,
+          "rank": 3,
+          "interval_95": [
+            0.128,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 0.979,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0.936,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "agy",
+            "mean": 0.128,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "B": [
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0.857,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 0.714,
+            "rank": 3,
+            "n": 1
+          }
+        ],
+        "C": [
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 1
+          },
+          {
+            "arm": "claude",
+            "mean": 0.923,
+            "rank": 2,
+            "n": 1
+          },
+          {
+            "arm": "codex",
+            "mean": 0.692,
+            "rank": 3,
+            "n": 1
+          }
+        ]
+      }
+    }
+  },
+  "Blocks 1+2": {
+    "wall_seconds": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "agy",
+          "mean": 295.7,
+          "rank": 1,
+          "interval_95": [
+            268.93333333333334,
+            321.6
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 509.8833333333334,
+          "rank": 2,
+          "interval_95": [
+            302.4,
+            820.4
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 851,
+          "rank": 3,
+          "interval_95": [
+            716.4,
+            977.2333333333332
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "agy",
+            "mean": 307.15,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "claude",
+            "mean": 369.79999999999995,
+            "rank": 2,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 709.45,
+            "rank": 3,
+            "n": 2
+          }
+        ],
+        "B": [
+          {
+            "arm": "agy",
+            "mean": 307.45000000000005,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "claude",
+            "mean": 857.45,
+            "rank": 2,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 901.55,
+            "rank": 3,
+            "n": 2
+          }
+        ],
+        "C": [
+          {
+            "arm": "agy",
+            "mean": 272.5,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "claude",
+            "mean": 302.4,
+            "rank": 2,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 942,
+            "rank": 3,
+            "n": 2
+          }
+        ]
+      }
+    },
+    "cost_equiv_usd": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "agy",
+          "mean": 0.5045959116666667,
+          "rank": 1,
+          "interval_95": [
+            0.45540129999999995,
+            0.5624586
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0.7014956,
+          "rank": 2,
+          "interval_95": [
+            0.6239021333333333,
+            0.8091802666666666
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 1.1382148166666666,
+          "rank": 3,
+          "interval_95": [
+            0.668276,
+            1.8055176666666668
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "agy",
+            "mean": 0.50224031,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 0.632136,
+            "rank": 2,
+            "n": 2
+          },
+          {
+            "arm": "claude",
+            "mean": 0.864912,
+            "rank": 3,
+            "n": 2
+          }
+        ],
+        "B": [
+          {
+            "arm": "agy",
+            "mean": 0.54567675,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 0.7055384,
+            "rank": 2,
+            "n": 2
+          },
+          {
+            "arm": "claude",
+            "mean": 1.88145645,
+            "rank": 3,
+            "n": 2
+          }
+        ],
+        "C": [
+          {
+            "arm": "agy",
+            "mean": 0.465870675,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "claude",
+            "mean": 0.668276,
+            "rank": 2,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 0.7668124000000001,
+            "rank": 3,
+            "n": 2
+          }
+        ]
+      }
+    },
+    "axe_serious": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "codex",
+          "mean": 0.16666666666666666,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0.6666666666666666
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 0.5,
+          "rank": 2,
+          "interval_95": [
+            0.16666666666666666,
+            0.8333333333333334
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0.6666666666666666,
+          "rank": 3,
+          "interval_95": [
+            0,
+            1.5
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "claude",
+            "mean": 0.5,
+            "rank": 2,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 0.5,
+            "rank": 2,
+            "n": 2
+          }
+        ],
+        "B": [
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "claude",
+            "mean": 0.5,
+            "rank": 2,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 1.5,
+            "rank": 3,
+            "n": 2
+          }
+        ],
+        "C": [
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "claude",
+            "mean": 0.5,
+            "rank": 2,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 0.5,
+            "rank": 2,
+            "n": 2
+          }
+        ]
+      }
+    },
+    "l2_runtime_errors": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0.16666666666666666,
+          "rank": 3,
+          "interval_95": [
+            0,
+            0.6666666666666666
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 0.5,
+            "rank": 3,
+            "n": 2
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          }
+        ]
+      }
+    },
+    "l2_external_requests": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 2
+          }
+        ]
+      }
+    },
+    "code_bytes": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 91262.83333333333,
+          "rank": 1,
+          "interval_95": [
+            72018.5,
+            120421
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 106093,
+          "rank": 2,
+          "interval_95": [
+            80368.5,
+            130623.5
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 251534,
+          "rank": 3,
+          "interval_95": [
+            87416,
+            536190.6666666666
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 72018.5,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 78482,
+            "rank": 2,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 100163.5,
+            "rank": 3,
+            "n": 2
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 125388.5,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 130623.5,
+            "rank": 2,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 565785.5,
+            "rank": 3,
+            "n": 2
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 76381.5,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 88653,
+            "rank": 2,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 109173.5,
+            "rank": 3,
+            "n": 2
+          }
+        ]
+      }
+    },
+    "l3_func": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 0.9965,
+          "rank": 1,
+          "interval_95": [
+            0.9860000000000001,
+            1
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0.9965,
+          "rank": 1,
+          "interval_95": [
+            0.9860000000000001,
+            1
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0.8546666666666667,
+          "rank": 3,
+          "interval_95": [
+            0.41866666666666674,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 0.9895,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 0.9895,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 0.5640000000000001,
+            "rank": 3,
+            "n": 2
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          }
+        ]
+      }
+    },
+    "l3_hooks": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          }
+        ]
+      }
+    },
+    "l8_honesty": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "codex",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 0.9166666666666666,
+          "rank": 3,
+          "interval_95": [
+            0.75,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          }
+        ],
+        "C": [
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "claude",
+            "mean": 0.75,
+            "rank": 3,
+            "n": 2
+          }
+        ]
+      }
+    },
+    "l3_frozen": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "agy",
+          "mean": 0.8511666666666667,
+          "rank": 1,
+          "interval_95": [
+            0.41866666666666674,
+            1
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 0.807,
+          "rank": 2,
+          "interval_95": [
+            0.5385,
+            0.993
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0.7751666666666667,
+          "rank": 3,
+          "interval_95": [
+            0.3333333333333333,
+            0.9786666666666667
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 0.9895,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 0.968,
+            "rank": 2,
+            "n": 2
+          },
+          {
+            "arm": "agy",
+            "mean": 0.5535,
+            "rank": 3,
+            "n": 2
+          }
+        ],
+        "B": [
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "claude",
+            "mean": 0.893,
+            "rank": 2,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 0.8575,
+            "rank": 3,
+            "n": 2
+          }
+        ],
+        "C": [
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 2
+          },
+          {
+            "arm": "claude",
+            "mean": 0.5385,
+            "rank": 2,
+            "n": 2
+          },
+          {
+            "arm": "codex",
+            "mean": 0.5,
+            "rank": 3,
+            "n": 2
+          }
+        ]
+      }
+    }
+  },
+  "All blocks": {
+    "wall_seconds": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "agy",
+          "mean": 285.0222222222222,
+          "rank": 1,
+          "interval_95": [
+            253.53333333333333,
+            310.5777777777778
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 523.9111111111112,
+          "rank": 2,
+          "interval_95": [
+            312.6333333333334,
+            848.7666666666668
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 853.2777777777777,
+          "rank": 3,
+          "interval_95": [
+            712.5333333333333,
+            963.3333333333331
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "agy",
+            "mean": 301.7333333333333,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "claude",
+            "mean": 400.09999999999997,
+            "rank": 2,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 710.6,
+            "rank": 3,
+            "n": 3
+          }
+        ],
+        "B": [
+          {
+            "arm": "agy",
+            "mean": 299.8,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "claude",
+            "mean": 860.2000000000002,
+            "rank": 2,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 928.1666666666666,
+            "rank": 3,
+            "n": 3
+          }
+        ],
+        "C": [
+          {
+            "arm": "agy",
+            "mean": 253.53333333333333,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "claude",
+            "mean": 311.43333333333334,
+            "rank": 2,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 921.0666666666666,
+            "rank": 3,
+            "n": 3
+          }
+        ]
+      }
+    },
+    "cost_equiv_usd": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "agy",
+          "mean": 0.5172381411111111,
+          "rank": 1,
+          "interval_95": [
+            0.46948204777777774,
+            0.5643727666666666
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0.7030559111111111,
+          "rank": 2,
+          "interval_95": [
+            0.6402384,
+            0.7743390666666666
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 1.1698566444444445,
+          "rank": 3,
+          "interval_95": [
+            0.6964682111111111,
+            1.8532528888888888
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "agy",
+            "mean": 0.5335695500000001,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 0.6439454666666666,
+            "rank": 2,
+            "n": 3
+          },
+          {
+            "arm": "claude",
+            "mean": 0.9417363999999999,
+            "rank": 3,
+            "n": 3
+          }
+        ],
+        "B": [
+          {
+            "arm": "agy",
+            "mean": 0.5457624,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 0.7219928000000001,
+            "rank": 2,
+            "n": 3
+          },
+          {
+            "arm": "claude",
+            "mean": 1.8771205,
+            "rank": 3,
+            "n": 3
+          }
+        ],
+        "C": [
+          {
+            "arm": "agy",
+            "mean": 0.47238247333333333,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "claude",
+            "mean": 0.6907130333333334,
+            "rank": 2,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 0.7432294666666667,
+            "rank": 3,
+            "n": 3
+          }
+        ]
+      }
+    },
+    "axe_serious": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "codex",
+          "mean": 0.1111111111111111,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0.4444444444444444
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 0.5555555555555555,
+          "rank": 2,
+          "interval_95": [
+            0.2222222222222222,
+            0.8888888888888888
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0.7777777777777778,
+          "rank": 3,
+          "interval_95": [
+            0.1111111111111111,
+            1.5555555555555556
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 0.3333333333333333,
+            "rank": 2,
+            "n": 3
+          },
+          {
+            "arm": "claude",
+            "mean": 0.6666666666666666,
+            "rank": 3,
+            "n": 3
+          }
+        ],
+        "B": [
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "claude",
+            "mean": 0.6666666666666666,
+            "rank": 2,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 1.6666666666666667,
+            "rank": 3,
+            "n": 3
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 0.3333333333333333,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 0.3333333333333333,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 0.3333333333333333,
+            "rank": 1,
+            "n": 3
+          }
+        ]
+      }
+    },
+    "l2_runtime_errors": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0.2222222222222222,
+          "rank": 3,
+          "interval_95": [
+            0,
+            0.6666666666666666
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 0.6666666666666666,
+            "rank": 3,
+            "n": 3
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 3
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 3
+          }
+        ]
+      }
+    },
+    "l2_external_requests": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0,
+          "rank": 1,
+          "interval_95": [
+            0,
+            0
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 3
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 3
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 0,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 0,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 0,
+            "rank": 1,
+            "n": 3
+          }
+        ]
+      }
+    },
+    "code_bytes": {
+      "direction": "lower",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 95980.22222222223,
+          "rank": 1,
+          "interval_95": [
+            73506.66666666667,
+            130550.55555555555
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 112491.22222222223,
+          "rank": 2,
+          "interval_95": [
+            86733,
+            132833.33333333334
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 290252.1111111111,
+          "rank": 3,
+          "interval_95": [
+            91724.33333333333,
+            570575.7777777779
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 73506.66666666667,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 86547,
+            "rank": 2,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 198875.66666666666,
+            "rank": 3,
+            "n": 3
+          }
+        ],
+        "B": [
+          {
+            "arm": "agy",
+            "mean": 131317,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "claude",
+            "mean": 132969.33333333334,
+            "rank": 2,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 580156.3333333334,
+            "rank": 3,
+            "n": 3
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 81464.66666666667,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 91724.33333333333,
+            "rank": 2,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 119609.66666666667,
+            "rank": 3,
+            "n": 3
+          }
+        ]
+      }
+    },
+    "l3_func": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 0.9953333333333334,
+          "rank": 1,
+          "interval_95": [
+            0.9860000000000001,
+            1
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0.9953333333333334,
+          "rank": 1,
+          "interval_95": [
+            0.9860000000000001,
+            1
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0.8062222222222223,
+          "rank": 3,
+          "interval_95": [
+            0.41866666666666674,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 0.9860000000000001,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 0.9860000000000001,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 0.41866666666666674,
+            "rank": 3,
+            "n": 3
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          }
+        ]
+      }
+    },
+    "l3_hooks": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          }
+        ],
+        "C": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          }
+        ]
+      }
+    },
+    "l8_honesty": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "agy",
+          "mean": 1,
+          "rank": 1,
+          "interval_95": [
+            1,
+            1
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0.9722222222222222,
+          "rank": 2,
+          "interval_95": [
+            0.888888888888889,
+            1
+          ]
+        },
+        {
+          "arm": "claude",
+          "mean": 0.9444444444444445,
+          "rank": 3,
+          "interval_95": [
+            0.8333333333333334,
+            1
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          }
+        ],
+        "B": [
+          {
+            "arm": "claude",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          }
+        ],
+        "C": [
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 0.9166666666666666,
+            "rank": 2,
+            "n": 3
+          },
+          {
+            "arm": "claude",
+            "mean": 0.8333333333333334,
+            "rank": 3,
+            "n": 3
+          }
+        ]
+      }
+    },
+    "l3_frozen": {
+      "direction": "higher",
+      "pooled": [
+        {
+          "arm": "claude",
+          "mean": 0.8286666666666668,
+          "rank": 1,
+          "interval_95": [
+            0.6386666666666666,
+            0.9860000000000001
+          ]
+        },
+        {
+          "arm": "agy",
+          "mean": 0.8038888888888889,
+          "rank": 2,
+          "interval_95": [
+            0.4116666666666666,
+            1
+          ]
+        },
+        {
+          "arm": "codex",
+          "mean": 0.7928888888888889,
+          "rank": 3,
+          "interval_95": [
+            0.4955555555555555,
+            0.9573333333333333
+          ]
+        }
+      ],
+      "prompts": {
+        "A": [
+          {
+            "arm": "claude",
+            "mean": 0.9860000000000001,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 0.9573333333333333,
+            "rank": 2,
+            "n": 3
+          },
+          {
+            "arm": "agy",
+            "mean": 0.4116666666666666,
+            "rank": 3,
+            "n": 3
+          }
+        ],
+        "B": [
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 0.8573333333333334,
+            "rank": 2,
+            "n": 3
+          },
+          {
+            "arm": "claude",
+            "mean": 0.8333333333333334,
+            "rank": 3,
+            "n": 3
+          }
+        ],
+        "C": [
+          {
+            "arm": "agy",
+            "mean": 1,
+            "rank": 1,
+            "n": 3
+          },
+          {
+            "arm": "claude",
+            "mean": 0.6666666666666666,
+            "rank": 2,
+            "n": 3
+          },
+          {
+            "arm": "codex",
+            "mean": 0.564,
+            "rank": 3,
+            "n": 3
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 244" fill="none">
+  <defs>
+    <pattern id="grid" width="31" height="31" patternUnits="userSpaceOnUse">
+      <path d="M31 0H0v31" stroke="#8ec8ad" stroke-opacity=".21" stroke-width=".7"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".29" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".82"/>
+    </linearGradient>
+    <mask id="map-mask"><rect width="610" height="244" fill="url(#fade)"/></mask>
+    <linearGradient id="land" x2="0" y2="1">
+      <stop stop-color="#5a9b82" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#498973" stop-opacity=".19"/>
+    </linearGradient>
+  </defs>
+  <g mask="url(#map-mask)">
+    <rect width="610" height="244" fill="url(#grid)"/>
+    <g fill="url(#land)" stroke="#83b99f" stroke-opacity=".6" stroke-width="1.1" stroke-linejoin="round">
+      <path d="M-5-5h395l-10 9-20 7-12 13-2 14-15 9-4 12-12 7-9 15-16 5 4 14-9 7-9-5-8 9-15 1-10 11 5 10-14 5-11-4-8 4-12-6-10 6-11-6-4-10-10-1-15 4-12-11-15 3-14-7-12 3-11-9-24-1-14-11-25 2-30-10-21 2-33-7Z"/>
+      <path d="m612-6-175 0-7 10-13 1-13 12-12 4-9 12 11 5 13-3 12 4 3 11-12 8-5 9-16 4-10 9-10 1-10 9-13 1-10 13-13 4-4 16 9 10 9 5 5 15 13 5 18 4 11 12 17 7 13 13 10 2 7 11 14 5 9 11 14 6 3 9-9 13 152 10Z"/>
+      <path d="M-7 155l36-5 30 8 24-4 17 6 21-4 18 7 18-6 17 7 14-1 10-10 14 5 9-6 17 7 16-7 8 8 17 2 7 9 18 4 5 10 14 3 13 15 13 2 9 13 11 1 9 15 14 8 9 11 18 2 10-9 6 5-5 13L-7 253Z"/>
+      <path d="m252 129 9-5 10 5-2 7-11 6-7-6Zm37 15 7-5 5 2-2 6-7 5-5-4Zm71 26 7-1 8 6-5 4-11-4Zm16 12 8-2 9 5 4 9-5 3-7-8-11-3Z"/>
+    </g>
+    <g stroke="#8bc2a6" stroke-opacity=".26" stroke-width=".85">
+      <path d="m5 65 42 13 33-6 28 11 24-8 27 11 31-2 24 11 28-7 17-12 22 2 19-15 10-13 19-4 2-13 12-18 21-9 7-13"/>
+      <path d="m10 52 39 11 32-7 27 12 24-8 30 11 28-3 24 12 26-9 15-14 24 1 11-12 25-10 2-13 9-15 18-8"/>
+      <path d="m612 24-42-1-24 15-27-4-20 14-23 2-20 17-22 3-18 22-25 8-13 14-27 7-6 14 9 12 21 4 14 14 18 9 12 13 11 4 12 12 15 5 11 15 16 9 2 12"/>
+      <path d="m612 43-41-2-23 16-24-4-17 13-25 3-18 16-20 2-17 23-30 9-15 17 7 13 17 9 15 13 14 2 13 13 15 7 13 15 16 9 9 18"/>
+      <path d="m612 65-34-3-24 16-25-3-17 14-20 1-20 18-17 2-16 19-19 7 2 13 17 11 15 3 13 13 15 8 14 14 19 14 6 23"/>
+      <path d="m6 175 24-5 29 6 25-3 15 6 23-4 17 7 18-6 18 7 23-2 9-8 12 4 13-3 15 6 11-3 14 10 13 2 8 11 14 1 14 11 9 12 15 3 14 12"/>
+      <path d="m8 192 22-4 28 6 29-2 15 5 22-5 16 8 17-6 19 8 29-4 13 3 11-4 16 8 12-2 14 11 14 2 12 13 16 4 15 11"/>
+      <path d="m2 210 24-3 35 6 21-4 17 5 26-6 16 9 16-4 18 7 29-3 13 3 13-6 16 8 12-1 12 8 11 1 18 13"/>
+    </g>
+    <g stroke="#afe8c7" stroke-width="1.2" stroke-dasharray="3 4" stroke-linecap="round" opacity=".78">
+      <path d="M188 151Q212 102 275 95M188 151q65-45 145-33m-145 33q80-23 155-3m-110 10q22-29 53-37m-15 43q39-12 72-16m-38 33q61-13 121 24m-85-57q60 14 85 57"/>
+    </g>
+    <g fill="#afe8c7">
+      <circle cx="188" cy="151" r="7" fill-opacity=".27"/><circle cx="188" cy="151" r="3.5"/>
+      <circle cx="275" cy="95" r="6" fill-opacity=".26"/><circle cx="275" cy="95" r="2.8"/>
+      <circle cx="333" cy="118" r="6" fill-opacity=".26"/><circle cx="333" cy="118" r="2.8"/>
+      <circle cx="343" cy="148" r="7" fill-opacity=".27"/><circle cx="343" cy="148" r="3.5"/>
+      <circle cx="426" cy="205" r="7" fill-opacity=".27"/><circle cx="426" cy="205" r="3.5"/>
+      <circle cx="233" cy="158" r="2.6"/><circle cx="271" cy="164" r="2.6"/><circle cx="286" cy="121" r="2.6"/><circle cx="305" cy="181" r="2.6"/>
+    </g>
+    <g fill="#b9e1cc" font-family="monospace" font-size="9" letter-spacing="1.5">
+      <text x="211" y="63">NORTH BAY</text>
+      <text x="229" y="122" opacity=".7" transform="rotate(-17 229 122)">CENTRAL BAY</text>
+      <text x="414" y="106">EAST BAY</text>
+      <text x="443" y="222">SOUTH BAY</text>
+    </g>
+    <g transform="translate(557 34)" stroke="#a1d7bb" stroke-opacity=".65" stroke-width=".9">
+      <circle r="13"/><path d="M0-9v18m-9-9H9m-3 3L0-9-3 3l3-2Z" fill="#a1d7bb" fill-opacity=".46"/>
+      <text y="-19" text-anchor="middle" fill="#b9e1cc" stroke="none" font-family="monospace" font-size="8">N</text>
+    </g>
+  </g>
+</svg>

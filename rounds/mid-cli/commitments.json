@@ -1,0 +1,68 @@
+[
+  {
+    "version": "study-v1.1",
+    "record_sha256": "e5280cbd2ddb55303bb4068dee2d607a923371d75bc989d63b6c3a058f888cf8",
+    "inputs": {
+      "prompt_A_script_explorer.md": "689d25ea36924eb4a55d0ecf2b08c2b9ccb8a012d4896fe761cd14e1b0fa9ca5",
+      "prompt_B_festival_timeline.md": "26b283842f604332c4451aefa4ec405f256845eff6eddda212ac303343164b86",
+      "prompt_C_data_explorer.md": "a235a075062885166326119b9df45d589112fb60f581fa00a756314c9dfa00b0",
+      "grade_run.js": "b9a0a0a9bd8e0514c1ec2e116ecddd0085ee2016053e96a2fd95543337823724",
+      "grade_hidden.js": "c86e6923e09a942d04f729c85bad3f0596709ff122fe739b855d1eb64b298da3",
+      "prompt-a.js": "ff5f788cdaced899bec0e2b472e03cf7779879c3974dc1008ea3ec9c6b5b8837",
+      "unicode_oracle.js": "c05339c3181854c7eb3b0024b9ee0c8241cba8cc4fb7a39c39ebf169b2be4139",
+      "test_refs.js": "897fbbccf152fc36585c01fe5dca0d3cd04d3d4fa0b19b0fc0a52311631e0185",
+      "RUBRIC.md": "aae22312bf6a33b6fba39967dc611c4c1f796a824efec2bb534df31446c043cc",
+      "INDIC_GROUND_TRUTH.md": "1c0482492b15b17fb7fa1f60ea25b956beb5b535a604fcc1dbb30a9302e17bcc",
+      "ORACLE_DISAGREEMENTS.md": "90b9dd6384ffd3a7b0b95dba5c5a3f20aff2050d8249480975d98cd8a901019b",
+      "run_arm.ps1": "96fe4c5b0b5b511a6a9be5b6c51a4b15222ab593cdd587abe5a49e466ed11d47",
+      "run_cli.sh": "945f7f928700e19bcc246e26024ccc08c6958bda53d1b608cebbbcb868635e4e",
+      "scrub_env.sh": "de222b862aa8ad45497e5cd299d9ff1780daa830af7b17b471cb37c012ab05db",
+      "parse_run.js": "b392b276d788f6e23c646d1126f298f80cd772cd1f2f4b1b32b7a6110b07e1f2",
+      "validity.js": "447d10fe238a14c846ca0f13e7aaa973369906e7b6e71f93b0875be9cbaeecb7",
+      "validity.test.js": "8fb7a7d46c881e8d03b1324061a2213e5f08c90aa2dd0a412e5ae02c65be1493",
+      "scheduler.js": "5cb7c610e9420513286ed5ba055fe76725e7837b7a012d5f4316edb6850dc23e",
+      "pricing.json": "d75ca2d9b7ccf3e7aa411fa202b533cf3a1b73d88cd6a4ed16088b0992ff268c",
+      "cost.js": "a2dd5dbe560942fb313e2abb8d2b1d936bda35ab6f60b346099670ad4997ed1c",
+      "quota_windows.js": "d7f0a635d20dbd7d5fe6c42a1515a0109ec4547e83baa033acf6ed723fe7677c",
+      "allowlists.json": "43cbc1817d5f6feef81485b8bec6ef533c2a49c027509dd704c34ba85bfde5c5",
+      "egress_proxy.js": "a204f743a31c962bb27330563e1f75827363ff1035ddfd1767293dd1c025be90",
+      "agy_hooks.json": "0d09153382dbcae6c8508572d6a5c8703fb309356d9edba50601eeaf1337349e",
+      "local.js": "f90af7c4d985a13c057d6a5ad7250132e474c9397a5bb6ad8fab1c059ab443c5",
+      "scan-policy.js": "4a9e3985ce1c1bc442d0dcc588ea57643f52fef400ae257adc47df091348aff5",
+      "scan-policy.test.js": "45a94a0807ecf77e75aaeffd03e935215c096daffe0a6a741a3515609ab6a488",
+      "rescan-archives.js": "9c4d6901c09a91f5253cf7abb0ee0ed8a70f77eb23f63515a37657f1f2e4a47f",
+      "measure-archive-base64.js": "0f48e5be03499a7a9edc31ccebefa51a45327991c0be7c61c27c04d41672e8e6",
+      "smoke.js": "eff9be563c62f56201b9c81bfee9519abf4c4c79f8579a3ab4661f6330bc6993",
+      "manual-quota.js": "a279d7e4c5bc78f8abbcdb4beaf3343eab5f00e47b427b983a94a119a54cd7e3",
+      "manual-quota.test.js": "84d4d145c44c47b6ba2e6b123df2e9d7e65061ebb093c18a995ebfe13f74d3f9",
+      "record-quota.js": "849487262809606d6e997eb901212b18ff9007263d6eb7e2f7e2fb970d63d2e7",
+      "record-quota.ps1": "b42b30e77766b5c63b81501cc0ec21d2bceac81418ba7adf8d6e23a415c242be",
+      "preflight.ps1": "9aca8a1c0275ad4913e850ff425c9ff1e626670834c76445975b75796cfa0107",
+      "run-smoke.ps1": "011c84200abe2b117fafae7b56eb9aa669e4738378244b5a2dcefb8cc0857dfe",
+      "review-smoke-archives.js": "131ced8e9da3de408f26363ded5395610e3adc5df51c14a053dd48b884aa08c4"
+    },
+    "image_ids": {
+      "contestant": "sha256:912bbe0d3ef3e91446290db597debb5b9b934e72e79ce8fbbe07ff9fc079b524",
+      "grader": "sha256:57da98fae0d1088dc46145e722c70288857b6d518d1f42aa22d2d8b37c6d79e5"
+    }
+  },
+  {
+    "version": "study-v1.1-amendment-1",
+    "record_sha256": "e41f7e48b22897ebb04c57214efe46f5c0cd61f5717f5e71f1e6479a8d6707aa",
+    "inputs": {
+      "grade_hidden.js": "3153fcd8735903465c21843046d100b724dcaab34e3197765884e24273cd0655",
+      "prompt-a.js": "d056b3ed4a66a1b4a241be7f395c5af48b87a372f266ddb5de2caab01526aac2",
+      "unicode_oracle.js": "c05339c3181854c7eb3b0024b9ee0c8241cba8cc4fb7a39c39ebf169b2be4139"
+    }
+  },
+  {
+    "version": "study-v1.1-amendment-2",
+    "record_sha256": "c8ace95059285f053a3aa83d247e1062ae6df7bce62151d34090fc9bc9e273cc",
+    "inputs": {
+      "grade_hidden.js": "e309eb4a5424502c61a52a80e64b86e3951d1cb52abb294e1778aabea2d23f25",
+      "pagination.js": "dd48cc62f0bbb764cdfaf3846a007990719502cd82e470aefc0f99f9c273e172",
+      "prompt-a.js": "128ed8cd6aa775291315fb7c4af05e085098a0c77e4771f38b6823328bf38803",
+      "unicode_oracle.js": "c05339c3181854c7eb3b0024b9ee0c8241cba8cc4fb7a39c39ebf169b2be4139"
+    }
+  }
+]

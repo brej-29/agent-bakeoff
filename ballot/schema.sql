@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS plays (
+  trio TEXT NOT NULL,
+  favorite TEXT NOT NULL,
+  correct INTEGER NOT NULL CHECK (correct BETWEEN 0 AND 3),
+  day INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS plays_trio ON plays(trio);
+CREATE TABLE IF NOT EXISTS issue_limit (bucket TEXT PRIMARY KEY, tally INTEGER NOT NULL);

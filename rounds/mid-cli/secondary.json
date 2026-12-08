@@ -1,0 +1,737 @@
+{
+  "Block 1": {
+    "base": [
+      {
+        "arm": "agy",
+        "score": 0.621794871795,
+        "rank": 1
+      },
+      {
+        "arm": "codex",
+        "score": 0.496794871795,
+        "rank": 2
+      },
+      {
+        "arm": "claude",
+        "score": 0.38141025641,
+        "rank": 3
+      }
+    ],
+    "sensitivity": [
+      {
+        "layer": "L3",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "agy",
+            "score": 0.594017094017,
+            "rank": 1
+          },
+          {
+            "arm": "codex",
+            "score": 0.523183760684,
+            "rank": 2
+          },
+          {
+            "arm": "claude",
+            "score": 0.382799145299,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L3",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "agy",
+            "score": 0.649572649573,
+            "rank": 1
+          },
+          {
+            "arm": "codex",
+            "score": 0.470405982906,
+            "rank": 2
+          },
+          {
+            "arm": "claude",
+            "score": 0.380021367521,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L2",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "agy",
+            "score": 0.663461538462,
+            "rank": 1
+          },
+          {
+            "arm": "codex",
+            "score": 0.484294871795,
+            "rank": 2
+          },
+          {
+            "arm": "claude",
+            "score": 0.352243589744,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L2",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "agy",
+            "score": 0.580128205128,
+            "rank": 1
+          },
+          {
+            "arm": "codex",
+            "score": 0.509294871795,
+            "rank": 2
+          },
+          {
+            "arm": "claude",
+            "score": 0.410576923077,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L8_L9",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "agy",
+            "score": 0.606643356643,
+            "rank": 1
+          },
+          {
+            "arm": "codex",
+            "score": 0.466870629371,
+            "rank": 2
+          },
+          {
+            "arm": "claude",
+            "score": 0.426486013986,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L8_L9",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "agy",
+            "score": 0.636946386946,
+            "rank": 1
+          },
+          {
+            "arm": "codex",
+            "score": 0.526719114219,
+            "rank": 2
+          },
+          {
+            "arm": "claude",
+            "score": 0.336334498834,
+            "rank": 3
+          }
+        ]
+      }
+    ]
+  },
+  "Block 2": {
+    "base": [
+      {
+        "arm": "codex",
+        "score": 0.682692307692,
+        "rank": 1
+      },
+      {
+        "arm": "claude",
+        "score": 0.490384615385,
+        "rank": 2
+      },
+      {
+        "arm": "agy",
+        "score": 0.326923076923,
+        "rank": 3
+      }
+    ],
+    "sensitivity": [
+      {
+        "layer": "L3",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "codex",
+            "score": 0.695192307692,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.461217948718,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.34358974359,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L3",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "codex",
+            "score": 0.670192307692,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.519551282051,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.310256410256,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L2",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "codex",
+            "score": 0.67297008547,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.488995726496,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.338034188034,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L2",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "codex",
+            "score": 0.692414529915,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.491773504274,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.315811965812,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L8_L9",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "codex",
+            "score": 0.674737762238,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.548339160839,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.276923076923,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L8_L9",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "codex",
+            "score": 0.690646853147,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.43243006993,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.376923076923,
+            "rank": 3
+          }
+        ]
+      }
+    ]
+  },
+  "Block 3": {
+    "base": [
+      {
+        "arm": "claude",
+        "score": 0.63141025641,
+        "rank": 1
+      },
+      {
+        "arm": "codex",
+        "score": 0.567307692308,
+        "rank": 2
+      },
+      {
+        "arm": "agy",
+        "score": 0.301282051282,
+        "rank": 3
+      }
+    ],
+    "sensitivity": [
+      {
+        "layer": "L3",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "claude",
+            "score": 0.632799145299,
+            "rank": 1
+          },
+          {
+            "arm": "codex",
+            "score": 0.554807692308,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.312393162393,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L3",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "claude",
+            "score": 0.630021367521,
+            "rank": 1
+          },
+          {
+            "arm": "codex",
+            "score": 0.579807692308,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.290170940171,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L2",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "claude",
+            "score": 0.638354700855,
+            "rank": 1
+          },
+          {
+            "arm": "codex",
+            "score": 0.540918803419,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.320726495726,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L2",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "claude",
+            "score": 0.624465811966,
+            "rank": 1
+          },
+          {
+            "arm": "codex",
+            "score": 0.593696581197,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.281837606838,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L8_L9",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "codex",
+            "score": 0.634353146853,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.617395104895,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.248251748252,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L8_L9",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "claude",
+            "score": 0.645425407925,
+            "rank": 1
+          },
+          {
+            "arm": "codex",
+            "score": 0.500262237762,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.354312354312,
+            "rank": 3
+          }
+        ]
+      }
+    ]
+  },
+  "Blocks 1+2": {
+    "base": [
+      {
+        "arm": "codex",
+        "score": 0.682692307692,
+        "rank": 1
+      },
+      {
+        "arm": "claude",
+        "score": 0.516025641026,
+        "rank": 2
+      },
+      {
+        "arm": "agy",
+        "score": 0.301282051282,
+        "rank": 3
+      }
+    ],
+    "sensitivity": [
+      {
+        "layer": "L3",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "codex",
+            "score": 0.695192307692,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.492414529915,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.312393162393,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L3",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "codex",
+            "score": 0.670192307692,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.539636752137,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.290170940171,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L2",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "codex",
+            "score": 0.67297008547,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.506303418803,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.320726495726,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L2",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "codex",
+            "score": 0.692414529915,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.525747863248,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.281837606838,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L8_L9",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "codex",
+            "score": 0.674737762238,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.57701048951,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.248251748252,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L8_L9",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "codex",
+            "score": 0.690646853147,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.455040792541,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.354312354312,
+            "rank": 3
+          }
+        ]
+      }
+    ]
+  },
+  "All blocks": {
+    "base": [
+      {
+        "arm": "codex",
+        "score": 0.644230769231,
+        "rank": 1
+      },
+      {
+        "arm": "claude",
+        "score": 0.516025641026,
+        "rank": 2
+      },
+      {
+        "arm": "agy",
+        "score": 0.339743589744,
+        "rank": 3
+      }
+    ],
+    "sensitivity": [
+      {
+        "layer": "L3",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "codex",
+            "score": 0.648397435897,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.492414529915,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.359188034188,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L3",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "codex",
+            "score": 0.640064102564,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.539636752137,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.320299145299,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L2",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "codex",
+            "score": 0.628952991453,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.506303418803,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.364743589744,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L2",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "codex",
+            "score": 0.659508547009,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.525747863248,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.314743589744,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L8_L9",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "codex",
+            "score": 0.661276223776,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.57701048951,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.261713286713,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L8_L9",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "codex",
+            "score": 0.627185314685,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.455040792541,
+            "rank": 2
+          },
+          {
+            "arm": "agy",
+            "score": 0.417773892774,
+            "rank": 3
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+* text=auto eol=lf
+rounds/*/briefs/* -text
+rounds/*/pricing.json -text

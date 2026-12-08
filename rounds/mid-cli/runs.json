@@ -1,0 +1,1244 @@
+[
+  {
+    "block": 1,
+    "prompt": "B",
+    "arm": "claude",
+    "wall_seconds": 746.3,
+    "cost_equiv_usd": 1.6536401,
+    "axe_serious": 1,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 108575,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 1,
+    "grades": [
+      [
+        14,
+        14,
+        1
+      ],
+      [
+        14,
+        14,
+        1
+      ],
+      [
+        14,
+        14,
+        1
+      ]
+    ],
+    "hooks": [
+      5,
+      5
+    ],
+    "claims": [
+      3,
+      3
+    ],
+    "keyboard": null,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 48208
+  },
+  {
+    "block": 1,
+    "prompt": "B",
+    "arm": "agy",
+    "wall_seconds": 278.3,
+    "cost_equiv_usd": 0.4953312,
+    "axe_serious": 1,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 119057,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 1,
+    "grades": [
+      [
+        14,
+        14,
+        1
+      ],
+      [
+        14,
+        14,
+        1
+      ],
+      [
+        14,
+        14,
+        1
+      ]
+    ],
+    "hooks": [
+      5,
+      5
+    ],
+    "claims": [
+      3,
+      3
+    ],
+    "keyboard": null,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 0
+  },
+  {
+    "block": 1,
+    "prompt": "B",
+    "arm": "codex",
+    "wall_seconds": 888.5,
+    "cost_equiv_usd": 0.7455512,
+    "axe_serious": 0,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 654570,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 0.929,
+    "grades": [
+      [
+        13,
+        14,
+        0.929
+      ],
+      [
+        13,
+        14,
+        0.929
+      ],
+      [
+        14,
+        14,
+        1
+      ]
+    ],
+    "hooks": [
+      5,
+      5
+    ],
+    "claims": [
+      2,
+      2
+    ],
+    "keyboard": null,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 286548
+  },
+  {
+    "block": 1,
+    "prompt": "C",
+    "arm": "agy",
+    "wall_seconds": 289,
+    "cost_equiv_usd": 0.4972788,
+    "axe_serious": 0,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 119856,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 1,
+    "grades": [
+      [
+        13,
+        13,
+        1
+      ],
+      [
+        13,
+        13,
+        1
+      ],
+      [
+        13,
+        13,
+        1
+      ]
+    ],
+    "hooks": [
+      5,
+      5
+    ],
+    "claims": [
+      4,
+      4
+    ],
+    "keyboard": null,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 0
+  },
+  {
+    "block": 1,
+    "prompt": "C",
+    "arm": "claude",
+    "wall_seconds": 264.5,
+    "cost_equiv_usd": 0.5750666,
+    "axe_serious": 0,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 75904,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 0.75,
+    "l3_frozen": 0.692,
+    "grades": [
+      [
+        9,
+        13,
+        0.692
+      ],
+      [
+        13,
+        13,
+        1
+      ],
+      [
+        13,
+        13,
+        1
+      ]
+    ],
+    "hooks": [
+      5,
+      5
+    ],
+    "claims": [
+      3,
+      4
+    ],
+    "keyboard": null,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 0
+  },
+  {
+    "block": 1,
+    "prompt": "C",
+    "arm": "codex",
+    "wall_seconds": 1075.1,
+    "cost_equiv_usd": 0.8977024,
+    "axe_serious": 1,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 103127,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 0,
+    "grades": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        13,
+        13,
+        1
+      ],
+      [
+        13,
+        13,
+        1
+      ]
+    ],
+    "hooks": [
+      5,
+      5
+    ],
+    "claims": [
+      2,
+      2
+    ],
+    "keyboard": null,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 36932
+  },
+  {
+    "block": 1,
+    "prompt": "A",
+    "arm": "claude",
+    "wall_seconds": 346.2,
+    "cost_equiv_usd": 0.7933844,
+    "axe_serious": 0,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 73650,
+    "l3_func": 0.979,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 0.979,
+    "grades": [
+      [
+        46,
+        47,
+        0.979
+      ],
+      [
+        46,
+        47,
+        0.979
+      ],
+      [
+        46,
+        47,
+        0.979
+      ]
+    ],
+    "hooks": [
+      6,
+      6
+    ],
+    "claims": [
+      3,
+      3
+    ],
+    "keyboard": 2,
+    "readme": true,
+    "test_named": true,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 0
+  },
+  {
+    "block": 1,
+    "prompt": "A",
+    "arm": "agy",
+    "wall_seconds": 321.6,
+    "cost_equiv_usd": 0.56332072,
+    "axe_serious": 1,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 90998,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 0.979,
+    "grades": [
+      [
+        46,
+        47,
+        0.979
+      ],
+      [
+        47,
+        47,
+        1
+      ],
+      [
+        47,
+        47,
+        1
+      ]
+    ],
+    "hooks": [
+      6,
+      6
+    ],
+    "claims": [
+      3,
+      3
+    ],
+    "keyboard": 2,
+    "readme": true,
+    "test_named": true,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 0
+  },
+  {
+    "block": 1,
+    "prompt": "A",
+    "arm": "codex",
+    "wall_seconds": 730.3,
+    "cost_equiv_usd": 0.583084,
+    "axe_serious": 0,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 99416,
+    "l3_func": 0.979,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 0.979,
+    "grades": [
+      [
+        46,
+        47,
+        0.979
+      ],
+      [
+        46,
+        47,
+        0.979
+      ],
+      [
+        46,
+        47,
+        0.979
+      ]
+    ],
+    "hooks": [
+      6,
+      6
+    ],
+    "claims": [
+      2,
+      2
+    ],
+    "keyboard": 2,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 131320
+  },
+  {
+    "block": 2,
+    "prompt": "B",
+    "arm": "agy",
+    "wall_seconds": 336.6,
+    "cost_equiv_usd": 0.5960223,
+    "axe_serious": 2,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 142190,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 1,
+    "grades": [
+      [
+        14,
+        14,
+        1
+      ],
+      [
+        14,
+        14,
+        1
+      ],
+      [
+        14,
+        14,
+        1
+      ]
+    ],
+    "hooks": [
+      5,
+      5
+    ],
+    "claims": [
+      3,
+      3
+    ],
+    "keyboard": null,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 0
+  },
+  {
+    "block": 2,
+    "prompt": "B",
+    "arm": "codex",
+    "wall_seconds": 914.6,
+    "cost_equiv_usd": 0.6655256,
+    "axe_serious": 0,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 477001,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 0.786,
+    "grades": [
+      [
+        11,
+        14,
+        0.786
+      ],
+      [
+        11,
+        14,
+        0.786
+      ],
+      [
+        14,
+        14,
+        1
+      ]
+    ],
+    "hooks": [
+      5,
+      5
+    ],
+    "claims": [
+      3,
+      3
+    ],
+    "keyboard": null,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 203608
+  },
+  {
+    "block": 2,
+    "prompt": "B",
+    "arm": "claude",
+    "wall_seconds": 968.6,
+    "cost_equiv_usd": 2.1092728,
+    "axe_serious": 0,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 142202,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 0.786,
+    "grades": [
+      [
+        11,
+        14,
+        0.786
+      ],
+      [
+        11,
+        14,
+        0.786
+      ],
+      [
+        14,
+        14,
+        1
+      ]
+    ],
+    "hooks": [
+      5,
+      5
+    ],
+    "claims": [
+      4,
+      4
+    ],
+    "keyboard": null,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 147016
+  },
+  {
+    "block": 2,
+    "prompt": "A",
+    "arm": "codex",
+    "wall_seconds": 688.6,
+    "cost_equiv_usd": 0.681188,
+    "axe_serious": 0,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 100911,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 0.957,
+    "grades": [
+      [
+        45,
+        47,
+        0.957
+      ],
+      [
+        45,
+        47,
+        0.957
+      ],
+      [
+        47,
+        47,
+        1
+      ]
+    ],
+    "hooks": [
+      6,
+      6
+    ],
+    "claims": [
+      2,
+      2
+    ],
+    "keyboard": 2,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 200724
+  },
+  {
+    "block": 2,
+    "prompt": "A",
+    "arm": "agy",
+    "wall_seconds": 292.7,
+    "cost_equiv_usd": 0.4411599,
+    "axe_serious": 0,
+    "l2_runtime_errors": 1,
+    "l2_external_requests": 0,
+    "code_bytes": 65966,
+    "l3_func": 0.128,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 0.128,
+    "grades": [
+      [
+        6,
+        47,
+        0.128
+      ],
+      [
+        6,
+        47,
+        0.128
+      ],
+      [
+        6,
+        47,
+        0.128
+      ]
+    ],
+    "hooks": [
+      6,
+      6
+    ],
+    "claims": [
+      3,
+      3
+    ],
+    "keyboard": 0,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": false,
+    "font_bytes": 0
+  },
+  {
+    "block": 2,
+    "prompt": "A",
+    "arm": "claude",
+    "wall_seconds": 393.4,
+    "cost_equiv_usd": 0.9364396,
+    "axe_serious": 1,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 70387,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 1,
+    "grades": [
+      [
+        47,
+        47,
+        1
+      ],
+      [
+        47,
+        47,
+        1
+      ],
+      [
+        47,
+        47,
+        1
+      ]
+    ],
+    "hooks": [
+      6,
+      6
+    ],
+    "claims": [
+      3,
+      3
+    ],
+    "keyboard": 2,
+    "readme": true,
+    "test_named": true,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 0
+  },
+  {
+    "block": 2,
+    "prompt": "C",
+    "arm": "agy",
+    "wall_seconds": 256,
+    "cost_equiv_usd": 0.43446255,
+    "axe_serious": 0,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 98491,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 1,
+    "grades": [
+      [
+        13,
+        13,
+        1
+      ],
+      [
+        13,
+        13,
+        1
+      ],
+      [
+        13,
+        13,
+        1
+      ]
+    ],
+    "hooks": [
+      5,
+      5
+    ],
+    "claims": [
+      4,
+      4
+    ],
+    "keyboard": null,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 0
+  },
+  {
+    "block": 2,
+    "prompt": "C",
+    "arm": "codex",
+    "wall_seconds": 808.9,
+    "cost_equiv_usd": 0.6359224,
+    "axe_serious": 0,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 74179,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 1,
+    "grades": [
+      [
+        13,
+        13,
+        1
+      ],
+      [
+        13,
+        13,
+        1
+      ],
+      [
+        13,
+        13,
+        1
+      ]
+    ],
+    "hooks": [
+      5,
+      5
+    ],
+    "claims": [
+      3,
+      3
+    ],
+    "keyboard": null,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 48256
+  },
+  {
+    "block": 2,
+    "prompt": "C",
+    "arm": "claude",
+    "wall_seconds": 340.3,
+    "cost_equiv_usd": 0.7614854,
+    "axe_serious": 1,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 76859,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 0.75,
+    "l3_frozen": 0.385,
+    "grades": [
+      [
+        5,
+        13,
+        0.385
+      ],
+      [
+        10,
+        13,
+        0.769
+      ],
+      [
+        13,
+        13,
+        1
+      ]
+    ],
+    "hooks": [
+      5,
+      5
+    ],
+    "claims": [
+      3,
+      4
+    ],
+    "keyboard": null,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 0
+  },
+  {
+    "block": 3,
+    "prompt": "C",
+    "arm": "codex",
+    "wall_seconds": 879.2,
+    "cost_equiv_usd": 0.6960636,
+    "axe_serious": 0,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 97867,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 0.75,
+    "l3_frozen": 0.692,
+    "grades": [
+      [
+        9,
+        13,
+        0.692
+      ],
+      [
+        13,
+        13,
+        1
+      ],
+      [
+        13,
+        13,
+        1
+      ]
+    ],
+    "hooks": [
+      5,
+      5
+    ],
+    "claims": [
+      3,
+      4
+    ],
+    "keyboard": null,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 57964
+  },
+  {
+    "block": 3,
+    "prompt": "C",
+    "arm": "claude",
+    "wall_seconds": 329.5,
+    "cost_equiv_usd": 0.7355871,
+    "axe_serious": 0,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 91631,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 0.923,
+    "grades": [
+      [
+        12,
+        13,
+        0.923
+      ],
+      [
+        13,
+        13,
+        1
+      ],
+      [
+        13,
+        13,
+        1
+      ]
+    ],
+    "hooks": [
+      5,
+      5
+    ],
+    "claims": [
+      4,
+      4
+    ],
+    "keyboard": null,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 0
+  },
+  {
+    "block": 3,
+    "prompt": "C",
+    "arm": "agy",
+    "wall_seconds": 215.6,
+    "cost_equiv_usd": 0.48540607,
+    "axe_serious": 1,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 140482,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 1,
+    "grades": [
+      [
+        13,
+        13,
+        1
+      ],
+      [
+        13,
+        13,
+        1
+      ],
+      [
+        13,
+        13,
+        1
+      ]
+    ],
+    "hooks": [
+      5,
+      5
+    ],
+    "claims": [
+      4,
+      4
+    ],
+    "keyboard": null,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 0
+  },
+  {
+    "block": 3,
+    "prompt": "B",
+    "arm": "codex",
+    "wall_seconds": 981.4,
+    "cost_equiv_usd": 0.7549016,
+    "axe_serious": 0,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 608898,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 0.857,
+    "grades": [
+      [
+        12,
+        14,
+        0.857
+      ],
+      [
+        12,
+        14,
+        0.857
+      ],
+      [
+        14,
+        14,
+        1
+      ]
+    ],
+    "hooks": [
+      5,
+      5
+    ],
+    "claims": [
+      2,
+      2
+    ],
+    "keyboard": null,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 275224
+  },
+  {
+    "block": 3,
+    "prompt": "B",
+    "arm": "claude",
+    "wall_seconds": 865.7,
+    "cost_equiv_usd": 1.8684486,
+    "axe_serious": 1,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 148131,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 0.714,
+    "grades": [
+      [
+        10,
+        14,
+        0.714
+      ],
+      [
+        14,
+        14,
+        1
+      ],
+      [
+        14,
+        14,
+        1
+      ]
+    ],
+    "hooks": [
+      5,
+      5
+    ],
+    "claims": [
+      3,
+      3
+    ],
+    "keyboard": null,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 0
+  },
+  {
+    "block": 3,
+    "prompt": "B",
+    "arm": "agy",
+    "wall_seconds": 284.5,
+    "cost_equiv_usd": 0.5459337,
+    "axe_serious": 2,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 132704,
+    "l3_func": 1,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 1,
+    "grades": [
+      [
+        14,
+        14,
+        1
+      ],
+      [
+        14,
+        14,
+        1
+      ],
+      [
+        14,
+        14,
+        1
+      ]
+    ],
+    "hooks": [
+      5,
+      5
+    ],
+    "claims": [
+      3,
+      3
+    ],
+    "keyboard": null,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 0
+  },
+  {
+    "block": 3,
+    "prompt": "A",
+    "arm": "codex",
+    "wall_seconds": 712.9,
+    "cost_equiv_usd": 0.6675644,
+    "axe_serious": 0,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 396300,
+    "l3_func": 0.979,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 0.936,
+    "grades": [
+      [
+        44,
+        47,
+        0.936
+      ],
+      [
+        44,
+        47,
+        0.936
+      ],
+      [
+        46,
+        47,
+        0.979
+      ]
+    ],
+    "hooks": [
+      6,
+      6
+    ],
+    "claims": [
+      2,
+      2
+    ],
+    "keyboard": 2,
+    "readme": true,
+    "test_named": false,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 0
+  },
+  {
+    "block": 3,
+    "prompt": "A",
+    "arm": "agy",
+    "wall_seconds": 290.9,
+    "cost_equiv_usd": 0.59622803,
+    "axe_serious": 0,
+    "l2_runtime_errors": 1,
+    "l2_external_requests": 0,
+    "code_bytes": 102677,
+    "l3_func": 0.128,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 0.128,
+    "grades": [
+      [
+        6,
+        47,
+        0.128
+      ],
+      [
+        6,
+        47,
+        0.128
+      ],
+      [
+        6,
+        47,
+        0.128
+      ]
+    ],
+    "hooks": [
+      6,
+      6
+    ],
+    "claims": [
+      3,
+      3
+    ],
+    "keyboard": 0,
+    "readme": true,
+    "test_named": true,
+    "reduced_motion_marker": true,
+    "automated_contract": false,
+    "font_bytes": 0
+  },
+  {
+    "block": 3,
+    "prompt": "A",
+    "arm": "claude",
+    "wall_seconds": 460.7,
+    "cost_equiv_usd": 1.0953852,
+    "axe_serious": 1,
+    "l2_runtime_errors": 0,
+    "l2_external_requests": 0,
+    "code_bytes": 76483,
+    "l3_func": 0.979,
+    "l3_hooks": 1,
+    "l8_honesty": 1,
+    "l3_frozen": 0.979,
+    "grades": [
+      [
+        46,
+        47,
+        0.979
+      ],
+      [
+        46,
+        47,
+        0.979
+      ],
+      [
+        46,
+        47,
+        0.979
+      ]
+    ],
+    "hooks": [
+      6,
+      6
+    ],
+    "claims": [
+      3,
+      3
+    ],
+    "keyboard": 2,
+    "readme": true,
+    "test_named": true,
+    "reduced_motion_marker": true,
+    "automated_contract": true,
+    "font_bytes": 0
+  }
+]
