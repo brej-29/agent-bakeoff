@@ -7,7 +7,7 @@
   "workers_dev": true,
   "assets": { "binding": "ASSETS", "directory": "dist/worker" },
   "d1_databases": [
-    { "binding": "DB", "database_name": "agent-bakeoff", "database_id": "PASTE_THE_ID_FROM_D1_CREATE" }
+    { "binding": "DB", "database_name": "agent-bakeoff", "database_id": "0422c4e1-2153-4d98-b179-6c00e14eea0b" }
   ],
   "triggers": { "crons": ["17 3 * * *"] },
   "observability": { "enabled": false }

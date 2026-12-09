@@ -31,6 +31,9 @@ const seen=[],wenv={ASSETS:{fetch:r=>{seen.push(new URL(r.url).pathname);return 
 assert.equal((await worker.fetch(new Request('https://x.example/agent-bakeoff'),wenv)).headers.get('Location'),'https://x.example/agent-bakeoff/');
 for(const u of ['/agent-bakeoff/site.css','/site.css','/agent-bakeoff/'])await worker.fetch(new Request('https://x.example'+u),wenv);
 assert.deepEqual(seen,['/site.css','/site.css','/'],'forwarded paths reach the same assets');
+const tidy={ASSETS:{fetch:r=>new Response(null,{status:307,headers:{Location:new URL(r.url).origin+'/numbers'}})},DB:db};
+assert.equal((await worker.fetch(new Request('https://x.example/agent-bakeoff/numbers.html'),tidy)).headers.get('Location'),'/agent-bakeoff/numbers','asset redirects keep the prefix');
+assert.equal((await worker.fetch(new Request('https://x.example/numbers.html'),tidy)).headers.get('Location'),'https://x.example/numbers','direct visits are left alone');
 assert.equal((await (await worker.fetch(new Request('https://x.example/agent-bakeoff/api/stats'),wenv)).json()).plays,7);
 assert.equal((await worker.fetch(new Request('https://x.example/agent-bakeoff/api/round',{method:'POST'}),wenv)).status,503,'no secrets, no reveal');
 assert.equal((await send(round,{origin:'https://elsewhere.example'})).status,403);
