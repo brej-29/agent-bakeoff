@@ -6,7 +6,7 @@ The site runs as a separate Worker named `agent-bakeoff`. The portfolio at breje
 |---|---|---|
 | Worker `agent-bakeoff` | this repo, [wrangler.jsonc](../wrangler.jsonc) | Serves the site, the reveal route `api/round` and the live counts `api/stats` |
 | D1 database `agent-bakeoff` | Cloudflare | Practice rounds only, as described in [the ballot notes](../ballot/README.md) |
-| Forwarder | portfolio repo, two small files shown below | Hands `/agent-bakeoff` and everything under it to the Worker |
+| Forwarder | portfolio repo (`LastFableBuild`, branch `agent-bakeoff-forwarder`), two small files shown below | Hands `/agent-bakeoff` and everything under it to the Worker |
 
 ## Worker, once
 
@@ -38,11 +38,13 @@ Use a fresh random value for `BALLOT_SECRET`, not any study credential.
 
 ## Forwarder on the portfolio
 
-1. In the root of the portfolio repo (next to `package.json`), create `functions/agent-bakeoff.js` and `functions/agent-bakeoff/[[path]].js`, each with this one line. Cloudflare Pages picks up a root `functions` folder when it builds from Git. The first file answers `/agent-bakeoff`, the second everything under it.
+1. In the root of the portfolio repo (next to `package.json`), create `functions/agent-bakeoff.js` and `functions/agent-bakeoff/[[path]].js`, The first answers `/agent-bakeoff`, the second everything under it and simply re-exports the first. Cloudflare Pages picks up a root `functions` folder when it builds from Git, or when `wrangler pages deploy dist` runs from the repo root.
 
    ```js
-   export const onRequest=({request,env})=>env.BAKEOFF.fetch(request);
+   export const onRequest = ({ request, env, next }) => (env.BAKEOFF ? env.BAKEOFF.fetch(request) : next());
    ```
+
+   Without the binding, requests fall through to the portfolio unchanged, so the files are safe to ship first.
 
 2. In the Pages project, add a service binding named `BAKEOFF` that points at the `agent-bakeoff` Worker (Settings, Bindings).
 3. Redeploy the portfolio. `https://brejesh.is-a.dev/agent-bakeoff/` then serves the Worker. A visit to `/agent-bakeoff` without the slash is redirected so relative links resolve.
