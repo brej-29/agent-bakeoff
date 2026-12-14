@@ -49,7 +49,7 @@ function speed(runs){
  let g='';
  for(let m=0;m<=maxM;m+=5)g+='<line class="gl" x1="'+x(m)+'" x2="'+x(m)+'" y1="'+T+'" y2="'+(H-B)+'"/><text class="ax" x="'+x(m)+'" y="'+(H-B+22)+'" text-anchor="middle">'+m+' min</text>';
  for(let c=0;c<=maxC+.001;c+=.6)g+='<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(c)+'" y2="'+y(c)+'"/><text class="ax" x="'+(L-10)+'" y="'+(y(c)+4)+'" text-anchor="end">$'+fmt(c,2)+'</text>';
- g+='<text class="ax t" x="'+((L+W-R)/2)+'" y="'+(H-10)+'" text-anchor="middle">Build time</text><text class="ax t" transform="translate(16 '+((T+H-B)/2)+') rotate(-90)" text-anchor="middle">API price</text>';
+ g+='<text class="ax t" x="'+((L+W-R)/2)+'" y="'+(H-10)+'" text-anchor="middle">Build time</text><text class="ax t" transform="translate(16 '+((T+H-B)/2)+') rotate(-90)" text-anchor="middle">List-price cost</text>';
  g+='<line id="now" class="now" x1="0" x2="0" y1="'+T+'" y2="'+(H-B)+'" style="'+at(x(0),0)+'"/>';
  g+=runs.map((r,i)=>'<g class="pt '+r.arm+'" data-i="'+i+'" style="'+at(x(r.wall_seconds/60),y(r.cost_equiv_usd))+'"><g class="in">'+shape(r.arm,7)+'</g></g>').join('');
  g+=arms.map(a=>'<g class="mean '+a+'" data-a="'+a+'"><g class="in">'+shape(a,15)+'<text x="20" y="5">'+names[a]+' average</text></g></g>').join('');
@@ -139,7 +139,7 @@ function footprint(runs){
 const measures={
  l3_func:['L3','Working features','Share of tested behaviours that worked after the second grader fix.','%',1],
  wall_seconds:['L1','Build time','Minutes from the start of the run to completion.',' min',1,60],
- cost_equiv_usd:['L1','API price','What the recorded tokens would cost at the pinned list prices.',' USD',2],
+ cost_equiv_usd:['L1','List-price cost','What the recorded tokens would cost at the pinned list prices.',' USD',2],
  axe_serious:['L2','Accessibility findings','Serious or critical issues found by the automated scanner, per build.','',2],
  l2_runtime_errors:['L2','Browser errors','Errors recorded while opening or using the build, per build.','',2],
  code_bytes:['L2','Code size','Kilobytes of code delivered with the build.',' KB',0,1000],

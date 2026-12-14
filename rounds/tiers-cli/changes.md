@@ -1,0 +1,26 @@
+# What changed, and when
+
+| Date in India | What happened | Change and effect |
+| --- | --- | --- |
+| December 10, before freeze | Gemini 3.8 Flash was not in the signed-in model list and its probe failed. | By owner decision, Gemini 4 Neon ran in the low group. Neon is priced above the mid-group Gemini model, so it is labelled wherever it appears. |
+| December 10, before freeze | The owner matched models by role (Frontier, Balanced, Fast). | Shown as an alternative view only, because it came after the mid-tier results. |
+| December 10 to 14 | Three tier-study run folders held a package-manager link, which the frozen scan rule treats as blocking: Claude Opus 5.5 on brief B, GPT-6.2 Astra on brief A and Claude Haiku 5.5 on brief B. | Marked invalid and never rerun, under a rule the owner chose not to amend. No credential or secret was found in any of them, so these exclusions are conservative. |
+| December 14, third high replicate | One Claude Opus 5.5 attempt on brief B stopped on a tool permission denial. | Marked invalid and never rerun. Claude Opus 5.5 has 7 of 9 valid attempts and a single valid run on brief B. |
+| December 14, before the add-on | The pinned codex-cli 0.171.0 did not offer GPT-6.3 Astra. The first add-on registration, `astra63-v1`, was frozen but never run. | `astra63-v2` changed only the Codex build, to 0.177.4. The GPT-6.3 Astra comparison with the other Codex models spans two client builds. |
+| December 14, after the first add-on replicate | The first replicate was complete, graded and valid. The owner asked for the remaining two without waiting for a new date. | **Amendment, `astra63-v2.1`.** Removed the distinct-date requirement for the add-on only. Its three replicates ran on one day, so they share day-to-day conditions and are less independent than every other model's replicates. Nothing else changed. |
+
+Across both studies, 32 private scan review flags (22 in the tier study, 10 in the add-on) were examined. None was a blocking finding and none matched a real credential. They sat in the tools' own session logs and caches, not in delivered builds, and the owner closed them as false positives. Archive clearance is separate from the export scan of these public files.
+
+All other attempts were valid. Valid attempts by model: Claude Opus 5.5 7/9, GPT-6.2 Astra 8/9, Claude Haiku 5.5 8/9, every other model 9/9.
+
+## Limits
+
+- Three briefs and three replicates per model. Differences of a few points sit inside the spread between replicates.
+- Ranks across the ten models are descriptive. Only ranks within a group of three follow the registered analysis.
+- The groups ran on different dates: the mid group from November 29 to December 8, the others from December 10.
+- GPT-6.3 Astra ran its three replicates on one day, by an owner-approved amendment, on a newer Codex build.
+- Gemini 4 Neon ran in the low group but is priced above Gemini 4 Hydrogen in the mid group.
+- Four attempts were excluded and never rerun.
+- Cost is an API list-price equivalent from pinned rates and each tool's own token accounting. It is not what a subscription charges.
+- The harness operator was an AI model from one of the three tested vendors, which is a disclosed conflict. Scoring was automated by the pinned grader. Exclusions and review dispositions were decided by the human owner.
+- The browser and accessibility probes do not establish full accessibility. Visual quality, translation quality and responsive behaviour were not scored.

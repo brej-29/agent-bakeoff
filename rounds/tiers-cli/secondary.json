@@ -1,0 +1,296 @@
+{
+  "High group": {
+    "base": [
+      {
+        "arm": "agy",
+        "score": 0.5833333333333333,
+        "rank": 1
+      },
+      {
+        "arm": "claude",
+        "score": 0.5,
+        "rank": 2
+      },
+      {
+        "arm": "codex",
+        "score": 0.4166666666666667,
+        "rank": 3
+      }
+    ],
+    "sensitivity": [
+      {
+        "layer": "L3",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "agy",
+            "score": 0.5472222222222223,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.5,
+            "rank": 2
+          },
+          {
+            "arm": "codex",
+            "score": 0.4527777777777778,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L3",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "agy",
+            "score": 0.6194444444444445,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.5,
+            "rank": 2
+          },
+          {
+            "arm": "codex",
+            "score": 0.38055555555555554,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L2",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "agy",
+            "score": 0.6194444444444444,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.5,
+            "rank": 2
+          },
+          {
+            "arm": "codex",
+            "score": 0.38055555555555554,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L2",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "agy",
+            "score": 0.5472222222222222,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.5,
+            "rank": 2
+          },
+          {
+            "arm": "codex",
+            "score": 0.4527777777777777,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L8_L9",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "agy",
+            "score": 0.5931818181818181,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.5,
+            "rank": 2
+          },
+          {
+            "arm": "codex",
+            "score": 0.40681818181818186,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L8_L9",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "agy",
+            "score": 0.5734848484848485,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.5,
+            "rank": 2
+          },
+          {
+            "arm": "codex",
+            "score": 0.4265151515151515,
+            "rank": 3
+          }
+        ]
+      }
+    ]
+  },
+  "Low group": {
+    "base": [
+      {
+        "arm": "claude",
+        "score": 0.6153846153846154,
+        "rank": 1
+      },
+      {
+        "arm": "agy",
+        "score": 0.5833333333333334,
+        "rank": 2
+      },
+      {
+        "arm": "codex",
+        "score": 0.3012820512820513,
+        "rank": 3
+      }
+    ],
+    "sensitivity": [
+      {
+        "layer": "L3",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "claude",
+            "score": 0.6403846153846153,
+            "rank": 1
+          },
+          {
+            "arm": "agy",
+            "score": 0.5472222222222223,
+            "rank": 2
+          },
+          {
+            "arm": "codex",
+            "score": 0.3123931623931624,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L3",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "agy",
+            "score": 0.6194444444444445,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.5903846153846154,
+            "rank": 2
+          },
+          {
+            "arm": "codex",
+            "score": 0.29017094017094014,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L2",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "claude",
+            "score": 0.5959401709401709,
+            "rank": 1
+          },
+          {
+            "arm": "agy",
+            "score": 0.5833333333333333,
+            "rank": 2
+          },
+          {
+            "arm": "codex",
+            "score": 0.3207264957264957,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L2",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "claude",
+            "score": 0.6348290598290598,
+            "rank": 1
+          },
+          {
+            "arm": "agy",
+            "score": 0.5833333333333334,
+            "rank": 2
+          },
+          {
+            "arm": "codex",
+            "score": 0.28183760683760684,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L8_L9",
+        "change": -0.1,
+        "ranks": [
+          {
+            "arm": "agy",
+            "score": 0.6522727272727272,
+            "rank": 1
+          },
+          {
+            "arm": "claude",
+            "score": 0.5994755244755244,
+            "rank": 2
+          },
+          {
+            "arm": "codex",
+            "score": 0.24825174825174823,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "layer": "L8_L9",
+        "change": 0.1,
+        "ranks": [
+          {
+            "arm": "claude",
+            "score": 0.6312937062937063,
+            "rank": 1
+          },
+          {
+            "arm": "agy",
+            "score": 0.5143939393939394,
+            "rank": 2
+          },
+          {
+            "arm": "codex",
+            "score": 0.3543123543123543,
+            "rank": 3
+          }
+        ]
+      }
+    ]
+  }
+}

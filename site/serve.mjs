@@ -18,12 +18,12 @@ const secret=path.join(work,'practice-key');
 if(!fs.existsSync(secret))fs.writeFileSync(secret,randomBytes(32).toString('hex'),{flag:'wx',mode:0o600});
 const key=fs.readFileSync(secret,'utf8');
 await expire(db);
-const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.md':'text/plain','.txt':'text/plain','.png':'image/png','.woff2':'font/woff2','':'text/plain'};
+const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.md':'text/plain','.txt':'text/plain','.webp':'image/webp','.png':'image/png','.woff2':'font/woff2','':'text/plain'};
 const port=Number(process.env.PREVIEW_PORT||4173),host='127.0.0.1',base=process.env.BASE_PATH||'/';
 const api=process.env.PRACTICE_API!=='off';
 // Same layout as the static export: site files at the root, plus README, LICENSE and the round evidence.
 const files=new Map(JSON.parse(fs.readFileSync(path.join(root,'release/files.json'),'utf8')).flatMap(p=>
- p.startsWith('site/')&&!p.endsWith('.mjs')?[[p.slice(5),p]]:/^(README\.md|LICENSE|rounds\/mid-cli\/.+)$/.test(p)?[[p,p]]:[]));
+ p.startsWith('site/')&&!p.endsWith('.mjs')?[[p.slice(5),p]]:/^(README\.md|LICENSE|rounds\/(?:mid-cli|tiers-cli)\/.+)$/.test(p)?[[p,p]]:[]));
 http.createServer(async(req,res)=>{
  try{
   if(req.headers.host!==host+':'+port){res.writeHead(403).end();return}

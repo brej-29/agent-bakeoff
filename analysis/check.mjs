@@ -22,15 +22,18 @@ for (const row of rows) {
   near(row.grades[2][2],row.l3_func);
   near(row.grades[0][2],row.l3_frozen);
 }
+// Recompute every prompt cell, pooled mean, rank, interval and composite scenario from the run rows.
+function verify(rows,scopes,secondary,select) {
+let count=0;
 for (const [scope,endpoints] of Object.entries(scopes)) {
-  const blocks = scope==='All blocks'?[1,2,3]:scope.match(/\d/g).map(Number);
+  const keep=select(scope);
   const normalized = {};
   for (const [metric,endpoint] of Object.entries(endpoints)) {
-    const bounds=intervals(rows.filter(r=>blocks.includes(r.block)),metric);
+    const bounds=intervals(rows.filter(keep),metric);
     const values = {};
     for (const arm of arms) {
       const cells=['A','B','C'].map(prompt=>{
-        const runs=rows.filter(r=>blocks.includes(r.block)&&r.arm===arm&&r.prompt===prompt);
+        const runs=rows.filter(r=>keep(r)&&r.arm===arm&&r.prompt===prompt);
         const expected=endpoint.prompts[prompt].find(r=>r.arm===arm);
         assert.equal(runs.length,expected.n);
         const value=mean(runs.map(r=>r[metric]));
@@ -46,6 +49,7 @@ for (const [scope,endpoints] of Object.entries(scopes)) {
       const tied=delta.filter(x=>Math.abs(x)<1e-10).length;
       const result=endpoint.pooled.find(x=>x.arm===arm);
       bounds[arm].forEach((v,i)=>near(v,result.interval_95[i]));
+      count++;
       near(result.mean,values[arm]);
       assert.equal(result.rank,1+better);
       normalized[metric][arm]=1-(better+(tied-1)/2)/2;
@@ -65,4 +69,21 @@ for (const [scope,endpoints] of Object.entries(scopes)) {
     }
   }
 }
-console.log('Verified input hashes, 27 grade histories, prompt means, pooled ranks, 150 bootstrap intervals and all composite scenarios.');
+return count;
+}
+const mid=verify(rows,scopes,secondary,scope=>{const blocks=scope==='All blocks'?[1,2,3]:scope.match(/\d/g).map(Number);return r=>blocks.includes(r.block)});
+assert.equal(mid,150);
+
+// High and low groups, and the GPT-6.3 Astra add-on, from the tier export.
+const tdir=new URL('../rounds/tiers-cli/',import.meta.url);
+const tjson=name=>JSON.parse(readFileSync(new URL(name+'.json',tdir)));
+const trows=tjson('runs');
+assert.equal(trows.length,63);
+assert.equal(new Set(trows.map(r=>[r.group,r.block,r.prompt,r.arm].join('/'))).size,63);
+assert.deepEqual(trows.filter(r=>!r.valid).map(r=>r.exclusion).sort(),['permission_denial','scan_link_rule','scan_link_rule','scan_link_rule']);
+const tiersPins=tjson('commitments').find(c=>c.version==='astra63-v2.1').inputs;
+assert.equal(createHash('sha256').update(readFileSync(new URL('pricing.json',tdir))).digest('hex'),tiersPins['harness/audit/pricing.json']);
+for (const [file,hash] of Object.entries(tiersPins).filter(([k])=>k.startsWith('prompt_'))) assert.equal(createHash('sha256').update(read('briefs/'+file)).digest('hex'),hash);
+const tiers=verify(trows,tjson('endpoints'),tjson('secondary'),scope=>{const g=scope.split(' ')[0].toLowerCase();return r=>r.valid&&r.group===g});
+assert.equal(tiers,48);
+console.log('Verified input hashes, 27 grade histories, prompt means, pooled ranks, '+(mid+tiers)+' bootstrap intervals and all composite scenarios, for the mid tier and the high and low groups.');

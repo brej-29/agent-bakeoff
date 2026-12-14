@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; frame-src blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#e9ecec">
+<title>Blind test: can you tell which AI built it? · Agent Bakeoff</title>
+<meta name="description" content="Claude, Codex and Gemini each built the same app. Try the three live builds with the names hidden, pick a favourite and guess who made each.">
+<meta property="og:title" content="Blind test: can you tell which AI built it?">
+<meta property="og:description" content="Three live builds of one app, names hidden. Pick a favourite, then name the makers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://brejesh.is-a.dev/agent-bakeoff/judge.html">
+<meta property="og:image" content="https://brejesh.is-a.dev/agent-bakeoff/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agent Bakeoff blind test.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="page.js"></script>
+<script type="module" src="game.js"></script>
+</head>
+<body class="judge">
+<a class="skip" href="#play">Skip to the test</a>
+<header class="rail">
+ <a class="word" href="./"><span>Agent</span> <span>Bakeoff</span></a>
+ <div class="dock">
+  <nav aria-label="Pages"><a href="./"><i aria-hidden="true">01</i>Home</a><a href="results.html"><i aria-hidden="true">02</i>Numbers</a><a href="judge.html" aria-current="page"><i aria-hidden="true">03</i>Blind test</a><a href="numbers.html"><i aria-hidden="true">04</i>Mid tier</a></nav>
+  <button type="button" class="theme" id="theme" aria-pressed="false"><span class="sr">Dark theme</span></button>
+ </div>
+</header>
+
+<main>
+<section class="lineup" id="play" aria-labelledby="play-title">
+ <div class="jhead">
+  <h1 id="play-title">Three builds. No names. <em>Who made which?</em></h1>
+  <p class="lede">Claude Sonnet 5.5, GPT-6.2 Sol and Gemini 4 Hydrogen were given the same brief and built the same app. Open each live build, pick your favourite, then guess the maker of each.</p>
+  <p class="live" id="live"><span id="live-text"></span><span id="live-avg"></span></p>
+ </div>
+
+ <div class="brief" id="brief">
+  <p class="round" id="round">Round 1 of 3</p>
+  <div><h2 id="brief-name">Loading the lineup</h2><p id="brief-job"></p></div>
+  <a id="brief-link" href="rounds/mid-cli/briefs/prompt_A_script_explorer.md">Read the exact brief</a>
+ </div>
+
+ <ol class="steps" aria-label="How it works">
+  <li id="step-try"><b aria-hidden="true">1</b><span>Try<span class="long"> each build</span></span></li>
+  <li id="step-pin"><b aria-hidden="true">2</b><span>Pick<span class="long"> a favourite</span></span></li>
+  <li id="step-tag"><b aria-hidden="true">3</b><span>Guess<span class="long"> the makers</span></span></li>
+  <li id="step-reveal"><b aria-hidden="true">4</b>Reveal</li>
+ </ol>
+
+ <div class="wall" id="wall" aria-live="off"></div>
+ <noscript><p class="noscript">The test needs JavaScript. The builds' numbers are on <a href="results.html">the numbers page</a>.</p></noscript>
+
+ <div class="lockbar">
+  <p id="progress" role="status">Pick a favourite and guess all three makers to reveal.</p>
+  <button type="button" class="go" id="reveal" disabled>Reveal the makers</button>
+ </div>
+
+ <section class="casefile" id="casefile" hidden tabindex="-1" aria-labelledby="case-title">
+  <p class="stamp" id="stamp"></p>
+  <h2 id="case-title"></h2>
+  <p id="case-ribbon" class="ribbonline"></p>
+  <div class="facts" id="facts"></div>
+  <p class="crowd" id="crowd" hidden></p>
+  <div class="caseactions"><button type="button" class="go" id="next">Next round</button></div>
+ </section>
+
+ <section class="final" id="final" hidden tabindex="-1" aria-labelledby="final-title">
+  <div class="finalcard">
+   <p class="finalscore"><b id="final-score">0</b><span>of 9 makers named</span></p>
+   <h2 id="final-title"></h2>
+   <p id="final-line"></p>
+   <p id="final-ribbons" class="ribbonline"></p>
+   <p class="chance">Guessing at random names 3 of 9 on average.</p>
+  </div>
+  <div class="shareblock">
+   <canvas id="card" width="1200" height="630" role="img" aria-label="Your result card"></canvas>
+   <div class="shareactions">
+    <button type="button" class="go" id="share">Share my result</button>
+    <button type="button" id="copy">Copy text</button>
+    <button type="button" id="download">Download card</button>
+    <button type="button" id="again">Play again</button>
+   </div>
+   <p id="sharestatus" role="status"></p>
+  </div>
+ </section>
+</section>
+
+<section class="archive" id="all" aria-labelledby="all-title">
+ <div class="ahead">
+  <h2 id="all-title">All 27 live builds</h2>
+  <p>Three apps, three attempts each, one build per model per attempt. The makers stay hidden unless you ask.</p>
+  <label class="spoiler"><input type="checkbox" id="spoil"> Show who built each</label>
+ </div>
+ <div class="shelves" id="shelves"></div>
+ <ul class="aboutbuilds">
+  <li>These are faithful copies of the builds with one difference: the export dropped fonts and images. Fonts were restored from the same open-source families each build asked for. Three Codex festival builds still miss their photos.</li>
+  <li>Your picks here are for fun and are not part of the study's scores. Only the mid price group's builds are playable; the other models' builds are shown as screenshots on the home page.</li>
+ </ul>
+</section>
+</main>
+
+<footer class="foot">
+ <p><b>Agent Bakeoff</b>. A small, pre-registered study of AI coding agents, run November to December 2026.</p>
+ <p>Code MIT. Study text and numbers CC BY 4.0. Builds belong to the study. Fonts under the SIL Open Font License.</p>
+</footer>
+
+<dialog id="viewer" aria-labelledby="viewer-title">
+ <div class="viewerbar">
+  <h2 id="viewer-title">Entry</h2>
+  <div class="viewertools" id="viewer-tools"></div>
+  <button type="button" class="close" id="viewer-close">Close</button>
+ </div>
+ <div class="viewerbody" id="viewer-body"></div>
+</dialog>
+</body>
+</html>

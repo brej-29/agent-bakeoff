@@ -36,13 +36,13 @@ const restored={
 };
 const fontCache=new Map();
 function fontData(name){
- if(!fontCache.has(name))fontCache.set(name,fetch(here('fonts/builds/'+name+'.woff2')).then(r=>{if(!r.ok)throw Error();return r.blob()}).then(b=>new Promise(resolve=>{const f=new FileReader();f.onload=()=>resolve(f.result);f.readAsDataURL(b)})).catch(()=>'about:blank'));
+ if(!fontCache.has(name))fontCache.set(name,fetch(here('fonts/builds/'+name+'.woff2')).then(r=>{if(!r.ok)throw Error();return r.blob()}).then(b=>new Promise(resolve=>{const f=new FileReader();f.onload=()=>resolve(f.result);f.readAsDataURL(b)})).catch(()=>'data:,'));
  return fontCache.get(name);
 }
 // Build a single offline document. Only reviewed, local text assets can enter it.
 async function assemble(files,id){
  const attribute=(tag,name)=>tag.match(new RegExp('\\b'+name+'\\s*=\\s*["\']([^"\']+)["\']','i'))?.[1];
- const svgURL=key=>files[key]&&key.endsWith('.svg')?here('builds/'+id+'/'+key):'about:blank';
+ const svgURL=key=>files[key]&&key.endsWith('.svg')?here('builds/'+id+'/'+key):'data:,';
  const fonts={};
  for(const text of Object.values(files))for(const [,src] of text.matchAll(/url\(\s*['"]?([^'")\s]+\.woff2)/gi)){const n=restored[src.split('/').pop()];if(n)fonts[n]=await fontData(n)}
  const deferred=[];

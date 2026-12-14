@@ -17,7 +17,7 @@ const runFor=(card,arm)=>runs.find(r=>r.block===card.block&&r.prompt===card.prom
 const ribbonText=list=>{
  const n={};for(const a of list)n[a]=(n[a]||0)+1;
  const parts=Object.entries(n).sort((a,b)=>b[1]-a[1]).map(([a,c])=>names[a]+(c>1?' '+(c===2?'twice':c+' times'):' once'));
- return parts.length?'My ribbons went to '+parts.join(', ')+'.':'';
+ return parts.length?'My favourites were built by '+parts.join(', ')+'.':'';
 };
 
 function newGame(){
@@ -40,8 +40,8 @@ function startRound(){
 function entry(card,i){
  const el=document.createElement('article');
  el.className='entry';el.dataset.i=i;
- el.innerHTML='<div class="shot"><button type="button" class="tryit"><span>Try entry '+(i+1)+'</span></button><span class="rosette" aria-hidden="true"><b>My pick</b></span></div>'
-  +'<div class="plate"><p class="num">Entry <b>'+(i+1)+'</b></p><p class="flapname" aria-live="polite"></p><button type="button" class="pin" aria-pressed="false">Pin ribbon</button></div>'
+ el.innerHTML='<div class="shot"><button type="button" class="tryit"><span>Try entry '+(i+1)+'</span></button><span class="fav" aria-hidden="true">Favourite</span></div>'
+  +'<div class="plate"><p class="num">Entry <b>'+(i+1)+'</b></p><p class="flapname" aria-live="polite"></p><button type="button" class="pin" aria-pressed="false">Pick as favourite</button></div>'
   +tagGroup(i,'tag')+'<p class="verdict"></p>';
  el.querySelector('.shot').prepend(preview(card,'Entry '+(i+1),{mini:true}));
  el.querySelector('.tryit').onclick=()=>openEntry(i);
@@ -73,7 +73,7 @@ function sync(pinned){
   const i=Number(scope.dataset.i);
   const pin=scope.querySelector('.pin');
   pin.setAttribute('aria-pressed',String(round.ribbon===i));
-  pin.textContent=round.ribbon===i?'Ribbon pinned':'Pin ribbon';
+  pin.textContent=round.ribbon===i?'Your favourite':'Pick as favourite';
   pin.disabled=round.revealed;
   for(const input of scope.querySelectorAll('.tags input')){input.checked=round.tags[i]===input.value;input.disabled=round.revealed}
   scope.classList.toggle('picked',round.ribbon===i);
@@ -86,8 +86,8 @@ function sync(pinned){
  $('reveal').disabled=!done||round.revealed;
  if(wasOff&&!$('reveal').disabled)replay($('reveal'),'sweep');
  $('reveal').hidden=round.revealed;
- const missing=[round.ribbon===null&&'pin your ribbon on one build',!round.tags.every(Boolean)&&'tag all three builders'].filter(Boolean);
- $('progress').textContent=round.revealed?'Revealed. See how you did below.':missing.length?'To reveal: '+missing.join(' and ')+'.':'Ready. Lock in your answers to see who built what.';
+ const missing=[round.ribbon===null&&'pick a favourite',!round.tags.every(Boolean)&&'guess all three makers'].filter(Boolean);
+ $('progress').textContent=round.revealed?'Revealed. See how you did below.':missing.length?'To reveal: '+missing.join(' and ')+'.':'Ready. Reveal to see who built what.';
 }
 
 // The answer key comes from the optional ballot service when it is deployed, otherwise from a static file loaded only now.
@@ -101,20 +101,12 @@ async function answers(){
  key??=await fetch('builds/key.json').then(r=>{if(!r.ok)throw Error();return r.json()});
  return {arms:ids.map(id=>key.find(k=>k.id===id).arm),limited:ids.map(id=>key.find(k=>k.id===id).limited)};
 }
+// The maker's name is typeset into place: it starts hairline and narrow, then settles.
 function flip(el,word){
- const target=word.toUpperCase();
- if(still()){el.textContent=word;return Promise.resolve()}
- const glyphs='ABCDEGILMNORSUX',spans=[...target].map(()=>{const s=document.createElement('span');s.setAttribute('aria-hidden','true');return s});
- const label=document.createElement('b');label.className='sr';label.textContent=word;
- el.replaceChildren(label,...spans);
- return new Promise(resolve=>{
-  let tick=0;
-  const t=setInterval(()=>{
-   tick++;
-   spans.forEach((s,k)=>{s.textContent=tick>4+k*2?target[k]:glyphs[(tick*7+k*3)%glyphs.length];s.classList.toggle('set',tick>4+k*2)});
-   if(tick>5+target.length*2){clearInterval(t);resolve()}
-  },55);
- });
+ el.textContent=word;
+ if(still())return Promise.resolve();
+ el.classList.remove('setname');void el.offsetWidth;el.classList.add('setname');
+ return new Promise(resolve=>setTimeout(resolve,650));
 }
 async function reveal(){
  const button=$('reveal');button.disabled=true;$('progress').textContent='Checking the records.';
@@ -133,17 +125,17 @@ async function reveal(){
  const n=correct.filter(Boolean).length;
  $('stamp').textContent=n+' of 3 named';
  $('case-title').textContent=['Not one. These AIs fooled you.','One right. Harder than it looks.','Two of three. Sharp eye.','All three. You know your AIs.'][n];
- $('case-ribbon').textContent='Your ribbon went to the '+names[fav]+' build.';
+ $('case-ribbon').textContent='Your favourite was the '+names[fav]+' build.';
  $('facts').replaceChildren(...round.entries.map((card,i)=>{
   const arm=round.arms[i],r=runFor(card,arm),[pass,total]=r.grades[2];
   const row=document.createElement('article');row.className='fact'+(i===round.ribbon?' fav':'');
-  row.innerHTML='<h3><span>Entry '+(i+1)+'</span> '+names[arm]+'</h3><p class="trait"></p><dl><div><dt>Build time</dt><dd>'+minutes(r.wall_seconds)+'</dd></div><div><dt>API price</dt><dd>$'+r.cost_equiv_usd.toFixed(2)+'</dd></div><div><dt>Checks passed</dt><dd>'+pass+' of '+total+'</dd></div><div><dt>Serious accessibility issues</dt><dd>'+r.axe_serious+'</dd></div></dl>'+(result.limited?.[i]?'<p class="limit">This copy misses some original art or fonts, restored where open-source versions exist.</p>':'');
+  row.innerHTML='<h3><span>Entry '+(i+1)+'</span> '+names[arm]+'</h3><p class="trait"></p><dl><div><dt>Build time</dt><dd>'+minutes(r.wall_seconds)+'</dd></div><div><dt>List-price cost</dt><dd>$'+r.cost_equiv_usd.toFixed(2)+'</dd></div><div><dt>Checks passed</dt><dd>'+pass+' of '+total+'</dd></div><div><dt>Serious accessibility issues</dt><dd>'+r.axe_serious+'</dd></div></dl>'+(result.limited?.[i]?'<p class="limit">This copy misses some original art or fonts, restored where open-source versions exist.</p>':'');
   row.querySelector('.trait').textContent=traits[arm];
   return row;
  }));
  const crowd=result.crowd;
  $('crowd').hidden=!crowd;
- if(crowd)$('crowd').textContent='Across '+crowd.plays+' plays of this lineup, '+crowd.same+'% pinned their ribbon on the same build as you, and players named '+crowd.correct+' of 3 on average.';
+ if(crowd)$('crowd').textContent='Across '+crowd.plays+' plays of this lineup, '+crowd.same+'% picked the same favourite as you, and players named '+crowd.correct+' of 3 on average.';
  $('next').textContent=game.round<2?'Next round':'See your result';
  $('casefile').hidden=false;$('casefile').focus({preventScroll:true});
  $('casefile').scrollIntoView({behavior:still()?'auto':'smooth',block:'nearest'});
@@ -171,25 +163,24 @@ function shareText(){
 }
 const pageURL=()=>location.href.split('#')[0];
 async function drawCard(score,title){
- await Promise.all(['900 100px "Big Shoulders"','600 30px "Public Sans"'].map(f=>document.fonts.load(f)));
+ await Promise.all(['900 100px Archivo','500 30px Archivo'].map(f=>document.fonts.load(f)));
  const c=$('card'),x=c.getContext('2d');
- x.fillStyle='#c9ced1';x.fillRect(0,0,1200,630);
- x.strokeStyle='rgba(21,24,27,.28)';x.lineWidth=2;
- for(let y=70;y<630;y+=56){x.beginPath();x.moveTo(0,y);x.lineTo(1200,y);x.stroke()}
- x.fillStyle='#15181b';x.font='800 34px "Big Shoulders"';x.fillText('AGENT BAKEOFF',60,72);
- x.font='900 280px "Big Shoulders"';x.fillText(score+'/9',52,350);
- x.font='800 58px "Big Shoulders"';x.fillText('AI BUILDERS NAMED',60,440);
- let size=72;x.font='900 '+size+'px "Big Shoulders"';
- while(x.measureText(title.toUpperCase()).width>460){size-=4;x.font='900 '+size+'px "Big Shoulders"'}
- const tw=x.measureText(title.toUpperCase()).width;
- x.fillStyle='#f3c613';x.fillRect(640,118,tw+44,size+30);x.fillStyle='#15181b';x.fillText(title.toUpperCase(),662,118+size+6);
- x.font='600 30px "Public Sans"';
- const lines=$('final-ribbons').textContent.replace('My ribbons went to ','Ribbons: ').match(/.{1,30}(\s|$)/g)||[];
- lines.forEach((l,k)=>x.fillText(l.trim(),660,280+k*42));
- x.fillStyle='#c8102e';x.beginPath();x.arc(1060,470,62,0,7);x.fill();
- x.fillStyle='#f3c613';x.beginPath();x.arc(1060,470,38,0,7);x.fill();
- x.fillStyle='#15181b';x.font='600 28px "Public Sans"';x.fillText('Can you tell Claude, Codex and Gemini apart?',60,560);
- x.font='600 24px "Public Sans"';x.fillText(pageURL().replace(/^https?:\/\//,''),60,598);
+ const type=(w,px,st)=>{x.font=w+' '+px+'px Archivo';if('fontStretch' in x)x.fontStretch=st||'normal'};
+ x.fillStyle='#e9ecec';x.fillRect(0,0,1200,630);
+ x.fillStyle='#111414';type(700,26,'semi-expanded');x.fillText('AGENT BAKEOFF · BLIND TEST',60,72);
+ type(900,250,'ultra-expanded');x.fillText(score+'/9',48,320);
+ x.fillStyle='#b8301a';x.fillRect(60,362,520,10);
+ x.fillStyle='#111414';type(600,46,'semi-expanded');x.fillText('makers named',60,434);
+ // Nine marks, one per maker to name: filled when named.
+ for(let k=0;k<9;k++){const fx=60+k*58,fy=478;if(k<score){x.fillStyle='#111414';x.fillRect(fx,fy,44,44)}else{x.strokeStyle='#111414';x.lineWidth=3;x.strokeRect(fx+1.5,fy+1.5,41,41)}}
+ let size=64;type(900,size,'condensed');
+ while(x.measureText(title).width>480){size-=4;type(900,size,'condensed')}
+ x.fillText(title,660,150);
+ x.fillStyle='#465050';type(500,28);
+ const lines=$('final-ribbons').textContent.replace('My favourites were built by ','Favourites: ').match(/.{1,30}(\s|$)/g)||[];
+ lines.forEach((l,k)=>x.fillText(l.trim(),660,210+k*40));
+ x.fillStyle='#111414';type(600,28);x.fillText('Can you tell Claude, Codex and Gemini apart?',60,592);
+ type(500,24);x.fillStyle='#465050';x.textAlign='right';x.fillText(pageURL().replace(/^https?:\/\//,''),1140,592);x.textAlign='left';
 }
 const cardBlob=()=>new Promise(r=>$('card').toBlob(r,'image/png'));
 function say(text){$('sharestatus').textContent=text}
@@ -220,7 +211,7 @@ function show(card,title,tools){
 function openEntry(i){
  round.tried=true;
  const tools=document.createElement('div');tools.className='viewertools';tools.dataset.i=i;
- tools.innerHTML='<div class="switch" role="group" aria-label="Switch entry">'+round.entries.map((_,k)=>'<button type="button" aria-pressed="'+(k===i)+'" data-k="'+k+'">'+(k+1)+'</button>').join('')+'</div><button type="button" class="pin" aria-pressed="false">Pin ribbon</button>'+tagGroup(i,'vtag');
+ tools.innerHTML='<div class="switch" role="group" aria-label="Switch entry">'+round.entries.map((_,k)=>'<button type="button" aria-pressed="'+(k===i)+'" data-k="'+k+'">'+(k+1)+'</button>').join('')+'</div><button type="button" class="pin" aria-pressed="false">Pick as favourite</button>'+tagGroup(i,'vtag');
  tools.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>openEntry(Number(b.dataset.k)));
  wire(tools,i);
  show(round.entries[i],'Entry '+(i+1)+': '+briefs[round.prompt].name,[tools]);
@@ -275,7 +266,7 @@ async function live(){
   if(!s.plays)return;
   const text=s.plays.toLocaleString('en')+' rounds played so far'+(s.today?', '+s.today.toLocaleString('en')+' today.':'.');
   if($('live-text').textContent===text)return;
-  $('live-text').textContent=text;$('live-avg').textContent=' Players name '+s.correct+' of 3 builders a round on average.';$('live').hidden=false;
+  $('live-text').textContent=text;$('live-avg').textContent=' Players name '+s.correct+' of 3 makers a round on average.';$('live').hidden=false;
   $('live').classList.remove('tick');void $('live').offsetWidth;$('live').classList.add('tick');
  }catch{}
 }

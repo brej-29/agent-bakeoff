@@ -13,7 +13,7 @@ const src=path.join(root,'.local',name);
 const dest=worker?path.join(root,'dist','worker'):path.join(root,'.local',name+'-web');
 const pins=new Map(fs.readFileSync(path.join(src,'SHA256SUMS'),'utf8').trim().split('\n').map(line=>[line.slice(66),line.slice(0,64)]));
 const pages=[...pins.keys()].filter(p=>p.startsWith('site/')&&!p.endsWith('.mjs')&&!(worker&&p==='site/builds/key.json')).map(p=>p.slice(5));
-const assets=[...pages.map(p=>['site/'+p,p]),['README.md','README.md'],['LICENSE','LICENSE'],...[...pins.keys()].filter(p=>/^rounds\/mid-cli\/(?:briefs\/)?[\w.-]+\.(?:json|md)$/.test(p)).map(p=>[p,p])];
+const assets=[...pages.map(p=>['site/'+p,p]),['README.md','README.md'],['LICENSE','LICENSE'],...[...pins.keys()].filter(p=>/^rounds\/(?:mid-cli|tiers-cli)\/(?:briefs\/)?[\w.-]+\.(?:json|md)$/.test(p)).map(p=>[p,p])];
 const bytes=assets.map(([file])=>{
  const f=path.join(src,file);
  assert.equal(fs.realpathSync.native(f).toLowerCase(),f.toLowerCase());

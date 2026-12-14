@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#c9ced1">
-<title>The numbers, explained: Agent Bakeoff</title>
+<meta name="theme-color" content="#e9ecec">
+<title>Mid tier in depth: 27 builds measured nine ways · Agent Bakeoff</title>
 <meta name="description" content="Speed, price, working features, accessibility and certainty for 27 builds by Claude, Codex and Gemini, drawn as animated charts with plain explanations.">
 <meta property="og:title" content="The numbers, explained: Agent Bakeoff">
 <meta property="og:description" content="27 builds by three AI coding assistants, measured nine ways and drawn as animated charts.">
@@ -15,28 +15,26 @@
 <meta property="og:image" content="https://brejesh.is-a.dev/agent-bakeoff/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script src="page.js"></script>
 <script type="module" src="numbers.js"></script>
 </head>
 <body class="numbers">
 <a class="skip" href="#main">Skip to the numbers</a>
-<header class="top">
- <a class="mark" href="./"><span aria-hidden="true">AB</span>Agent Bakeoff</a>
- <div class="end"><button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="sections">Menu</button>
- <nav aria-label="Sections" id="sections"><a href="./">The game</a><a href="#speed">Speed</a><a href="#work">Working</a><a href="#footprint">Footprint</a><a href="#sure">Certainty</a><a href="#overall">Overall</a></nav>
- <button type="button" class="toggle motion" id="motion" aria-pressed="false"><span class="label">Pause motion</span></button>
- <button type="button" class="toggle theme" id="theme" aria-pressed="false"><span class="label">Dark mode</span></button></div>
+<header class="rail">
+ <a class="word" href="./"><span>Agent</span> <span>Bakeoff</span></a>
+ <div class="dock">
+  <nav aria-label="Pages"><a href="./"><i aria-hidden="true">01</i>Home</a><a href="results.html"><i aria-hidden="true">02</i>Numbers</a><a href="judge.html"><i aria-hidden="true">03</i>Blind test</a><a href="numbers.html" aria-current="page"><i aria-hidden="true">04</i>Mid tier</a></nav>
+  <button type="button" class="theme" id="theme" aria-pressed="false"><span class="sr">Dark theme</span></button>
+ </div>
 </header>
 
 <main id="main">
 <section class="nhero" aria-labelledby="n-title">
  <div>
-  <p class="kicker"><a href="./">Back to the game</a></p>
-  <h1 id="n-title">The numbers, explained.</h1>
-  <p class="lede">Every chart on this page is drawn live from the 27 build records. Each starts with what it means in plain words. The study's own name for the measurement follows in small print.</p>
+  <h1 id="n-title">The mid tier, explained</h1>
+  <p class="lede">Every chart on this page is drawn live from the 27 mid tier build records, from Claude Sonnet 5.5, GPT-6.2 Sol and Gemini 4 Hydrogen. Each starts with what it means in plain words. The study's own name for the measurement follows in small print.</p>
   <ul class="key" aria-label="Colours and shapes">
    <li><i class="mk claude" aria-hidden="true"></i>Claude</li>
    <li><i class="mk codex" aria-hidden="true"></i>Codex</li>
@@ -114,7 +112,7 @@
 <section class="nsec" id="overall" aria-labelledby="overall-title">
  <h2 id="overall-title">One weighted score, six ways</h2>
  <p class="tech">Secondary composite with six weight sensitivity scenarios</p>
- <p class="sectionlede">The front page names no overall winner on purpose. The study did compute one weighted score as a secondary result. To test whether the order depends on the weights, it moved ten points of weight between layers in six different ways. Watch whether the bars swap places.</p>
+ <p class="sectionlede">This site names no overall winner on purpose. The study did compute one weighted score as a secondary result. To test whether the order depends on the weights, it moved ten points of weight between layers in six different ways. Watch whether the bars swap places.</p>
  <div class="chartbar">
   <label class="inline">Days<select id="oscope"><option>All blocks</option><option>Blocks 1+2</option><option>Block 1</option><option>Block 2</option><option>Block 3</option></select></label>
   <button type="button" class="replay" id="cycle">Pause the scenarios</button>
@@ -127,13 +125,13 @@
  <h2 id="ev-title">Check it yourself</h2>
  <p class="sectionlede">Run <code>node analysis/check.mjs</code> with Node 24 to rebuild every mean, rank, interval and composite from the public rows. The hidden tests stay sealed until the flagship round, with their SHA-256 fingerprints published now.</p>
  <ul class="links"><li><a href="rounds/mid-cli/protocol.md">Protocol</a></li><li><a href="rounds/mid-cli/changes.md">Dated changes</a></li><li><a href="rounds/mid-cli/runs.json">Per-build numbers</a></li><li><a href="rounds/mid-cli/endpoints.json">Endpoints and intervals</a></li><li><a href="rounds/mid-cli/secondary.json">Weighted scenarios</a></li><li><a href="rounds/mid-cli/commitments.json">Commitments</a></li><li><a href="rounds/mid-cli/data.md">Field guide</a></li><li><a href="README.md">Repository guide</a></li></ul>
- <p><a class="go golink" href="./">Back to the game</a></p>
+ <p><a class="go golink" href="judge.html">Try these builds in the blind test</a></p>
 </section>
 </main>
 
 <footer class="foot">
- <p><b>Agent Bakeoff</b>, mid tier round, December 2026.</p>
- <p>Code MIT. Study text and numbers CC BY 4.0.</p>
+ <p><b>Agent Bakeoff</b>. A small, pre-registered study of AI coding agents, run November to December 2026.</p>
+ <p>Code MIT. Study text and numbers CC BY 4.0. Fonts under the SIL Open Font License.</p>
 </footer>
 </body>
 </html>

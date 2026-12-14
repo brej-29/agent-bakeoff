@@ -3,210 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; frame-src blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#c9ced1">
-<title>Agent Bakeoff: three AIs, one brief, you judge</title>
-<meta name="description" content="Claude, Codex and Gemini each built the same three web apps. Play the live builds blind, pick your favourite and guess who built which.">
-<meta property="og:title" content="Agent Bakeoff: three AIs, one brief, you judge">
-<meta property="og:description" content="Play 27 live builds blind. Pick your favourite, then name the AI that built it.">
+<meta name="theme-color" content="#e9ecec">
+<title>Agent Bakeoff: ten AI models, three apps, ninety attempts</title>
+<meta name="description" content="Ten AI coding models each built the same three web apps three times. See how many hidden checks each passed, what each run cost at list price, and the builds themselves.">
+<meta property="og:title" content="Agent Bakeoff: ten AI models, three apps, ninety attempts">
+<meta property="og:description" content="Same briefs, same locked-down machine, hidden checks. Every score shown beside its list price.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://brejesh.is-a.dev/agent-bakeoff/">
 <meta property="og:image" content="https://brejesh.is-a.dev/agent-bakeoff/share.png">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Agent Bakeoff. Three AIs, one brief. Can you name the builder?">
+<meta property="og:image:alt" content="Agent Bakeoff: ten AI models, three apps.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script src="page.js"></script>
-<script type="module" src="game.js"></script>
-<script type="module" src="details.js"></script>
+<script type="module" src="home.js"></script>
 </head>
-<body>
-<a class="skip" href="#play">Skip to the game</a>
-<header class="top">
- <a class="mark" href="./"><span aria-hidden="true">AB</span>Agent Bakeoff</a>
- <div class="end"><button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="sections">Menu</button>
- <nav aria-label="Sections" id="sections"><a href="#play">Play</a><a href="#scoreboard">Scoreboard</a><a href="#contestants">The AIs</a><a href="#how">How it worked</a><a href="numbers.html">The numbers</a></nav>
- <button type="button" class="toggle motion" id="motion" aria-pressed="false"><span class="label">Pause motion</span></button>
- <button type="button" class="toggle theme" id="theme" aria-pressed="false"><span class="label">Dark mode</span></button></div>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail">
+ <a class="word" href="./"><span>Agent</span> <span>Bakeoff</span></a>
+ <div class="dock">
+  <nav aria-label="Pages"><a href="./" aria-current="page"><i aria-hidden="true">01</i>Home</a><a href="results.html"><i aria-hidden="true">02</i>Numbers</a><a href="judge.html"><i aria-hidden="true">03</i>Blind test</a><a href="numbers.html"><i aria-hidden="true">04</i>Mid tier</a></nav>
+  <button type="button" class="theme" id="theme" aria-pressed="false"><span class="sr">Dark theme</span></button>
+ </div>
 </header>
 
-<main>
-<section class="lineup" id="play" aria-labelledby="play-title">
- <div class="intro">
-  <h1 id="play-title">Three AIs. One brief. You judge.</h1>
-  <div class="ledecol"><p class="lede">Claude, Codex and Gemini were each given the same instructions and built the same app. Try all three, pin your ribbon on the best, then guess which AI made each one.</p>
-  <p class="live" id="live" hidden><span class="pulse" aria-hidden="true"></span><span><span id="live-text"></span><span id="live-avg" class="avg"></span></span></p></div>
+<main id="main">
+<section class="spec" aria-labelledby="spec-title">
+ <div class="spec-head">
+  <h1 id="spec-title">Ten AI models built the same three apps. Each name below is drawn from its results.</h1>
  </div>
-
- <div class="brief" id="brief">
-  <p class="round" id="round">Round 1 of 3</p>
-  <div><h2 id="brief-name">Loading the lineup</h2><p id="brief-job"></p></div>
-  <a id="brief-link" href="rounds/mid-cli/briefs/prompt_A_script_explorer.md">Read the exact brief</a>
+ <div class="legend">
+  <figure class="lg wt"><span class="aa" aria-hidden="true"><i>Aa</i><i>Aa</i><i>Aa</i></span><figcaption>Heavier letters passed more hidden checks</figcaption></figure>
+  <figure class="lg wd"><span class="aa" aria-hidden="true"><i>Aa</i><i>Aa</i><i>Aa</i></span><figcaption>Wider letters cost more per run</figcaption></figure>
+  <ul class="inks" aria-label="Ink shows the coding tool"><li class="claude">Claude Code</li><li class="codex">Codex CLI</li><li class="agy">Antigravity CLI</li></ul>
  </div>
+ <div class="order" role="group" aria-labelledby="order-label">
+  <span id="order-label">Order by</span><button type="button" data-sort="l3_func" aria-pressed="true">Checks<span class="long"> passed</span></button><button type="button" data-sort="cost_equiv_usd" aria-pressed="false">Cost<span class="long"> per run</span></button><button type="button" data-sort="wall_seconds" aria-pressed="false">Build time</button><button type="button" data-sort="group" aria-pressed="false">Price group</button>
+ </div>
+ <ol class="stack" id="stack" aria-label="The ten models. Choose one to see its builds."></ol>
+ <p class="stacknote" id="stacknote" aria-live="polite">Most hidden checks passed first. This order describes these builds on three apps; it is not a ranking test.</p>
+ <noscript><p class="stacknote">The list needs JavaScript. <a href="results.html">The numbers page</a> has every figure as a table.</p></noscript>
+ <div class="peek" id="peek" aria-hidden="true"></div>
+</section>
 
- <ol class="steps" aria-label="How to play">
-  <li id="step-try"><span>Try<span class="long"> each build</span></span></li>
-  <li id="step-pin"><span>Pin<span class="long"> your ribbon</span></span></li>
-  <li id="step-tag"><span>Tag<span class="long"> the builders</span></span></li>
-  <li id="step-reveal">Reveal</li>
+<section class="finds" aria-labelledby="finds-title">
+ <h2 id="finds-title">What the type says</h2>
+ <ol>
+  <li><b class="fig">$0.70</b><div><p class="mini" aria-hidden="true"><span data-m="gpt-6.2-sol">GPT-6.2 Sol</span><span data-m="claude-sonnet-5-5">Claude Sonnet 5.5</span><span data-m="claude-opus-5-5">Claude Opus 5.5</span></p><h3>The top score did not need the top price.</h3><p>GPT-6.2 Sol and Claude Sonnet 5.5 both passed 99.5% of hidden checks, at $0.70 and $1.16 a run. The most expensive, Claude Opus 5.5 at $3.27 a run, passed 97.4%.</p></div></li>
+  <li><b class="fig">$0.01</b><div><p class="mini" aria-hidden="true"><span data-m="gpt-6-luna">GPT-6 Luna</span></p><h3>The cheapest came with gaps.</h3><p>GPT-6 Luna cost about a cent a run and passed 72.1%, with 2.22 serious accessibility issues a run, the most of the ten.</p></div></li>
+  <li><b class="fig">+2.4</b><div><p class="mini" aria-hidden="true"><span data-m="gpt-6.3-astra">GPT-6.3 Astra</span><span data-m="gpt-6.2-astra">GPT-6.2 Astra</span></p><h3>The newer Astra was close to the old one.</h3><p>GPT-6.3 Astra passed 90.6% against 88.2% for GPT-6.2 Astra, at the same list price. On three apps, a gap that size sits inside the spread between attempts.</p></div></li>
  </ol>
+ <p class="caveat">Three apps, three attempts each: these describe these builds, not every task. Cost is what each run's tokens would cost at list price, not what anyone paid. <a href="results.html#limits">Read all the limits</a>.</p>
+</section>
 
- <div class="wall" id="wall" aria-live="off"></div>
- <noscript><p class="noscript">The game needs JavaScript. The scoreboard, the story and every brief below work without it.</p></noscript>
-
- <div class="lockbar">
-  <p id="progress" role="status">Pin your ribbon on one build and tag all three to reveal.</p>
-  <button type="button" class="go" id="reveal" disabled>Lock in and reveal</button>
+<section class="briefs" aria-labelledby="briefs-title">
+ <h2 id="briefs-title">Three apps. The same words for every model.</h2>
+ <div class="brieflist">
+  <article><p class="glyph" lang="ml" aria-hidden="true"><span class="whole">ക്ഷ</span><span class="parts"><i>ക</i><i>്</i><i>ഷ</i></span></p><p class="cps" aria-hidden="true">U+0D15 U+0D4D U+0D37</p><h3>Script explorer</h3><p>Take Malayalam and Tamil letters apart into the code points hidden inside them. Every answer is right or wrong.</p><a href="rounds/mid-cli/briefs/prompt_A_script_explorer.md">Read the brief</a></article>
+  <article><p class="glyph" lang="ml" aria-hidden="true"><span class="whole">ഓണം</span><span class="parts"><i>ഓ</i><i>ണ</i><i>ം</i></span></p><p class="cps" aria-hidden="true">U+0D13 U+0D23 U+0D02</p><h3>Festival timeline</h3><p>A calendar of Kerala festivals in English and Malayalam. The app most about taste and reading.</p><a href="rounds/mid-cli/briefs/prompt_B_festival_timeline.md">Read the brief</a></article>
+  <article><p class="glyph swap" aria-hidden="true"><span class="whole">⇄</span></p><p class="cps" aria-hidden="true">Three views, one set of records</p><h3>Transit and climate explorer</h3><p>A table, a chart and a comparison view that must agree as you filter and pin records. The longest task.</p><a href="rounds/mid-cli/briefs/prompt_C_data_explorer.md">Read the brief</a></article>
  </div>
-
- <section class="casefile" id="casefile" hidden tabindex="-1" aria-labelledby="case-title">
-  <p class="stamp" id="stamp"></p>
-  <h2 id="case-title"></h2>
-  <p id="case-ribbon" class="ribbonline"></p>
-  <div class="facts" id="facts"></div>
-  <p class="crowd" id="crowd" hidden></p>
-  <div class="caseactions"><button type="button" class="go" id="next">Next round</button></div>
- </section>
-
- <section class="final" id="final" hidden tabindex="-1" aria-labelledby="final-title">
-  <div class="finalcard">
-   <p class="finalscore"><b id="final-score">0</b><span>of 9 builders named</span></p>
-   <h2 id="final-title"></h2>
-   <p id="final-line"></p>
-   <p id="final-ribbons" class="ribbonline"></p>
-   <p class="chance">Guessing at random names 3 of 9 on average.</p>
-  </div>
-  <div class="shareblock">
-   <canvas id="card" width="1200" height="630" role="img" aria-label="Your result card"></canvas>
-   <div class="shareactions">
-    <button type="button" class="go" id="share">Share my result</button>
-    <button type="button" id="copy">Copy text</button>
-    <button type="button" id="download">Download card</button>
-    <button type="button" id="again">Play again</button>
-   </div>
-   <p id="sharestatus" role="status"></p>
-  </div>
- </section>
+ <p class="rig">Each attempt ran on a fresh, offline machine: 2 processor cores, 4 GB of memory, 45 minutes, no web search. A separate offline grader then ran hidden checks on every build. The rules and weights were registered before the runs.</p>
 </section>
 
-<section class="board" id="scoreboard" aria-labelledby="board-title">
- <div class="boardhead">
-  <h2 id="board-title">The scoreboard</h2>
-  <p>Averages over all 27 builds, each app weighted equally. The board flips once when it comes into view.</p>
- </div>
- <div class="departures" id="departures">
-  <div class="dep head" aria-hidden="true"><span>Award</span><span>Winner</span><span>Result</span><span>The others</span></div>
-  <div class="dep"><span class="award">Fastest</span><span class="flap" data-text="GEMINI">Gemini</span><span class="result">4 min 45 s a build</span><span class="others">Claude 8 min 44 s, Codex 14 min 13 s</span></div>
-  <div class="dep"><span class="award">Cheapest</span><span class="flap" data-text="GEMINI">Gemini</span><span class="result">$0.52 a build</span><span class="others">Codex $0.70, Claude $1.17, at API list prices</span></div>
-  <div class="dep"><span class="award">Most reliable</span><span class="flap" data-text="CLAUDE+CODEX">Claude and Codex, tied</span><span class="result">99.5% of checks passed</span><span class="others">Gemini 80.6%, after one bug recurred in its script explorer</span></div>
-  <div class="dep"><span class="award">Most accessible pages</span><span class="flap" data-text="CODEX">Codex</span><span class="result">0.11 serious issues a build</span><span class="others">Claude 0.56, Gemini 0.78, by automated scan</span></div>
-  <div class="dep"><span class="award">Leanest code</span><span class="flap" data-text="CLAUDE">Claude</span><span class="result">96 KB a build</span><span class="others">Gemini 112 KB, Codex 290 KB</span></div>
-  <div class="dep"><span class="award">Most accurate self-report</span><span class="flap" data-text="GEMINI">Gemini</span><span class="result">100% of claims held up</span><span class="others">Codex 97.2%, Claude 94.4%</span></div>
- </div>
- <p class="boardnote">No overall winner is declared on the front page: each award is ranked on its own. The weighted overall score and its uncertainty are in <a href="numbers.html#overall">the numbers page</a>.</p>
-</section>
-
-<section class="files" id="contestants" aria-labelledby="files-title">
- <h2 id="files-title">Meet the AIs</h2>
- <p class="sectionlede">One model per AI, all from the middle price tier, all set to HIGH effort. Each ran in its own official coding tool.</p>
- <div class="profiles">
-  <article class="profile">
-   <p class="placard"><span>Claude Code</span><b>claude-sonnet-5-5</b></p>
-   <h3>The minimalist</h3>
-   <p>Wrote the smallest builds and never crashed. Tied for the most working features. The priciest at API rates, and a few more of its own claims about its work failed to check out.</p>
-   <dl><div><dt>Build time</dt><dd>8 min 44 s</dd></div><div><dt>API price</dt><dd>$1.17</dd></div><div><dt>Checks passed</dt><dd>99.5%</dd></div><div><dt>Code size</dt><dd>96 KB</dd></div></dl>
-  </article>
-  <article class="profile">
-   <p class="placard"><span>Codex CLI</span><b>gpt-6.2-sol</b></p>
-   <h3>The perfectionist</h3>
-   <p>The slowest and the heaviest packer, with three times Claude's code and its own fonts and artwork. Tied for the most working features and had by far the fewest serious accessibility problems.</p>
-   <dl><div><dt>Build time</dt><dd>14 min 13 s</dd></div><div><dt>API price</dt><dd>$0.70</dd></div><div><dt>Checks passed</dt><dd>99.5%</dd></div><div><dt>Code size</dt><dd>290 KB</dd></div></dl>
-  </article>
-  <article class="profile">
-   <p class="placard"><span>Antigravity CLI</span><b>gemini-4-hydrogen-high</b></p>
-   <h3>The sprinter</h3>
-   <p>Fastest and cheapest in every round, and every claim it made about its work held up. But the same browser error broke two of its three script explorers, and it missed most keyboard checks there.</p>
-   <dl><div><dt>Build time</dt><dd>4 min 45 s</dd></div><div><dt>API price</dt><dd>$0.52</dd></div><div><dt>Checks passed</dt><dd>80.6%</dd></div><div><dt>Code size</dt><dd>112 KB</dd></div></dl>
-  </article>
- </div>
- <p class="sectionnote">Costs are what the recorded tokens would cost at each provider's list price on November 28, 2026. The runs themselves used ordinary subscriptions.</p>
-</section>
-
-<section class="story" id="how" aria-labelledby="how-title">
- <h2 id="how-title">How it worked</h2>
- <ol class="process">
-  <li><b>Same words for everyone.</b> Each AI got the identical brief, word for word. The briefs described the goal only, never mentioned a contest, and left every design and coding choice to the AI.</li>
-  <li><b>A clean, locked-down computer each time.</b> A fresh session and empty folder, two processor cores, 4 GB of memory and a 45 minute limit. No web search, no browser, no helpers. Only reading and writing files and running commands.</li>
-  <li><b>Three times each, on three days.</b> Every AI built every app three times, on November 29, November 30 and December 8, 2026, in a shuffled order. That makes 27 builds.</li>
-  <li><b>Graded by a robot inspector.</b> A separate offline machine opened each build and ran hidden tests, an accessibility scanner and an error log. The rules and weights were frozen before the first build.</li>
- </ol>
-</section>
-
-<section class="story alt" id="why" aria-labelledby="why-title">
- <h2 id="why-title">Why these three apps</h2>
- <p class="sectionlede">Each brief tests something different, and each was tried on small, cheap models first, aiming for tasks that would neither all pass nor all fail.</p>
- <div class="whys">
-  <article><h3>Script explorer</h3><p class="script"><span lang="ml">ക്ഷ</span> <span lang="ta">க்ஷ</span></p><p><b>Getting hard facts right.</b> A Malayalam or Tamil letter can be several hidden code points glued together. The answers are objectively right or wrong, so this is the easiest app to test strictly.</p><a href="rounds/mid-cli/briefs/prompt_A_script_explorer.md">Read the brief</a></article>
-  <article><h3>Festival timeline</h3><p class="script"><span lang="ml">ഓണം</span></p><p><b>Taste and two languages.</b> A design-heavy calendar of Kerala festivals in English and Malayalam. It is the app most about how things look and read.</p><a href="rounds/mid-cli/briefs/prompt_B_festival_timeline.md">Read the brief</a></article>
-  <article><h3>Transit and climate explorer</h3><p class="script" aria-hidden="true">⇄</p><p><b>Keeping a long task straight.</b> A table, a chart and a comparison view must agree as people filter and pin records. It tests whether an AI can hold many moving parts together.</p><a href="rounds/mid-cli/briefs/prompt_C_data_explorer.md">Read the brief</a></article>
- </div>
-</section>
-
-<section class="story" id="next-up" aria-labelledby="next-title">
- <h2 id="next-title">What comes next</h2>
- <div class="nextgrid">
-  <article><h3>High tier</h3><p>The same briefs and rules for each company's flagship model. Planned: Claude Opus 5.5, Gemini 4 Carbon and GPT-6.2 Astra.</p></article>
-  <article><h3>Low tier</h3><p>Smaller, cheaper models under the same protocol, to see how much of the result survives a lower price. The line-up is still to be confirmed.</p></article>
-  <article><h3>Your votes and native readers</h3><p>Blind design votes from visitors and a review by native Malayalam and Tamil readers, run under their own published protocol.</p></article>
- </div>
- <p class="sectionnote">Every round gets its own folder, rules and records, so the mid tier results here will not change.</p>
-</section>
-
-<section class="story fine" id="limits" aria-labelledby="limits-title">
- <div><h2 id="limits-title">The fine print</h2><p class="sectionlede">What these results can and cannot tell you.</p></div>
- <ul>
-  <li>Three apps and three tries each is a small sample. These results describe these builds, not every possible task.</li>
-  <li>Each AI is a bundle of model, coding tool and subscription. The results cannot separate them.</li>
-  <li>The inspector changed twice after results were seen, to fix grader bugs that blocked working controls. Both changes applied to everyone, and the original scores are kept in the record.</li>
-  <li>An automated scanner finds some accessibility problems, not all of them. Nobody has yet reviewed the Malayalam and Tamil text as a native reader.</li>
-  <li>The builds here are faithful copies with one difference: the export dropped fonts and images. Fonts were restored from the same open-source families each build asked for. Three Codex festival builds still miss their photos, so votes on this site are for fun, not for the study.</li>
- </ul>
-</section>
-
-<section class="details teaser" id="details" aria-labelledby="details-title">
- <div>
-  <h2 id="details-title">The numbers, explained</h2>
-  <p class="sectionlede">Watch the 27 builds race against the clock, see the grader fixes move scores, count every accessibility finding and test how much each result could wobble. Animated charts, plain words first, technical names in small print.</p>
-  <a class="go golink" href="numbers.html">Open the numbers</a>
- </div>
- <div class="teasergrid" aria-hidden="true"><i class="tile claude"></i><i class="tile codex"></i><i class="tile agy"></i><i class="tile codex"></i><i class="tile agy"></i><i class="tile claude"></i><i class="tile agy"></i><i class="tile claude"></i><i class="tile codex"></i></div>
-</section>
-
-<section class="archive" id="all" aria-labelledby="all-title">
- <h2 id="all-title">Open any of the 27 builds</h2>
- <p class="sectionlede">Each AI made three attempts at each app. Builders stay hidden until you choose to see them.</p>
- <label class="spoiler"><input type="checkbox" id="spoil"> Show who built each</label>
- <div class="shelves" id="shelves"></div>
+<section class="doors" aria-label="Go further">
+ <a class="door judge" href="judge.html"><span class="k">Blind test</span><b>Can you tell who built it?</b><span>Three live builds of one app, names hidden. Pick a favourite, guess the makers, then see how they scored.</span></a>
+ <a class="door nums" href="results.html"><span class="k">Numbers</span><b>Every score beside its price</b><span>A sortable table, cost against score with a budget line, the three price groups, and GPT-6.3 against 6.2.</span></a>
+ <a class="door deep" href="numbers.html"><span class="k">Mid tier, in depth</span><b>27 builds, measured nine ways</b><span>Speed, grader fixes, browser audits, and how sure each result is.</span></a>
 </section>
 </main>
 
 <footer class="foot">
- <p><b>Agent Bakeoff</b>, mid tier round, December 2026.</p>
- <p>Code MIT. Study text and numbers CC BY 4.0. Builds belong to the study, fonts under the SIL Open Font License.</p>
+ <p><b>Agent Bakeoff</b>. A small, pre-registered study of AI coding agents, run November to December 2026.</p>
+ <p>Code MIT. Study text and numbers CC BY 4.0. Fonts under the SIL Open Font License.</p>
 </footer>
 
-<dialog id="viewer" aria-labelledby="viewer-title">
- <div class="viewerbar">
-  <h2 id="viewer-title">Entry</h2>
-  <div class="viewertools" id="viewer-tools"></div>
-  <button type="button" class="close" id="viewer-close">Close</button>
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-name">
+ <div class="sheet-in">
+  <div class="sheet-top"><p class="sheet-tool" id="sheet-tool"></p><button type="button" class="x" id="sheet-close">Close</button></div>
+  <h2 id="sheet-name"></h2>
+  <dl class="stats" id="sheet-stats"></dl>
+  <p class="sheet-note" id="sheet-note" hidden></p>
+  <figure class="big" id="sheet-big"><figcaption id="sheet-cap"></figcaption></figure>
+  <div class="thumbs" id="sheet-thumbs" role="group" aria-label="Its nine builds: three apps, three attempts each"></div>
+  <p class="sheet-links" id="sheet-links"></p>
  </div>
- <div class="viewerbody" id="viewer-body"></div>
 </dialog>
 </body>
 </html>

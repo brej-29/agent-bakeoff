@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#e9ecec">
+<title>The numbers: ten AI models, scores and list prices · Agent Bakeoff</title>
+<meta name="description" content="Ten AI coding models built the same three web apps three times each. Scores, list prices, cost, time and the limits of what the results can show.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="page.js"></script>
+<script type="module" src="results.js"></script>
+</head>
+<body class="results">
+<a class="skip" href="#main">Skip to the numbers</a>
+<header class="rail">
+ <a class="word" href="./"><span>Agent</span> <span>Bakeoff</span></a>
+ <div class="dock">
+  <nav aria-label="Pages"><a href="./"><i aria-hidden="true">01</i>Home</a><a href="results.html" aria-current="page"><i aria-hidden="true">02</i>Numbers</a><a href="judge.html"><i aria-hidden="true">03</i>Blind test</a><a href="numbers.html"><i aria-hidden="true">04</i>Mid tier</a></nav>
+  <button type="button" class="theme" id="theme" aria-pressed="false"><span class="sr">Dark theme</span></button>
+ </div>
+</header>
+
+<main id="main">
+<section class="phead" aria-labelledby="rtitle">
+ <h1 id="rtitle">Every score, beside its price.</h1>
+ <p class="lede">Ten AI coding models, each building the same three web apps three times on a locked-down machine. Hidden checks scored every build. Here is what each run passed, cost at list price and took, with the limits of what that can show.</p>
+ <nav class="toc" aria-label="On this page"><a href="#value">Cost against score</a><a href="#table">All ten</a><a href="#race">Every build</a><a href="#groups">Price groups</a><a href="#astra">GPT-6.3 against 6.2</a><a href="#limits">Limits</a><a href="#method">Method</a></nav>
+</section>
+
+<section class="rsec" id="value" aria-labelledby="scatter-title">
+ <div class="rhead">
+  <h2 id="scatter-title">Cost against score</h2>
+  <p>Across is the list-price cost of one run, on a log scale. Up is the functional score. Drag the budget line, or use the slider, to see which models fit under it.</p>
+ </div>
+ <div class="budget"><label for="budget">Budget per run <output id="budget-out" for="budget"></output></label><input type="range" id="budget" min="0" max="100" step="1" value="62"></div>
+ <figure class="chart sc"><svg id="sc" viewBox="0 0 1000 520" role="img" aria-labelledby="sc-desc"></svg><figcaption id="sc-desc"></figcaption></figure>
+</section>
+
+<section class="rsec" id="table" aria-labelledby="table-title">
+ <div class="rhead">
+  <h2 id="table-title">All ten, with list prices</h2>
+  <p>List prices are US dollars per million input and output tokens. Scores average the replicates within each brief, then weight the three briefs equally. Values are cut, never rounded up, at the precision shown. Choose a column heading to sort.</p>
+ </div>
+ <div class="tablewrap" tabindex="0" role="region" aria-label="Ten-model table, scrolls sideways"><table class="ten" id="ten"></table></div>
+</section>
+
+<section class="rsec race" id="race" aria-labelledby="race-title">
+ <div class="rhead">
+  <h2 id="race-title">Every build, one dot each</h2>
+  <p>Every lane is one model. Every dot is one build, filled to the share of hidden checks it passed. An empty ring is an excluded attempt.</p>
+ </div>
+ <div class="chartbar">
+  <div class="seg" role="group" aria-label="Order the lanes by"><button type="button" data-sort="l3_func" aria-pressed="true">Functional score</button><button type="button" data-sort="cost_equiv_usd" aria-pressed="false">Cost per run</button><button type="button" data-sort="wall_seconds" aria-pressed="false">Build time</button><button type="button" data-sort="axe_serious" aria-pressed="false">Accessibility issues</button></div>
+  <div class="seg" role="group" aria-label="Which brief"><button type="button" data-brief="all" aria-pressed="true">All briefs</button><button type="button" data-brief="A" aria-pressed="false">Script explorer</button><button type="button" data-brief="B" aria-pressed="false">Festival timeline</button><button type="button" data-brief="C" aria-pressed="false">Transit and climate</button></div>
+ </div>
+ <ol class="lanes" id="lanes" aria-live="polite"></ol>
+ <p class="sectionnote" id="race-note"></p>
+</section>
+
+<section class="rsec" id="groups" aria-labelledby="groups-title">
+ <div class="rhead">
+  <h2 id="groups-title">Three groups of three</h2>
+  <p>The models ran in three groups, one from each tool. Ranks inside a group follow the pre-registered analysis, with ties sharing a rank. The bars show 95% intervals, which describe these three briefs, not all tasks.</p>
+ </div>
+ <div class="seg tabs" role="tablist" aria-label="Group"><button type="button" role="tab" id="tab-high" aria-controls="group-panel" aria-selected="true" data-group="high">High</button><button type="button" role="tab" id="tab-mid" aria-controls="group-panel" aria-selected="false" data-group="mid" tabindex="-1">Mid</button><button type="button" role="tab" id="tab-low" aria-controls="group-panel" aria-selected="false" data-group="low" tabindex="-1">Low</button></div>
+ <div id="group-panel" role="tabpanel" aria-labelledby="tab-high" tabindex="0"></div>
+</section>
+
+<section class="rsec" id="astra" aria-labelledby="astra-title">
+ <div class="rhead">
+  <h2 id="astra-title">GPT-6.3 Astra against GPT-6.2 Astra</h2>
+  <p>Same list price, same briefs. The newer model ran later, on a newer Codex build, with all three replicates on one day. Each small dot is one build; the large dot is the brief average.</p>
+ </div>
+ <div class="astra" id="astra-chart"></div>
+ <p class="sectionnote" id="astra-note"></p>
+</section>
+
+<section class="rsec limits" id="limits" aria-labelledby="limits-title">
+ <div class="rhead">
+  <h2 id="limits-title">Limits</h2>
+  <p>Read these before quoting any number on this page.</p>
+ </div>
+ <ul class="limitlist">
+  <li><b>Three briefs only.</b> Three apps and three replicates per model. Differences of a few points sit inside the spread between replicates.</li>
+  <li><b>Order across all ten is descriptive.</b> Only the ranks inside a group of three follow the pre-registered analysis. Sorting the table is not a ranking test.</li>
+  <li><b>Cost is a list-price equivalent.</b> It prices each run's recorded tokens at the provider's list rate. The runs used ordinary subscriptions, so this is not what anyone was charged.</li>
+  <li><b>GPT-6.3 Astra ran its replicates on one day.</b> An owner-approved amendment allowed same-day replicates after the first one, so they are less independent than every other model's.</li>
+  <li><b>GPT-6.3 Astra used a newer Codex build.</b> codex-cli 0.177.4, against 0.171.0 for the other Codex models, because the older client did not offer it.</li>
+  <li><b>Gemini 4 Neon is priced above Hydrogen.</b> It ran in the low group because the planned model was unavailable, yet it costs twice as much per token as Gemini 4 Hydrogen in the mid group.</li>
+  <li><b>Four attempts were excluded.</b> Three run folders tripped a frozen scan rule on a package-manager link, with no secret found, and one stopped on a permission denial. None was rerun: Claude Opus 5.5 has 7 of 9 valid builds, GPT-6.2 Astra and Claude Haiku 5.5 have 8 of 9.</li>
+  <li><b>Groups ran on different dates.</b> The mid group ran from November 29 to December 8, 2026, the others from December 10.</li>
+  <li><b>Not everything was scored.</b> Automated accessibility scans find some problems, not all. Visual quality, translation quality and responsive behaviour were not scored.</li>
+  <li><b>Disclosed conflict.</b> The harness operator was an AI model from one of the three tested vendors. Scoring was automated by the pinned grader, and every exclusion and review decision was made by the human owner.</li>
+ </ul>
+</section>
+
+<section class="rsec method" id="method" aria-labelledby="method-title">
+ <div class="rhead"><h2 id="method-title">How it was run</h2></div>
+ <div class="methodgrid">
+  <p>Every job had a fresh session and workspace, a pinned container, local file and shell tools only, enforced network allowlists, 2 CPUs, 4 GiB of memory and a 45 minute cap. Effort was HIGH and verified in each run's own trace. The same seed fixed the order of jobs in every group, and the same pinned offline grader scored every build.</p>
+  <p>The high and low groups were registered as <code>tiers-v1</code> before any of their runs, and GPT-6.3 Astra as <code>astra63-v2.1</code>. The registrations, the dated changes and every number on this page are published, with SHA-256 commitments for the hidden tests that stay private. The builds from these runs are shown as screenshots only.</p>
+ </div>
+ <ul class="links"><li><a href="rounds/tiers-cli/protocol.md">Protocol</a></li><li><a href="rounds/tiers-cli/changes.md">Dated changes and limits</a></li><li><a href="rounds/tiers-cli/runs.json">Per-build numbers</a></li><li><a href="rounds/tiers-cli/endpoints.json">Group endpoints and intervals</a></li><li><a href="rounds/tiers-cli/secondary.json">Composite scenarios</a></li><li><a href="rounds/tiers-cli/pricing.json">Dated list prices</a></li><li><a href="rounds/tiers-cli/commitments.json">Commitments</a></li><li><a href="rounds/tiers-cli/data.md">Field guide</a></li><li><a href="numbers.html">Mid tier in depth</a></li></ul>
+</section>
+</main>
+
+<footer class="foot">
+ <p><b>Agent Bakeoff</b>. A small, pre-registered study of AI coding agents, run November to December 2026.</p>
+ <p>Code MIT. Study text and numbers CC BY 4.0. Fonts under the SIL Open Font License.</p>
+</footer>
+</body>
+</html>
