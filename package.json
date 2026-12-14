@@ -1,0 +1,40 @@
+{
+  "name": "@brej-29/agent-bakeoff",
+  "version": "1.0.0",
+  "description": "Ten AI models, three coding agents, the same three apps. The public rows, briefs and checker of a small pre-registered study.",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "brej-29",
+  "homepage": "https://brejesh.is-a.dev/agent-bakeoff/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brej-29/agent-bakeoff.git"
+  },
+  "bugs": "https://github.com/brej-29/agent-bakeoff/issues",
+  "keywords": ["ai-agents", "benchmark", "llm-evaluation", "coding-agents", "pre-registration", "open-data"],
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "agent-bakeoff-check": "analysis/check.mjs"
+  },
+  "exports": {
+    "./tiers/*": "./rounds/tiers-cli/*",
+    "./mid/*": "./rounds/mid-cli/*",
+    "./check": "./analysis/check.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "rounds/",
+    "analysis/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node analysis/check.mjs && node ballot/check.mjs",
+    "start": "node site/serve.mjs"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

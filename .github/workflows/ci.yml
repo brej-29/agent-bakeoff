@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: 🧮 Data, ballot and syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Rebuild every published number from the public rows
+        run: node analysis/check.mjs
+      - name: Check the blind-test Worker
+        run: node ballot/check.mjs
+      - name: Parse every script
+        run: |
+          for f in $(git ls-files '*.mjs'); do node --check "$f"; done
+          for f in $(git ls-files 'site/*.js'); do node --input-type=module --check < "$f"; done
+      - name: House style, no em dashes in published text
+        run: |
+          if git grep -nI $'\xe2\x80\x94' -- site rounds analysis ballot release README.md; then
+            echo "::error::Found an em dash. Use a comma, colon, full stop or brackets."
+            exit 1
+          fi
+
+  a11y:
+    name: ♿ Accessibility, 4 pages x 2 themes x 2 sizes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install the browser and axe for this job only
+        run: |
+          npm install --no-save --no-package-lock playwright@1 axe-core@4
+          npx playwright install --with-deps chromium
+      - name: Serve the site
+        run: |
+          node site/serve.mjs &
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+      - name: Run axe on every view
+        run: node .github/scripts/a11y.mjs

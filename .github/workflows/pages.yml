@@ -1,0 +1,46 @@
+name: GitHub Pages mirror
+
+# The site is built and verified locally by the release gate (it needs the private study files).
+# This workflow only publishes the verified build attached to a release, after checking every byte.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish
+        required: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: 📄 Publish the verified site
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Download the verified site from the release
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'agent-bakeoff-site-*.zip' --pattern 'SITE-SHA256SUMS'
+      - name: Check every byte against the release manifest
+        run: |
+          mkdir _site && unzip -q agent-bakeoff-site-*.zip -d _site
+          cd _site && sha256sum --quiet -c ../SITE-SHA256SUMS
+          test "$(find . -type f | wc -l)" = "$(wc -l < ../SITE-SHA256SUMS)"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
