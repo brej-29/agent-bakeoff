@@ -148,7 +148,7 @@ header.rail{position:fixed;inset:0 auto 0 0;width:var(--railw);z-index:20;displa
 .glyph .whole{display:inline-block}
 .glyph .parts{position:absolute;left:0;top:0;display:flex;gap:.4em;opacity:0;pointer-events:none}
 .glyph .parts i{font-style:normal;display:inline-block}
-.brieflist .cps{font:600 .78rem/1 var(--face);letter-spacing:.06em;color:var(--on-ink-2);margin-top:-4px}
+.brieflist .cps{font:600 .78rem/1 var(--face);letter-spacing:.02em;color:var(--on-ink-2);margin-top:-4px}
 .brieflist a{font-weight:700;min-height:44px;display:inline-flex;align-items:center;justify-self:start}
 .briefs :focus-visible{outline-color:var(--on-ink)}
 .rig{margin-top:clamp(28px,4vw,48px);max-width:70ch;color:var(--on-ink-2)}
