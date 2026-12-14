@@ -38,7 +38,7 @@ jobs:
           mkdir _site && unzip -q agent-bakeoff-site-*.zip -d _site
           cd _site && sha256sum --quiet -c ../SITE-SHA256SUMS
           test "$(find . -type f | wc -l)" = "$(wc -l < ../SITE-SHA256SUMS)"
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
