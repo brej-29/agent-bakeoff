@@ -1,4 +1,4 @@
-import {load,cut,pct,usd,mins,price} from './data.js';
+import {load,cut,pct,usd,mins,priceText,order as byValue} from './data.js';
 const $=id=>document.getElementById(id);
 const still=()=>document.documentElement.dataset.motion==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches;
 const arms={claude:'Claude Code',codex:'Codex CLI',agy:'Antigravity CLI'};
@@ -7,10 +7,9 @@ const metric={
  l3_func:{label:'Functional score',fmt:x=>pct(x),dir:-1},
  cost_equiv_usd:{label:'Cost per run',fmt:usd,dir:1},
  wall_seconds:{label:'Build time',fmt:mins,dir:1},
- axe_serious:{label:'Serious accessibility issues per run',fmt:x=>cut(x,2),dir:1}};
+ axe_serious:{label:'Serious accessibility issues per run',fmt:x=>x==null?'not published':cut(x,2),dir:1}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const groupName=g=>({high:'High group',mid:'Mid group',low:'Low group','add-on':'Add-on'}[g]);
-const priceText=m=>price(m.input)+' / '+price(m.output);
 
 let data,sortKey='l3_func',brief='all';
 const value=(m,k)=>brief==='all'?m[k]:m.byPrompt[brief][k];
@@ -18,16 +17,18 @@ const value=(m,k)=>brief==='all'?m[k]:m.byPrompt[brief][k];
 // The race: lanes in the chosen order. Each build is a dot that fills to its score.
 function lanes(animate){
  const list=$('lanes'),before=new Map([...list.children].map(li=>[li.dataset.model,li.getBoundingClientRect().top]));
- const order=[...data.models].sort((a,b)=>(value(a,sortKey)-value(b,sortKey))*metric[sortKey].dir||a.name.localeCompare(b.name));
+ const order=[...data.models].sort((a,b)=>byValue(value(a,sortKey),value(b,sortKey),metric[sortKey].dir)||a.name.localeCompare(b.name));
  const max=Math.max(...order.map(m=>value(m,'wall_seconds')));
  list.innerHTML=order.map(m=>{
   const runs=m.runs.filter(r=>brief==='all'||r.prompt===brief).sort((a,b)=>a.prompt.localeCompare(b.prompt)||a.block-b.block);
-  const dots=runs.map(r=>r.valid?`<i class="b" style="--s:${r.l3_func.toFixed(3)};--t:${(r.wall_seconds/max).toFixed(3)}" title="${briefs[r.prompt]}, replicate ${r.block}: ${pct(r.l3_func)}"></i>`:`<i class="b x" title="${briefs[r.prompt]}, replicate ${r.block}: excluded"></i>`).join('');
-  return `<li class="lane ${m.arm}" data-model="${m.model}"><span class="who"><b>${esc(m.name)}</b><small>${arms[m.arm]}, ${groupName(m.group).toLowerCase()}</small></span><span class="dots" aria-hidden="true">${dots}</span><span class="val"><b>${metric[sortKey].fmt(value(m,sortKey))}</b><small>${priceText(m)} per 1M</small></span><span class="sr">${esc(m.name)}: ${metric[sortKey].label} ${metric[sortKey].fmt(value(m,sortKey))}, list price ${priceText(m)} per million input and output tokens, ${runs.filter(r=>r.valid).length} of ${runs.length} builds valid.</span></li>`}).join('');
+  const dots=runs.map(r=>r.valid?`<i class="b" style="--s:${r.l3_func.toFixed(3)};--t:${(r.wall_seconds/max).toFixed(3)}" title="${briefs[r.prompt]}, replicate ${r.block}: ${pct(r.l3_func)}"></i>`:`<i class="b x" title="${briefs[r.prompt]}, replicate ${r.block}: excluded"></i>`).join('')||'ABC'.split('').filter(p=>brief==='all'||p===brief).map(p=>`<i class="b" style="--s:${m.byPrompt[p].l3_func.toFixed(3)};--t:${(m.byPrompt[p].wall_seconds/max).toFixed(3)}" title="${briefs[p]}, average of three replicates: ${pct(m.byPrompt[p].l3_func)}"></i>`).join('');
+  // Without per-build rows, every attempt is known to be valid from the summary.
+  const tried=runs.length||(brief==='all'?m.tried:m.tried/3),good=runs.length?runs.filter(r=>r.valid).length:tried,rate=m.input==null?'price '+priceText(m):priceText(m)+' per 1M';
+  return `<li class="lane ${m.arm}" data-model="${m.model}"><span class="who"><b>${esc(m.name)}</b><small>${arms[m.arm]}, ${groupName(m.group).toLowerCase()}</small></span><span class="dots" aria-hidden="true">${dots}</span><span class="val"><b>${metric[sortKey].fmt(value(m,sortKey))}</b><small>${rate}</small></span><span class="sr">${esc(m.name)}: ${metric[sortKey].label} ${metric[sortKey].fmt(value(m,sortKey))}, ${m.input==null?'list price not published':`list price ${priceText(m)} per million input and output tokens`}, ${good} of ${tried} builds valid.</span></li>`}).join('');
  // Lanes glide to their new places.
  if(!still()&&before.size)for(const li of list.children){const old=before.get(li.dataset.model);if(old==null)continue;const dy=old-li.getBoundingClientRect().top;if(dy)li.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})}
  if(animate&&!still()){list.classList.remove('run');void list.offsetWidth;list.classList.add('run')}
- $('race-note').textContent=(brief==='all'?'All three briefs, weighted equally. ':briefs[brief]+' only. ')+'Lower is better for cost, time and accessibility issues. This order describes these builds; it is not a ranking test, and gaps of a few points sit inside the spread between replicates.';
+ $('race-note').textContent=(brief==='all'?'All three briefs, weighted equally. ':briefs[brief]+' only. ')+'Lower is better for cost, time and accessibility issues. This order describes these builds; it is not a ranking test, and gaps of a few points sit inside the spread between replicates. Gemini Helium has no published price, so it is last and unranked by cost.';
 }
 function seg(group,attr,set){for(const b of document.querySelectorAll(`[${attr}]`))b.addEventListener('click',()=>{for(const o of document.querySelectorAll(`[${attr}]`))o.setAttribute('aria-pressed',o===b);set(b.getAttribute(attr));lanes(true)})}
 
@@ -45,8 +46,8 @@ const cols=[
  {k:'wall_seconds',label:'Time per run',cell:m=>`<td class="n">${mins(m.wall_seconds)}</td>`}];
 let tsort={k:'l3_func',dir:-1};
 function table(){
- const rows=[...data.models].sort((a,b)=>{const x=a[tsort.k],y=b[tsort.k];return (typeof x==='string'?x.localeCompare(y):x-y)*tsort.dir||a.name.localeCompare(b.name)});
- $('ten').innerHTML=`<caption class="sr">Ten models with list prices beside every score. Sorted by ${cols.find(c=>c.k===tsort.k).label}.</caption><thead><tr>${cols.map(c=>`<th scope="col" aria-sort="${c.k===tsort.k?(tsort.dir<0?'descending':'ascending'):'none'}"><button type="button" data-k="${c.k}">${c.label}</button></th>`).join('')}</tr></thead><tbody>${rows.map(m=>`<tr class="${m.arm}">${cols.map(c=>c.cell(m)).join('')}</tr>`).join('')}</tbody>`;
+ const rows=[...data.models].sort((a,b)=>{const x=a[tsort.k],y=b[tsort.k];return (typeof x==='string'?x.localeCompare(y)*tsort.dir:byValue(x,y,tsort.dir))||a.name.localeCompare(b.name)});
+ $('ten').innerHTML=`<caption class="sr">Eleven models with list prices beside every score. Gemini Helium has no published price. Sorted by ${cols.find(c=>c.k===tsort.k).label}.</caption><thead><tr>${cols.map(c=>`<th scope="col" aria-sort="${c.k===tsort.k?(tsort.dir<0?'descending':'ascending'):'none'}"><button type="button" data-k="${c.k}">${c.label}</button></th>`).join('')}</tr></thead><tbody>${rows.map(m=>`<tr class="${m.arm}">${cols.map(c=>c.cell(m)).join('')}</tr>`).join('')}</tbody>`;
  for(const b of $('ten').querySelectorAll('thead button'))b.addEventListener('click',()=>{const k=b.dataset.k;tsort={k,dir:tsort.k===k?-tsort.dir:(['name','group','input','cost_equiv_usd','wall_seconds','axe_serious','l2_runtime_errors'].includes(k)?1:-1)};table();$('ten').querySelector(`[data-k="${k}"]`).focus()});
 }
 
@@ -55,8 +56,8 @@ let W=1000,H=520,L=70,R=30,T=30,B=60;const lo=0.01,hi=5;
 const X=c=>L+Math.log(c/lo)/Math.log(hi/lo)*(W-L-R),Y=s=>H-B-(s-.7)/.3*(H-T-B);
 const budgetAt=v=>lo*(hi/lo)**(v/100);
 function scatter(){
- const svg=$('sc');W=Math.max(320,Math.round(svg.parentElement.clientWidth||1000));H=Math.round(W<640?W*1.2:W*.5);L=W<640?44:70;R=W<640?12:30;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const sz=W<640?12:13,pts=data.models.map(m=>({m,x:X(m.cost_equiv_usd),y:Y(m.l3_func)}));
+ const svg=$('sc'),priced=data.models.filter(m=>m.cost_equiv_usd!=null);W=Math.max(320,Math.round(svg.parentElement.clientWidth||1000));H=Math.round(W<640?W*1.2:W*.5);L=W<640?44:70;R=W<640?12:30;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const sz=W<640?12:13,pts=priced.map(m=>({m,x:X(m.cost_equiv_usd),y:Y(m.l3_func)}));
  // Labels go right of the dot unless they would collide; then left, then nudged down.
  const boxes=pts.map(p=>({x:p.x-12,y:p.y+5,w:24}));for(const p of [...pts].sort((a,b)=>a.y-b.y)){const w=p.m.name.length*sz*.58+10;let lx=p.x+14,ly=p.y+5;
   const clash=(x,y)=>boxes.some(b=>x<b.x+b.w&&x+w>b.x&&Math.abs(y-b.y)<16),off=x=>x+w>W-4||x<4,hit=(x,y)=>clash(x,y)||off(x);
@@ -67,11 +68,11 @@ function scatter(){
  ${pts.map((p,i)=>`<g class="pt ${p.m.arm}" style="--i:${i}" data-model="${p.m.model}"><circle cx="${p.x}" cy="${p.y}" r="${W<640?12:22}" class="halo"/><circle cx="${p.x}" cy="${p.y}" r="8"/><line class="lead" x1="${p.x}" y1="${p.y}" x2="${p.lx<p.x?p.lx+p.m.name.length*sz*.58+6:p.lx-4}" y2="${p.ly-5}"/><text x="${p.lx}" y="${p.ly}">${esc(p.m.name)}</text></g>`).join('')}`;
  const input=$('budget');
  const set=()=>{const c=budgetAt(+input.value),x=X(c);svg.querySelector('.budgetline').setAttribute('transform',`translate(${x} 0)`);svg.querySelector('.under').setAttribute('width',x-L);
-  const fit=data.models.filter(m=>m.cost_equiv_usd<=c);for(const g of svg.querySelectorAll('.pt'))g.classList.toggle('out',!fit.some(m=>m.model===g.dataset.model));
+  const fit=priced.filter(m=>m.cost_equiv_usd<=c);for(const g of svg.querySelectorAll('.pt'))g.classList.toggle('out',!fit.some(m=>m.model===g.dataset.model));
   $('budget-out').textContent=usd(c);
   const best=fit.length?Math.max(...fit.map(m=>m.l3_func)):null,top=fit.filter(m=>m.l3_func===best);
-  input.setAttribute('aria-valuetext',usd(c)+' per run, '+fit.length+' of 10 models fit');
-  $('sc-desc').textContent=fit.length?`Under ${usd(c)} a run, ${fit.length} of 10 models fit. The highest functional score among them is ${pct(best)} (${top.map(m=>m.name).join(' and ')}). Scores within a few points of each other are not reliably different.`:`No model averaged under ${usd(c)} a run. The cheapest, GPT-6 Luna, averaged ${usd(Math.min(...data.models.map(m=>m.cost_equiv_usd)))}.`};
+  input.setAttribute('aria-valuetext',usd(c)+' per run, '+fit.length+' of '+priced.length+' priced models fit');
+  $('sc-desc').textContent=fit.length?`Under ${usd(c)} a run, ${fit.length} of the ${priced.length} priced models fit, out of ${data.models.length} in all. The highest functional score among them is ${pct(best)} (${top.map(m=>m.name).join(' and ')}). Scores within a few points of each other are not reliably different.`:`No priced model averaged under ${usd(c)} a run. The cheapest, GPT-6 Luna, averaged ${usd(Math.min(...priced.map(m=>m.cost_equiv_usd)))}.`};
  input.oninput=set;set();
  // Drag the line itself.
  let drag=false;const toValue=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,c=Math.min(hi,Math.max(lo,lo*(hi/lo)**((x-L)/(W-L-R))));return Math.round(Math.log(c/lo)/Math.log(hi/lo)*100)};
@@ -114,6 +115,15 @@ function astra(){
  $('astra-note').textContent=`Averaged over the three briefs, GPT-6.3 Astra scored ${pct(a3.l3_func)} against ${pct(a2.l3_func)}, with ${cut(a3.axe_serious,2)} against ${cut(a2.axe_serious,2)} serious accessibility issues per run, at ${usd(a3.cost_equiv_usd)} against ${usd(a2.cost_equiv_usd)} a run. It was ahead on two briefs and behind on one, and its lowest single build scored ${pct(lowRun)}. The gap is small next to the spread between replicates. GPT-6.2 Astra has one excluded build on the script explorer.`;
 }
 
+// Gemini Helium against the other Antigravity models, per brief. Averages only, with no cost, since it has no published price.
+function helium(){
+ const h=data.models.find(m=>m.model==='gemini-helium'),others=['gemini-4-carbon-high','gemini-4-neon-high','gemini-4-hydrogen-high'].map(id=>data.models.find(m=>m.model===id));
+ const x=v=>((v-.4)/.6*100).toFixed(2);
+ $('helium-chart').innerHTML=`<div class="akey"><span><i class="ak new"></i>Gemini Helium</span><span><i class="ak old"></i>Gemini 4 Carbon, Neon and Hydrogen</span></div>`+['A','B','C'].map(p=>`<div class="arow"><h3>${briefs[p]}</h3><div class="dumb" aria-hidden="true">${others.map(m=>`<i class="avg old" style="left:${x(m.byPrompt[p].l3_func)}%" title="${esc(m.name)}: ${pct(m.byPrompt[p].l3_func)}"></i>`).join('')}<i class="avg new" style="left:${x(h.byPrompt[p].l3_func)}%" title="${esc(h.name)}: ${pct(h.byPrompt[p].l3_func)}"></i></div>
+  <dl>${[h,...others].map(m=>`<div><dt>${esc(m.name)}</dt><dd>${pct(m.byPrompt[p].l3_func)}<br>${mins(m.byPrompt[p].wall_seconds)}</dd></div>`).join('')}</dl></div>`).join('')+`<p class="axisnote">Scale from 40% to 100%. Under each name: functional score, then time per run.</p>`;
+ $('helium-note').textContent=`Averaged over the three briefs, Gemini Helium scored ${pct(h.l3_func)} in ${mins(h.wall_seconds)} a run. Its two lowest runs were both on the festival timeline, at 85.7%; all its other runs scored 97.9% or higher. It had ${cut(h.axe_serious,2)} serious accessibility issues per run, the most of the Gemini models. A run used about 100 thousand input tokens, 59 thousand output tokens (7 thousand of them thinking) and 902 thousand cached input tokens. The other Gemini models ran on an older client build and were not compared on tokens.`;
+}
+
 function reveal(){
  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('seen');if(e.target.id==='race')lanes(true);io.unobserve(e.target)}},{threshold:.2});
  for(const s of document.querySelectorAll('.rsec'))io.observe(s);
@@ -123,9 +133,9 @@ try{
  data=await load();
  seg('race','data-sort',k=>sortKey=k);seg('race','data-brief',b=>brief=b);
  // One task per chart, so no single task blocks input for long.
- for(const f of [()=>lanes(false),table,scatter,tabs,astra,reveal]){f();await new Promise(r=>setTimeout(r))}
+ for(const f of [()=>lanes(false),table,scatter,tabs,astra,helium,reveal]){f();await new Promise(r=>setTimeout(r))}
  let rw=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-rw)>40){rw=innerWidth;scatter()}});
 }catch(e){
- for(const id of ['lanes','ten','group-panel','astra-chart'])$(id).innerHTML='';
+ for(const id of ['lanes','ten','group-panel','astra-chart','helium-chart'])$(id).innerHTML='';
  $('race-note').textContent='The results could not load. Reload the page, or open the per-build numbers file linked under How it was run.';
 }

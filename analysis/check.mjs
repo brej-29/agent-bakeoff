@@ -87,4 +87,9 @@ assert.equal(createHash('sha256').update(readFileSync(new URL('pricing.json',tdi
 for (const [file,hash] of Object.entries(tiersPins).filter(([k])=>k.startsWith('prompt_'))) assert.equal(createHash('sha256').update(read('briefs/'+file)).digest('hex'),hash);
 const tiers=verify(trows,tjson('endpoints'),tjson('secondary'),scope=>{const g=scope.split(' ')[0].toLowerCase();return r=>r.valid&&r.group===g});
 assert.equal(tiers,48);
+// Gemini Helium is published as rounded summary figures: the overall values must follow from the brief averages, and an unknown price stays null.
+const helium=tjson('models').find(m=>m.model==='gemini-helium').summary;
+for(const [k,tolerance] of [['l3_func',.001],['wall_seconds',1]]) assert.ok(Math.abs(mean(Object.values(helium.prompts).map(p=>p[k]))-helium[k])<tolerance,'Gemini Helium '+k);
+assert.equal(helium.cost_equiv_usd,null);
+assert.ok(!('gemini-helium' in tjson('pricing').models)&&!trows.some(r=>r.model==='gemini-helium'));
 console.log('Verified input hashes, 27 grade histories, prompt means, pooled ranks, '+(mid+tiers)+' bootstrap intervals and all composite scenarios, for the mid tier and the high and low groups.');

@@ -1,6 +1,6 @@
 // The specimen: each model's name is set from its own results.
 // Letter weight follows the share of hidden checks passed; letter width follows the list-price cost of a run, on a log scale.
-import {load, cut, pct, usd, mins, price} from './data.js';
+import {load, cut, pct, usd, mins, priceText, order as byValue} from './data.js';
 
 const $ = id => document.getElementById(id);
 const still = () => window.still ? window.still() : matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10,13 +10,14 @@ const groupName = {high: 'High price group', mid: 'Mid price group', low: 'Low p
 const groupOrder = ['high', 'mid', 'low', 'add-on'];
 const clamp = x => Math.max(0, Math.min(1, x));
 const weight = s => Math.round(200 + clamp((s - 0.7) / 0.3) * 700);
-const stretch = c => Math.round(62 + clamp(Math.log(c / 0.01) / Math.log(500)) * 63);
+// No published price: a neutral, normal width that stands for no cost at all.
+const stretch = c => c == null ? 100 : Math.round(62 + clamp(Math.log(c / 0.01) / Math.log(500)) * 63);
 
 const sorts = {
   l3_func: {fn: (a, b) => b.l3_func - a.l3_func, note: 'Most hidden checks passed first.'},
-  cost_equiv_usd: {fn: (a, b) => a.cost_equiv_usd - b.cost_equiv_usd, note: 'Cheapest run first, at list price.'},
+  cost_equiv_usd: {fn: (a, b) => byValue(a.cost_equiv_usd, b.cost_equiv_usd), note: 'Cheapest run first, at list price.'},
   wall_seconds: {fn: (a, b) => a.wall_seconds - b.wall_seconds, note: 'Quickest build first.'},
-  group: {fn: (a, b) => groupOrder.indexOf(a.group) - groupOrder.indexOf(b.group), note: 'By price group: high, mid and low, then the add-on.'}
+  group: {fn: (a, b) => groupOrder.indexOf(a.group) - groupOrder.indexOf(b.group), note: 'By price group: high, mid and low, then the add-ons.'}
 };
 
 const stack = $('stack'), legend = document.querySelector('.legend');
@@ -28,7 +29,7 @@ function row(m) {
   li.dataset.model = m.model;
   li.style.setProperty('--wg', weight(m.l3_func));
   li.style.setProperty('--wd', stretch(m.cost_equiv_usd) + '%');
-  li.innerHTML = `<button type="button" class="spick" aria-haspopup="dialog"><span class="nmc"><span class="nm">${esc(m.name)}</span></span> <span class="rd"><span data-k="l3_func"><b>${pct(m.l3_func)}</b> checks<span class="sr">,</span></span> <span data-k="cost_equiv_usd"><b>${usd(m.cost_equiv_usd)}</b> a run<span class="sr">,</span></span> <span data-k="wall_seconds"><b>${mins(m.wall_seconds)}</b></span> <span data-k="group">${groupName[m.group]}</span></span></button>`;
+  li.innerHTML = `<button type="button" class="spick" aria-haspopup="dialog"><span class="nmc"><span class="nm">${esc(m.name)}</span></span> <span class="rd"><span data-k="l3_func"><b>${pct(m.l3_func)}</b> checks<span class="sr">,</span></span> <span data-k="cost_equiv_usd"><b>${usd(m.cost_equiv_usd)}</b>${m.cost_equiv_usd == null ? '' : ' a run'}<span class="sr">,</span></span> <span data-k="wall_seconds"><b>${mins(m.wall_seconds)}</b></span> <span data-k="group">${groupName[m.group]}</span></span></button>`;
   li.querySelector(".spick").addEventListener('click', () => open(m));
   return li;
 }
@@ -40,7 +41,7 @@ function order(animate) {
   stack.append(...list.map(m => rows.get(m.model)));
   [...stack.children].forEach((li, i) => { li.style.setProperty("--k", i); });
   stack.dataset.sort = sortKey;
-  $('stacknote').textContent = sorts[sortKey].note + ' This order describes these builds on three apps; it is not a ranking test.';
+  $('stacknote').textContent = sorts[sortKey].note + ' This order describes these builds on three apps; it is not a ranking test. Gemini Helium has no published price, so its letters have a neutral width and it stays out of the cost order.';
   if (!animate || still()) return;
   for (const li of stack.children) {
     const dy = before.get(li) - li.getBoundingClientRect().top;
@@ -79,7 +80,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
           const id = shotFor(map, m, run);
           return id ? `<img src="wall/${id}.webp" alt="" width="320" height="200">` : '';
         }).join('');
-        peek.className = 'peek on ' + m.arm;
+        peek.className = peek.innerHTML ? 'peek on ' + m.arm : 'peek';
       } catch { peek.className = 'peek'; }
     }
     if (!raf) raf = requestAnimationFrame(() => { raf = 0; peek.style.translate = `${px + 28}px ${py - 70}px`; });
@@ -100,16 +101,18 @@ async function open(m) {
   const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
   $('sheet-stats').innerHTML = stat('Hidden checks passed', pct(m.l3_func)) + stat('Cost per run', usd(m.cost_equiv_usd))
     + stat('Build time', mins(m.wall_seconds)) + stat('Serious accessibility issues per run', cut(m.axe_serious, 2))
-    + stat('List price per 1M tokens, in / out', price(m.input) + ' / ' + price(m.output)) + stat('Valid builds', m.valid + ' of ' + m.tried);
+    + stat('List price per 1M tokens, in / out', priceText(m)) + stat('Valid builds', m.valid + ' of ' + m.tried);
   $('sheet-note').hidden = !m.note;
   $('sheet-note').textContent = m.note ? m.note + '.' : '';
-  $('sheet-links').innerHTML = `<a href="results.html#table">Compare all ten in the numbers</a>` + (m.group === 'mid' ? `<a href="judge.html">Try its live builds in the blind test</a>` : '');
+  $('sheet-links').innerHTML = `<a href="results.html#table">Compare all eleven in the numbers</a>` + (m.group === 'mid' ? `<a href="judge.html">Try its live builds in the blind test</a>` : '');
   const thumbs = $('sheet-thumbs');
   thumbs.replaceChildren();
+  thumbs.hidden = !m.runs.length;
   if (!big) { big = document.createElement('img'); big.alt = ''; big.width = 640; big.height = 400; $('sheet-big').prepend(big); }
   big.hidden = true;
-  $('sheet-cap').textContent = 'Loading its builds.';
+  $('sheet-cap').textContent = m.runs.length ? 'Loading its builds.' : 'Checks passed, averaged over three attempts each: ' + 'ABC'.split('').map(p => briefs[p] + ' ' + pct(m.byPrompt[p].l3_func)).join(', ') + '. Only summary figures are published for this model, so there are no build pictures.';
   if (!sheet.open) sheet.showModal();
+  if (!m.runs.length) return;
   let map;
   try { map = await index(); } catch { $('sheet-cap').textContent = 'The build pictures could not load. The numbers above still stand.'; return; }
   const show = (btn, run, id) => {

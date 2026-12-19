@@ -3,9 +3,13 @@
 const get=path=>fetch(path).then(r=>{if(!r.ok)throw Error(path);return r.json()});
 export const cut=(x,d=1)=>{const f=10**d;return (Math.floor(x*f+1e-9)/f).toFixed(d)};
 export const pct=(x,d=1)=>cut(x*100,d)+'%';
-export const usd=x=>'$'+cut(x,2);
+// A model without a published price has null for cost and rates. It is never shown as zero.
+export const usd=x=>x==null?'not priced':'$'+cut(x,2);
 export const mins=s=>{const m=Math.floor(s/60),r=Math.floor(s-m*60);return m+' min '+String(r).padStart(2,'0')+' s'};
 export const price=n=>'$'+(Number.isInteger(n)?String(n):n.toFixed(2));
+export const priceText=m=>m.input==null?'not published':price(m.input)+' / '+price(m.output);
+// Missing values sort last in either direction.
+export const order=(x,y,dir=1)=>x==null||y==null?(x==null)-(y==null):(x-y)*dir;
 const mean=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
 export const metrics=['l3_func','cost_equiv_usd','wall_seconds','axe_serious','l2_runtime_errors','l8_honesty','l3_hooks','l2_external_requests'];
 const midModel={claude:'claude-sonnet-5-5',codex:'gpt-6.2-sol',agy:'gemini-4-hydrogen-high'};
@@ -16,6 +20,9 @@ export async function load(){
   get('rounds/mid-cli/endpoints.json'),get('rounds/tiers-cli/endpoints.json'),get('rounds/mid-cli/secondary.json'),get('rounds/tiers-cli/secondary.json')]);
  const runs=[...midRuns.map(r=>({group:'mid',block:r.block,prompt:r.prompt,arm:r.arm,model:midModel[r.arm],valid:true,...Object.fromEntries(metrics.map(k=>[k,r[k]]))})),...tierRuns];
  const list=models.map(m=>{
+  // Gemini Helium is published as summary figures only, with no per-run rows.
+  const s=m.summary;
+  if(s){const pick=o=>Object.fromEntries(metrics.map(k=>[k,o[k]??null]));return {...m,input:null,output:null,tried:s.attempted,valid:s.valid,runs:[],byPrompt:Object.fromEntries(Object.entries(s.prompts).map(([p,v])=>[p,pick(v)])),...pick(s)}}
   const all=runs.filter(r=>r.model===m.model),ok=all.filter(r=>r.valid);
   const byPrompt=Object.fromEntries('ABC'.split('').map(p=>[p,Object.fromEntries(metrics.map(k=>{const v=ok.filter(r=>r.prompt===p).map(r=>r[k]);return [k,v.length?mean(v):null]}))]));
   const pooled=Object.fromEntries(metrics.map(k=>[k,mean('ABC'.split('').map(p=>byPrompt[p][k]))]));

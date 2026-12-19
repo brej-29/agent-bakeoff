@@ -23,5 +23,18 @@ for (const [width, height] of [[1440, 900], [390, 844]])
       failed += v.length;
       await ctx.close();
     }
+// The static table for visitors without JavaScript must match the one the page builds.
+const rows = [];
+for (const javaScriptEnabled of [false, true]) {
+  const ctx = await browser.newContext({javaScriptEnabled});
+  const p = await ctx.newPage();
+  await p.goto(base + 'results.html');
+  if (javaScriptEnabled) await p.waitForSelector('#ten thead button');
+  rows.push((await p.locator('#ten tbody tr').allTextContents()).join('\n'));
+  await ctx.close();
+}
+const same = rows[0] !== '' && rows[0] === rows[1];
+console.log(`${same ? '✅' : '❌'} results.html static table matches the data`);
+if (!same) failed++;
 await browser.close();
-if (failed) { console.error(`${failed} accessibility violation(s)`); process.exit(1); }
+if (failed) { console.error(`${failed} problem(s)`); process.exit(1); }

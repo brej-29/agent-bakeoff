@@ -510,7 +510,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(
 .dots .b{position:relative;width:20px;height:20px;border:2px solid var(--c);border-radius:50%;flex:none}
 .agy .dots .b{transform:rotate(45deg) scale(.86)}
 .dots .b::after{content:"";position:absolute;inset:2px;border-radius:inherit;background:var(--c);transform:scale(var(--s));transform-origin:center}
-.dots .b.x{border-style:dashed;border-color:var(--muted);opacity:.8}
+.dots .b.x{min-height:0;padding:0;border-style:dashed;border-color:var(--muted);opacity:.8}
 .dots .b.x::after{display:none}
 .dots .b:nth-child(3n){margin-right:12px}
 .lanes.run .b::after{animation:fillin .45s var(--ease) calc(var(--t,0)*80ms) both}
@@ -570,17 +570,17 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(
 .gtable td.best{font-weight:850}
 .akey{display:flex;flex-wrap:wrap;gap:22px;font-weight:700;margin-top:22px}
 .akey span{display:inline-flex;align-items:center;gap:8px}
-.ak{width:14px;height:14px;border:2px solid var(--c-codex)}
-.ak.new{background:var(--c-codex)}
+.ak{width:14px;height:14px;border:2px solid var(--c)}
+.ak.new{background:var(--c)}
 .arow{display:grid;grid-template-columns:minmax(140px,.7fr) minmax(0,2fr);gap:10px 24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
 .arow h3{font:800 1.2rem/1.1 var(--face)}
 .dumb{position:relative;height:40px}
-.dumb .span{position:absolute;top:18px;height:4px;background:var(--c-codex);opacity:.35}
-.dumb i{position:absolute;top:50%;translate:-50% -50%;border:2px solid var(--c-codex)}
+.dumb .span{position:absolute;top:18px;height:4px;background:var(--c);opacity:.35}
+.dumb i{position:absolute;top:50%;translate:-50% -50%;border:2px solid var(--c)}
 .dumb .run{width:10px;height:10px;opacity:.75}
-.dumb .run.new{background:var(--c-codex)}
+.dumb .run.new{background:var(--c)}
 .dumb .avg{width:22px;height:22px;box-shadow:0 0 0 3px var(--bg)}
-.dumb .avg.new{background:var(--c-codex)}
+.dumb .avg.new{background:var(--c)}
 .dumb .avg.old{background:var(--bg)}
 .arow dl{grid-column:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px}
 .arow dt{font-size:.8rem;color:var(--muted)}
@@ -596,7 +596,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(
 .limits :focus-visible{outline-color:var(--on-ink)}
 .methodgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:18px clamp(24px,4vw,56px);margin:20px 0 18px}
 .methodgrid p{max-width:64ch}
-#race-note,.gtable .sectionnote,#astra-note{max-width:68ch}
+#race-note,.gtable .sectionnote,#astra-note,#helium-note{max-width:68ch}
 @media (max-width:720px){
  .lane{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
  .lane .dots{grid-column:1/-1;grid-row:2}

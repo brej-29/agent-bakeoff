@@ -200,7 +200,7 @@ const mediaPins={
   "site/fonts/builds/playfair-display-latin-wght-normal.woff2": "e0c764a8e9e1cce92163c55bac4b2ad6cd4cf8c696ce2289ab5c41565e65b7e2",
   "site/fonts/malayalam.woff2": "4b0f383b9ebf2e7ecc82a06dc5e40efec4bd6d7a4f1a090652028ab856412dfe",
   "site/fonts/tamil.woff2": "6b240e875a16a2e0c1c918f9927531c3bf27874768bdaef9f204da88270275c8",
-  "site/share.png": "7cc271e3ed92b43f4253fa98a0cf708275cc7ee590c7e817a21a19c856a381a1"
+  "site/share.png": "e404fb05c0b3efe7d093c7e2a4451f5c80eb3ad3008b1034246008d7f7dcf7f9"
 };
 function safeFile(file,relative){
  const s=fs.lstatSync(file);

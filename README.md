@@ -1,10 +1,10 @@
 <div align="center">
 
-<a href="https://brejesh.is-a.dev/agent-bakeoff/"><img src=".github/media/hero.gif" width="800" alt="The Agent Bakeoff home page. Ten model names set themselves in heavier or lighter, wider or narrower letters, then re-sort by cost, build time and price group."></a>
+<a href="https://brejesh.is-a.dev/agent-bakeoff/"><img src=".github/media/hero.gif" width="800" alt="The Agent Bakeoff home page. Eleven model names set themselves in heavier or lighter, wider or narrower letters, then re-sort by cost, build time and price group."></a>
 
 # 🧁 Agent Bakeoff
 
-### Ten AI models. Three coding agents. The same three apps. Every score beside its price.
+### Eleven AI models. Three coding agents. The same three apps. Every score beside its price.
 
 [![Live site](https://img.shields.io/badge/live-brejesh.is--a.dev%2Fagent--bakeoff-111414?style=for-the-badge&logo=cloudflare&logoColor=white)](https://brejesh.is-a.dev/agent-bakeoff/)
 [![GitHub Pages](https://img.shields.io/badge/mirror-GitHub%20Pages-2140c9?style=for-the-badge&logo=github&logoColor=white)](https://brej-29.github.io/agent-bakeoff/)
@@ -24,12 +24,12 @@
 
 ## ✨ What this is
 
-A small, pre-registered study of AI coding agents. Ten models, run through **Claude Code**, **Codex CLI** and **Antigravity CLI**, each built the same three apps three times on a fresh, locked-down machine. A separate offline grader then ran hidden checks on every build.
+A small, pre-registered study of AI coding agents. Eleven models, run through **Claude Code**, **Codex CLI** and **Antigravity CLI**, each built the same three apps three times on a fresh, locked-down machine. A separate offline grader then ran hidden checks on every build.
 
-This repo holds the public record (protocols, per-run rows, results, dated changes) and the site that shows it. On the home page each model's name is **drawn from its own results**: heavier letters passed more hidden checks, wider letters cost more per run.
+This repo holds the public record (protocols, per-run rows, results, dated changes) and the site that shows it. On the home page each model's name is **drawn from its own results**: heavier letters passed more hidden checks, wider letters cost more per run. Gemini Helium has no published price, so its width is neutral.
 
 > [!IMPORTANT]
-> Three apps are limited evidence. Orders across all ten models are **descriptive, not a ranking test**, and cost is a **list-price equivalent**, not what anyone paid. The [limits](#limits) say exactly what the numbers can and cannot carry.
+> Three apps are limited evidence. Orders across all eleven models are **descriptive, not a ranking test**, and cost is a **list-price equivalent**, not what anyone paid. The [limits](#limits) say exactly what the numbers can and cannot carry.
 
 ## 🎬 A quick tour
 
@@ -44,9 +44,9 @@ This repo holds the public record (protocols, per-run rows, results, dated chang
 </tr>
 </table>
 
-## 📊 The ten models
+## 📊 The eleven models
 
-Scores are cut, never rounded up. Grouped by price, then ordered by checks passed inside each group.
+Scores are cut, never rounded up, except that Gemini Helium's are the study report's rounded figures. Grouped by price, then ordered by checks passed inside each group.
 
 | Group | Model | Agent | Hidden checks passed | Cost per run | Build time | List price per 1M tokens, in / out | Valid builds |
 |---|---|---|---:|---:|---:|---:|---:|
@@ -60,12 +60,13 @@ Scores are cut, never rounded up. Grouped by price, then ordered by checks passe
 | 🟢 Low | **Claude Haiku 5.5** | Claude Code | 84.6% | $0.08 | 7 min 08 s | $0.10 / $0.50 | 8 of 9 |
 | 🟢 Low | **GPT-6 Luna** | Codex CLI | 72.1% | $0.01 | 6 min 13 s | $0.10 / $0.50 | 9 of 9 |
 | ➕ Add-on | **GPT-6.3 Astra** | Codex CLI | 90.6% | $2.39 | 14 min 29 s | $8 / $40 | 9 of 9 |
+| ➕ Add-on | **Gemini Helium** | Antigravity CLI | 96.6% | not priced | 4 min 36 s | not published | 9 of 9 |
 
-<sub>Each figure is a per-model mean across the three apps. Cost prices each run's recorded tokens at the provider's list rate. Full per-run rows: <a href="rounds/tiers-cli/runs.json"><code>rounds/tiers-cli/runs.json</code></a>. Group results and intervals: <a href="rounds/tiers-cli/endpoints.json"><code>endpoints.json</code></a>.</sub>
+<sub>Each figure is a per-model mean across the three apps. Cost prices each run's recorded tokens at the provider's list rate. Full per-run rows, for every model but Gemini Helium: <a href="rounds/tiers-cli/runs.json"><code>rounds/tiers-cli/runs.json</code></a>. Group results and intervals: <a href="rounds/tiers-cli/endpoints.json"><code>endpoints.json</code></a>.</sub>
 
 **Three things the table shows**
 
-- 💡 **The top score did not need the top price.** GPT-6.2 Sol and Claude Sonnet 5.5 both passed 99.5%, at $0.70 and $1.16 a run. The most expensive, Claude Opus 5.5 at $3.27, passed 97.4%.
+- 💡 **The top score did not need the top price.** GPT-6.2 Sol and Claude Sonnet 5.5 both passed 99.5%, at $0.70 and $1.16 a run. The most expensive with a published price, Claude Opus 5.5 at $3.27, passed 97.4%.
 - 🪙 **The cheapest came with gaps.** GPT-6 Luna cost about a cent a run and passed 72.1%.
 - 🔁 **The newer Astra was close to the old one.** GPT-6.3 Astra passed 90.6% against 88.2% for GPT-6.2 Astra, at the same list price. A gap that size sits inside the spread between attempts.
 
@@ -83,7 +84,7 @@ flowchart LR
     R --> P["🌐 Public rows + this site"]
 ```
 
-- 📌 **Registered first.** The high and low groups were registered as `tiers-v1` before any of their runs, and GPT-6.3 Astra as `astra63-v2.1`. Hidden tests stay private behind SHA-256 commitments.
+- 📌 **Registered first.** The high and low groups were registered as `tiers-v1` before any of their runs, and GPT-6.3 Astra as `astra63-v2.1`. Gemini Helium was pre-registered as v1 and ran on December 19, 2026: a smoke run, then three replicates on the same day. Hidden tests stay private behind SHA-256 commitments.
 - 🎲 **Same order everywhere.** One seed fixed the order of jobs in every group, and the same pinned grader scored every build.
 - 🧾 **Every change is dated.** See the [tier change record](rounds/tiers-cli/changes.md) and the [mid-tier change record](rounds/mid-cli/changes.md).
 
@@ -93,13 +94,16 @@ flowchart LR
 Read these before quoting any number.
 
 - 📏 **Three briefs only.** Three apps and three replicates per model. Differences of a few points sit inside the spread between replicates.
-- 🧭 **Order across all ten is descriptive.** Only the ranks inside a group of three follow the pre-registered analysis. Sorting the table is not a ranking test.
+- 🧭 **Order across all eleven is descriptive.** Only the ranks inside a group of three follow the pre-registered analysis. Sorting the table is not a ranking test.
 - 💵 **Cost is a list-price equivalent.** The runs used ordinary subscriptions, so this is not what anyone was charged.
-- 📅 **GPT-6.3 Astra ran its replicates on one day.** An owner-approved amendment allowed same-day replicates, so they are less independent than every other model's.
+- 📅 **GPT-6.3 Astra ran its replicates on one day.** An owner-approved amendment allowed same-day replicates, so they are less independent than the replicates of the three groups.
 - 🛠️ **GPT-6.3 Astra used a newer Codex build:** codex-cli 0.177.4, against 0.171.0 for the other Codex models, because the older client did not offer it.
+- 🔎 **Gemini Helium is unannounced.** It was found in the Antigravity model list on December 19, 2026. Google has not announced it, so its release status, class and price are unknown.
+- 🧰 **Gemini Helium used a newer Antigravity build:** 1.6.1, against 1.5.18 for the other Gemini models, so its comparison with them is descriptive. Its three replicates ran on one day, so they are less independent than the mid and tier replicates.
+- 🧮 **Gemini Helium has no composite or group rank.** The secondary composite and the group tables were not recomputed with it in them.
 - 🏷️ **Gemini 4 Neon is priced above Hydrogen.** It ran in the low group because the planned model was unavailable, yet costs twice as much per token as Gemini 4 Hydrogen in the mid group.
-- 🚫 **Four attempts were excluded** and none was rerun. Three tripped a frozen scan rule on a package-manager link (no secret found), one stopped on a permission denial.
-- 🗓️ **Groups ran on different dates.** Mid from November 29 to December 8, 2026; the others from December 10.
+- 🚫 **Four attempts were excluded** and none was rerun. Three tripped a frozen scan rule on a package-manager link (no secret found), one stopped on a permission denial. All other attempts in all four studies are valid.
+- 🗓️ **Groups ran on different dates.** Mid from November 29 to December 8, 2026; the others from December 10, and Gemini Helium on December 19.
 - 👀 **Not everything was scored.** Automated accessibility scans find some problems, not all. Visual quality, translation quality and responsive behaviour were not scored.
 - 🤝 **Disclosed conflict.** The harness operator was an AI model from one of the three tested vendors. Scoring was automated by the pinned grader, and every exclusion and review decision was made by the human owner.
 
@@ -108,7 +112,7 @@ Read these before quoting any number.
 ```text
 agent-bakeoff/
 ├── 📁 rounds/
-│   ├── tiers-cli/      ten models: protocol, models and prices, per-run rows, results, changes
+│   ├── tiers-cli/      eleven models: protocol, models and prices, per-run rows, results, changes
 │   └── mid-cli/        the original 27-build round, with briefs and commitments
 ├── 📁 site/            the static site (no framework, no build step)
 ├── 📁 analysis/        check.mjs rebuilds every published number from the public rows
