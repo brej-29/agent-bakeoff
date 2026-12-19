@@ -53,4 +53,4 @@ The forwarder passes the visitor's request through unchanged, so the reveal rout
 
 ## Turning it off
 
-Remove the two forwarder files from the portfolio, or delete the Worker. The study files stay untouched either way. A static copy for GitHub Pages or Cloudflare Pages can still be made with `node release/site-assets.mjs CANDIDATE_NAME`; it carries the answer key as a file and shows no live counts.
+Remove the two forwarder files from the portfolio, or delete the Worker. The study files stay untouched either way. A static copy for GitHub Pages or Cloudflare Pages can still be made with `node release/site-assets.mjs CANDIDATE_NAME`; it shows no live counts.

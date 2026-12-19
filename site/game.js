@@ -1,4 +1,5 @@
 import {catalog,shuffle,preview,dispose,briefs} from './gallery.js';
+import {swipe} from './swipe.js';
 const $=id=>document.getElementById(id);
 const names={claude:'Claude',codex:'Codex',agy:'Gemini'};
 const arms=['claude','codex','agy'];
@@ -9,6 +10,8 @@ const traits={
  agy:'The sprinter: fastest and cheapest, with one bug that kept coming back.'
 };
 let cards=[],runs=[],key=null,game,round,service=true;
+// The makers' names, fetched only when something needs them.
+const answerKey=async()=>key??=await fetch('builds/key.json').then(r=>{if(!r.ok)throw Error();return r.json()});
 
 // Restart a one-shot CSS animation by toggling its class.
 const replay=(el,cls,ms=700)=>{if(!el||still())return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),ms)};
@@ -90,7 +93,7 @@ function sync(pinned){
  $('progress').textContent=round.revealed?'Revealed. See how you did below.':missing.length?'To reveal: '+missing.join(' and ')+'.':'Ready. Reveal to see who built what.';
 }
 
-// The answer key comes from the optional ballot service when it is deployed, otherwise from a static file loaded only now.
+// The answers come from the optional ballot service when it is deployed, otherwise from the static key.
 async function answers(){
  const ids=round.entries.map(c=>c.id);
  if(service)try{
@@ -98,7 +101,7 @@ async function answers(){
   if(r.ok&&r.headers.get('Content-Type')?.includes('application/json'))return await r.json();
   service=false;
  }catch{service=false}
- key??=await fetch('builds/key.json').then(r=>{if(!r.ok)throw Error();return r.json()});
+ await answerKey();
  return {arms:ids.map(id=>key.find(k=>k.id===id).arm),limited:ids.map(id=>key.find(k=>k.id===id).limited)};
 }
 // The maker's name is typeset into place: it starts hairline and narrow, then settles.
@@ -241,15 +244,17 @@ async function shelves(){
  }));
 }
 $('spoil').onchange=async()=>{
+ $('spoil-note').textContent='';
  try{
-  if($('spoil').checked)key??=await fetch('builds/key.json').then(r=>{if(!r.ok)throw Error();return r.json()});
+  if($('spoil').checked)await answerKey();
   for(const b of document.querySelectorAll('#shelves button'))b.querySelector('small').textContent=$('spoil').checked?names[key.find(k=>k.id===b.dataset.id).arm]:'';
- }catch{$('spoil').checked=false}
+ }catch{$('spoil').checked=false;$('spoil-note').textContent='The names could not load. Check your connection and try again.'}
 };
 
 try{
  [cards,runs]=await Promise.all([catalog(),fetch('rounds/mid-cli/runs.json').then(r=>{if(!r.ok)throw Error();return r.json()})]);
  newGame();shelves();
+ swipe({cards,names,answerKey,open:(card,title)=>show(card,title,[])});
 }catch{
  $('brief-name').textContent='The lineup could not load';
  $('brief-job').textContent='Reload the page to try again. The scoreboard and story below still work.';

@@ -165,7 +165,7 @@ flowchart LR
     Gt --> Rl["🏷️ GitHub release<br/>verified bytes + SHA256SUMS"]
 ```
 
-The live site runs as a Cloudflare Worker behind the portfolio, which keeps the blind test's answer key on the server and shows live counts. The [GitHub Pages mirror](https://brej-29.github.io/agent-bakeoff/) is the same verified build as a static site: its answer key ships as a file and it shows no live counts. Both come only from a candidate that passed the [release gate](release/README.md). [Deploy notes](deploy/README.md).
+The live site runs as a Cloudflare Worker behind the portfolio, which answers the blind test's reveal and shows live counts. The [GitHub Pages mirror](https://brej-29.github.io/agent-bakeoff/) is the same verified build as a static site, without live counts. Both come only from a candidate that passed the [release gate](release/README.md). [Deploy notes](deploy/README.md).
 
 The builds run inside sandboxed frames with no network access. The export dropped binary assets from twelve builds, all by Codex (nine) and Claude (three festival timelines). Every missing font is restored from the same open-source family the build requested, using unmodified [Fontsource](https://fontsource.org/) files listed in [site/fonts/OFL-NOTICES.txt](site/fonts/OFL-NOTICES.txt). Three Codex festival builds still miss their original photos. Any image that cannot load is hidden in every build alike, and the "missing assets" note appears only after the reveal, so it cannot give the builder away.
 

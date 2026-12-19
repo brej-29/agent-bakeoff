@@ -97,11 +97,36 @@
   <h2 id="all-title">All 27 live builds</h2>
   <p>Three apps, three attempts each, one build per model per attempt. The makers stay hidden unless you ask.</p>
   <label class="spoiler"><input type="checkbox" id="spoil"> Show who built each</label>
+  <p class="spoilnote" id="spoil-note" role="status"></p>
  </div>
  <div class="shelves" id="shelves"></div>
+
+ <section class="swipe" id="swipe" aria-labelledby="swipe-head">
+  <div class="swipehead">
+   <h2 id="swipe-head">Like it or not?</h2>
+   <p>A quick look at all 27. Swipe right to like, left to dislike, or use the buttons or arrow keys. Tap a card to open the live build. See whose builds you liked at the end.</p>
+  </div>
+  <div class="swipeplay" id="swipe-play">
+   <div class="deck" id="deck"></div>
+   <div class="swipeside">
+    <p id="swipe-status" role="status">Loading the builds.</p>
+    <div class="tally" id="tally" aria-hidden="true"></div>
+    <div class="votes"><button type="button" id="nope" disabled><span aria-hidden="true">&larr;</span> Dislike</button><button type="button" id="like" disabled>Like <span aria-hidden="true">&rarr;</span></button></div>
+    <div class="swipemore"><button type="button" id="undo" disabled>Undo</button><button type="button" id="swipe-open" disabled>Open live build</button><button type="button" id="swipe-done" disabled>Show my result</button></div>
+   </div>
+  </div>
+  <div class="swipeend" id="swipe-end" hidden tabindex="-1" aria-labelledby="swipe-title">
+   <h3 id="swipe-title"></h3>
+   <p id="swipe-line"></p>
+   <ol id="swipe-bars"></ol>
+   <div class="swipemore"><button type="button" class="go" id="swipe-again">Start again</button><button type="button" id="swipe-back">Keep swiping</button></div>
+  </div>
+  <noscript><p class="noscript">The quick look needs JavaScript.</p></noscript>
+ </section>
+
  <ul class="aboutbuilds">
   <li>These are faithful copies of the builds with one difference: the export dropped fonts and images. Fonts were restored from the same open-source families each build asked for. Three Codex festival builds still miss their photos.</li>
-  <li>Your picks here are for fun and are not part of the study's scores. Only the mid price group's builds are playable; the other models' builds are shown as screenshots on the home page.</li>
+  <li>Your picks here are for fun and are not part of the study's scores. Likes and dislikes stay in this tab and are never sent. Only the mid price group's builds are playable; the other models' builds are shown as screenshots on the home page.</li>
  </ul>
 </section>
 </main>

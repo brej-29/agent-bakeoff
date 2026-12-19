@@ -2,11 +2,11 @@
 
 The game works on any static host. This optional service does two things when it is deployed:
 
-- It keeps the answer key on the server. The page asks `api/round` for the builders only after a visitor locks in a favourite and three guesses.
+- It answers the reveal. The page asks `api/round` for the builders only after a visitor locks in a favourite and three guesses.
 - It shows anonymous crowd tallies for a lineup, such as how many players pinned the same favourite, once at least five rounds have been played on it.
 - It feeds the live line under the intro (`api/stats`): rounds played in total and today, and the average number of builders named. It appears from five rounds up and is cached for a minute.
 
-If `api/round` is missing or fails, the page falls back to the static key file. A Worker deployment leaves that file out, so the reveal then depends on the service.
+If `api/round` is missing or fails, the page falls back to the static key file. The same file names the makers under "Show who built each" and at the end of the quick look. It is public, so the test relies on players not looking.
 
 ## What is stored
 
