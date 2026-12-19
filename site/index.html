@@ -9,7 +9,7 @@
 <title>Agent Bakeoff: eleven AI models, three apps, ninety-nine attempts</title>
 <meta name="description" content="Eleven AI coding models each built the same three web apps three times. See how many hidden checks each passed, what each run cost at list price, and the builds themselves.">
 <meta property="og:title" content="Agent Bakeoff: eleven AI models, three apps, ninety-nine attempts">
-<meta property="og:description" content="Same briefs, same locked-down machine, hidden checks. Every score shown beside its list price, where one is published.">
+<meta property="og:description" content="Same briefs, same locked-down machine, hidden checks. Every score shown beside its list price.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://brejesh.is-a.dev/agent-bakeoff/">
 <meta property="og:image" content="https://brejesh.is-a.dev/agent-bakeoff/share.png">
@@ -46,8 +46,8 @@
  <div class="order" role="group" aria-labelledby="order-label">
   <span id="order-label">Order by</span><button type="button" data-sort="l3_func" aria-pressed="true">Checks<span class="long"> passed</span></button><button type="button" data-sort="cost_equiv_usd" aria-pressed="false">Cost<span class="long"> per run</span></button><button type="button" data-sort="wall_seconds" aria-pressed="false">Build time</button><button type="button" data-sort="group" aria-pressed="false">Price group</button>
  </div>
- <ol class="stack" id="stack" aria-label="The eleven models. Choose one to see its results."></ol>
- <p class="stacknote" id="stacknote" aria-live="polite">Most hidden checks passed first. This order describes these builds on three apps; it is not a ranking test. Gemini Helium has no published price, so its letters have a neutral width and it stays out of the cost order.</p>
+ <ol class="stack" id="stack" aria-label="The eleven models. Choose one to see its builds."></ol>
+ <p class="stacknote" id="stacknote" aria-live="polite">Most hidden checks passed first. This order describes these builds on three apps; it is not a ranking test.</p>
  <noscript><p class="stacknote">The list needs JavaScript. <a href="results.html">The numbers page</a> has every figure as a table.</p></noscript>
  <div class="peek" id="peek" aria-hidden="true"></div>
 </section>
@@ -55,7 +55,7 @@
 <section class="finds" aria-labelledby="finds-title">
  <h2 id="finds-title">What the type says</h2>
  <ol>
-  <li><b class="fig">$0.70</b><div><p class="mini" aria-hidden="true"><span data-m="gpt-6.2-sol">GPT-6.2 Sol</span><span data-m="claude-sonnet-5-5">Claude Sonnet 5.5</span><span data-m="claude-opus-5-5">Claude Opus 5.5</span></p><h3>The top score did not need the top price.</h3><p>GPT-6.2 Sol and Claude Sonnet 5.5 both passed 99.5% of hidden checks, at $0.70 and $1.16 a run. The most expensive with a published price, Claude Opus 5.5 at $3.27 a run, passed 97.4%.</p></div></li>
+  <li><b class="fig">$0.70</b><div><p class="mini" aria-hidden="true"><span data-m="gpt-6.2-sol">GPT-6.2 Sol</span><span data-m="claude-sonnet-5-5">Claude Sonnet 5.5</span><span data-m="claude-opus-5-5">Claude Opus 5.5</span></p><h3>The top score did not need the top price.</h3><p>GPT-6.2 Sol and Claude Sonnet 5.5 both passed 99.5% of hidden checks, at $0.70 and $1.16 a run. The most expensive, Claude Opus 5.5 at $3.27 a run, passed 97.4%.</p></div></li>
   <li><b class="fig">$0.01</b><div><p class="mini" aria-hidden="true"><span data-m="gpt-6-luna">GPT-6 Luna</span></p><h3>The cheapest came with gaps.</h3><p>GPT-6 Luna cost about a cent a run and passed 72.1%, with 2.22 serious accessibility issues a run, level with Gemini Helium for the most of the eleven.</p></div></li>
   <li><b class="fig">+2.4</b><div><p class="mini" aria-hidden="true"><span data-m="gpt-6.3-astra">GPT-6.3 Astra</span><span data-m="gpt-6.2-astra">GPT-6.2 Astra</span></p><h3>The newer Astra was close to the old one.</h3><p>GPT-6.3 Astra passed 90.6% against 88.2% for GPT-6.2 Astra, at the same list price. On three apps, a gap that size sits inside the spread between attempts.</p></div></li>
  </ol>

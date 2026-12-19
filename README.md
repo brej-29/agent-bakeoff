@@ -26,7 +26,7 @@
 
 A small, pre-registered study of AI coding agents. Eleven models, run through **Claude Code**, **Codex CLI** and **Antigravity CLI**, each built the same three apps three times on a fresh, locked-down machine. A separate offline grader then ran hidden checks on every build.
 
-This repo holds the public record (protocols, per-run rows, results, dated changes) and the site that shows it. On the home page each model's name is **drawn from its own results**: heavier letters passed more hidden checks, wider letters cost more per run. Gemini Helium has no published price, so its width is neutral.
+This repo holds the public record (protocols, per-run rows, results, dated changes) and the site that shows it. On the home page each model's name is **drawn from its own results**: heavier letters passed more hidden checks, wider letters cost more per run.
 
 > [!IMPORTANT]
 > Three apps are limited evidence. Orders across all eleven models are **descriptive, not a ranking test**, and cost is a **list-price equivalent**, not what anyone paid. The [limits](#limits) say exactly what the numbers can and cannot carry.
@@ -60,13 +60,13 @@ Scores are cut, never rounded up, except that Gemini Helium's are the study repo
 | 🟢 Low | **Claude Haiku 5.5** | Claude Code | 84.6% | $0.08 | 7 min 08 s | $0.10 / $0.50 | 8 of 9 |
 | 🟢 Low | **GPT-6 Luna** | Codex CLI | 72.1% | $0.01 | 6 min 13 s | $0.10 / $0.50 | 9 of 9 |
 | ➕ Add-on | **GPT-6.3 Astra** | Codex CLI | 90.6% | $2.39 | 14 min 29 s | $8 / $40 | 9 of 9 |
-| ➕ Add-on | **Gemini Helium** | Antigravity CLI | 96.6% | not priced | 4 min 36 s | not published | 9 of 9 |
+| ➕ Add-on | **Gemini Helium** | Antigravity CLI | 96.6% | $0.66 | 4 min 36 s | $1.50 / $7.50 | 9 of 9 |
 
-<sub>Each figure is a per-model mean across the three apps. Cost prices each run's recorded tokens at the provider's list rate. Full per-run rows, for every model but Gemini Helium: <a href="rounds/tiers-cli/runs.json"><code>rounds/tiers-cli/runs.json</code></a>. Group results and intervals: <a href="rounds/tiers-cli/endpoints.json"><code>endpoints.json</code></a>.</sub>
+<sub>Each figure is a per-model mean across the three apps. Cost prices each run's recorded tokens at the provider's list rate; Gemini Helium's is worked out from its average tokens per run. Full per-run rows, for every model but Gemini Helium: <a href="rounds/tiers-cli/runs.json"><code>rounds/tiers-cli/runs.json</code></a>. Group results and intervals: <a href="rounds/tiers-cli/endpoints.json"><code>endpoints.json</code></a>.</sub>
 
 **Three things the table shows**
 
-- 💡 **The top score did not need the top price.** GPT-6.2 Sol and Claude Sonnet 5.5 both passed 99.5%, at $0.70 and $1.16 a run. The most expensive with a published price, Claude Opus 5.5 at $3.27, passed 97.4%.
+- 💡 **The top score did not need the top price.** GPT-6.2 Sol and Claude Sonnet 5.5 both passed 99.5%, at $0.70 and $1.16 a run. The most expensive, Claude Opus 5.5 at $3.27, passed 97.4%.
 - 🪙 **The cheapest came with gaps.** GPT-6 Luna cost about a cent a run and passed 72.1%.
 - 🔁 **The newer Astra was close to the old one.** GPT-6.3 Astra passed 90.6% against 88.2% for GPT-6.2 Astra, at the same list price. A gap that size sits inside the spread between attempts.
 
@@ -98,7 +98,7 @@ Read these before quoting any number.
 - 💵 **Cost is a list-price equivalent.** The runs used ordinary subscriptions, so this is not what anyone was charged.
 - 📅 **GPT-6.3 Astra ran its replicates on one day.** An owner-approved amendment allowed same-day replicates, so they are less independent than the replicates of the three groups.
 - 🛠️ **GPT-6.3 Astra used a newer Codex build:** codex-cli 0.177.4, against 0.171.0 for the other Codex models, because the older client did not offer it.
-- 🔎 **Gemini Helium is unannounced.** It was found in the Antigravity model list on December 19, 2026. Google has not announced it, so its release status, class and price are unknown.
+- 🔎 **Gemini Helium was one day old.** Google released it on December 18, 2026, and the study ran it on December 19. Its cost of about $0.66 a run is worked out from rounded average tokens, not run by run like the others.
 - 🧰 **Gemini Helium used a newer Antigravity build:** 1.6.1, against 1.5.18 for the other Gemini models, so its comparison with them is descriptive. Its three replicates ran on one day, so they are less independent than the mid and tier replicates.
 - 🧮 **Gemini Helium has no composite or group rank.** The secondary composite and the group tables were not recomputed with it in them.
 - 🏷️ **Gemini 4 Neon is priced above Hydrogen.** It ran in the low group because the planned model was unavailable, yet costs twice as much per token as Gemini 4 Hydrogen in the mid group.

@@ -1,6 +1,6 @@
 # What was decided before the runs
 
-This public account summarizes two private registrations: the tier study frozen at `tiers-v1`, and the GPT-6.3 Astra add-on frozen at `astra63-v2` and amended at `astra63-v2.1`. The [commitments](commitments.json) give the SHA-256 digest of each tagged record and of every scoring input it pinned. The [dated changes](changes.md) follow the freezes. A fourth study, Gemini Helium, was pre-registered as v1. Its digests are not in the commitments file, and only its summary figures are published. All of them reuse the frozen mid-tier design (`study-v1.1`, final scoring under Amendment 2), described in [the mid-tier protocol](../mid-cli/protocol.md). Only the differences are listed here.
+This public account summarizes two private registrations: the tier study frozen at `tiers-v1`, and the GPT-6.3 Astra add-on frozen at `astra63-v2` and amended at `astra63-v2.1`. The [commitments](commitments.json) give the SHA-256 digest of each tagged record and of every scoring input it pinned. The [dated changes](changes.md) follow the freezes. A fourth study, Gemini Helium, was pre-registered as v1. Its digests are not in the commitments file, and only its summary figures and build screenshots are published. All of them reuse the frozen mid-tier design (`study-v1.1`, final scoring under Amendment 2), described in [the mid-tier protocol](../mid-cli/protocol.md). Only the differences are listed here.
 
 ## The models
 
@@ -19,7 +19,7 @@ The tier names are block groups. They fix which models ran together and when. Th
 | Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 | 4 / 20, 2 / 10, 0.10 / 0.50 | December 9, 2026 |
 | GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Luna | 8 / 40, 8 / 40, 2 / 10, 0.10 / 0.50 (up to 272K input) | December 9, 2026; GPT-6.3 Astra from the December 11 release notes |
 | Gemini 4 Carbon, Neon, Hydrogen | 4 / 20, 3 / 15, 1.50 / 7.50 | December 9, 2026; Neon December 10 |
-| Gemini Helium | not published, so not priced | December 19, 2026 |
+| Gemini Helium | 1.50 / 7.50 | December 19, 2026, from Google's [price page](https://aistudio.google.com/docs/pricing); kept in models.json because pricing.json is pinned |
 
 The full rates, including cached input, are in [pricing.json](pricing.json), unchanged. Its `as_of` field is the date of the original mid-tier rows, and `tiers_added_as_of` dates the tier rows. The GPT-6.3 Astra cached-input rate was copied from GPT-6.2 Astra and is unverified.
 

@@ -3,11 +3,11 @@
 const get=path=>fetch(path).then(r=>{if(!r.ok)throw Error(path);return r.json()});
 export const cut=(x,d=1)=>{const f=10**d;return (Math.floor(x*f+1e-9)/f).toFixed(d)};
 export const pct=(x,d=1)=>cut(x*100,d)+'%';
-// A model without a published price has null for cost and rates. It is never shown as zero.
-export const usd=x=>x==null?'not priced':'$'+cut(x,2);
+// Gemini Helium has no published cost per brief: null there, never shown as zero.
+export const usd=x=>x==null?'not published':'$'+cut(x,2);
 export const mins=s=>{const m=Math.floor(s/60),r=Math.floor(s-m*60);return m+' min '+String(r).padStart(2,'0')+' s'};
 export const price=n=>'$'+(Number.isInteger(n)?String(n):n.toFixed(2));
-export const priceText=m=>m.input==null?'not published':price(m.input)+' / '+price(m.output);
+export const priceText=m=>price(m.input)+' / '+price(m.output);
 // Missing values sort last in either direction.
 export const order=(x,y,dir=1)=>x==null||y==null?(x==null)-(y==null):(x-y)*dir;
 const mean=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
@@ -22,12 +22,12 @@ export async function load(){
  const list=models.map(m=>{
   // Gemini Helium is published as summary figures only, with no per-run rows.
   const s=m.summary;
-  if(s){const pick=o=>Object.fromEntries(metrics.map(k=>[k,o[k]??null]));return {...m,input:null,output:null,tried:s.attempted,valid:s.valid,runs:[],byPrompt:Object.fromEntries(Object.entries(s.prompts).map(([p,v])=>[p,pick(v)])),...pick(s)}}
+  if(s){const pick=o=>Object.fromEntries(metrics.map(k=>[k,o[k]??null]));return {...m,input:m.list_price.input,output:m.list_price.output,tried:s.attempted,valid:s.valid,runs:[],attempts:['A','B','C'].flatMap(prompt=>[1,2,3].map(block=>({prompt,block,valid:true}))),byPrompt:Object.fromEntries(Object.entries(s.prompts).map(([p,v])=>[p,pick(v)])),...pick(s)}}
   const all=runs.filter(r=>r.model===m.model),ok=all.filter(r=>r.valid);
   const byPrompt=Object.fromEntries('ABC'.split('').map(p=>[p,Object.fromEntries(metrics.map(k=>{const v=ok.filter(r=>r.prompt===p).map(r=>r[k]);return [k,v.length?mean(v):null]}))]));
   const pooled=Object.fromEntries(metrics.map(k=>[k,mean('ABC'.split('').map(p=>byPrompt[p][k]))]));
   const rate=pricing.models[m.model];
-  return {...m,input:rate.input,output:rate.output,tried:all.length,valid:ok.length,runs:all,byPrompt,...pooled};
+  return {...m,input:rate.input,output:rate.output,tried:all.length,valid:ok.length,runs:all,attempts:all,byPrompt,...pooled};
  });
  const groups={high:{end:tierEnd['High group'],sec:tierSec['High group']},mid:{end:midEnd['All blocks'],sec:midSec['All blocks']},low:{end:tierEnd['Low group'],sec:tierSec['Low group']}};
  return {models:list,groups,asOf:pricing.tiers_added_as_of};

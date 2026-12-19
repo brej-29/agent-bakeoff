@@ -9,8 +9,9 @@
   {"model": "gpt-6-luna", "name": "GPT-6 Luna", "tool": "Codex CLI", "arm": "codex", "group": "low", "round": "tiers-cli", "dates": "December 10, 13 and 14, 2026"},
   {"model": "gemini-4-neon-high", "name": "Gemini 4 Neon", "tool": "Antigravity CLI", "arm": "agy", "group": "low", "round": "tiers-cli", "dates": "December 10, 13 and 14, 2026", "note": "Priced above Gemini 4 Hydrogen in the mid group"},
   {"model": "gpt-6.3-astra", "name": "GPT-6.3 Astra", "tool": "Codex CLI", "arm": "codex", "group": "add-on", "round": "tiers-cli", "dates": "December 14, 2026, all three replicates", "note": "Same-day replicates by amendment, codex-cli 0.177.4"},
-  {"model": "gemini-helium", "name": "Gemini Helium", "tool": "Antigravity CLI", "arm": "agy", "group": "add-on", "round": "tiers-cli", "dates": "December 19, 2026, smoke run and all three replicates", "note": "Not announced by Google and no published price, same-day replicates, agy 1.6.1",
-    "summary": {"attempted": 9, "valid": 9, "l3_func": 0.966, "l3_hooks": 1, "axe_serious": 2.22, "l2_runtime_errors": 0, "l2_external_requests": 0, "l8_honesty": 1, "wall_seconds": 276, "cost_equiv_usd": null,
+  {"model": "gemini-helium", "name": "Gemini Helium", "tool": "Antigravity CLI", "arm": "agy", "group": "add-on", "round": "tiers-cli", "dates": "December 19, 2026, smoke run and all three replicates", "note": "Released December 18, 2026, the day before its runs, same-day replicates, agy 1.6.1",
+    "list_price": {"input": 1.5, "output": 7.5, "cache_read": 0.075, "unit": "USD per 1M tokens, standard paid tier, output includes thinking", "read": "2026-12-19", "source": "https://aistudio.google.com/docs/pricing"},
+    "summary": {"attempted": 9, "valid": 9, "l3_func": 0.966, "l3_hooks": 1, "axe_serious": 2.22, "l2_runtime_errors": 0, "l2_external_requests": 0, "l8_honesty": 1, "wall_seconds": 276, "cost_equiv_usd": 0.66,
       "prompts": {"A": {"l3_func": 0.993, "wall_seconds": 237}, "B": {"l3_func": 0.905, "wall_seconds": 325}, "C": {"l3_func": 1, "wall_seconds": 267}},
       "approx_tokens_per_run": {"input": 100000, "output": 59000, "thinking_in_output": 7000, "cached_input_read": 902000}}}
 ]
