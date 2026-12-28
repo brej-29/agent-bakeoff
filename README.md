@@ -46,7 +46,7 @@ This repo holds the public record (protocols, per-run rows, results, dated chang
 
 ## 📊 The thirteen models
 
-Scores are cut, never rounded up, except that Gemini Helium's are the study report's rounded figures. Claude Sonnet 5.6's score leaves out one valid build the grader could not score; the figure in brackets counts it as zero. Grouped by price, then ordered by checks passed inside each group.
+Scores are cut, never rounded up, except that Gemini Helium's, and Claude Sonnet 5.6's two functional scores, are the study report's rounded figures. Claude Sonnet 5.6's score leaves out one valid build the grader could not score; the figure in brackets counts it as zero. Grouped by price, then ordered by checks passed inside each group.
 
 | Group | Model | Agent | Hidden checks passed | Cost per run | Build time | List price per 1M tokens, in / out | Valid builds |
 |---|---|---|---:|---:|---:|---:|---:|
@@ -62,7 +62,7 @@ Scores are cut, never rounded up, except that Gemini Helium's are the study repo
 | ➕ Add-on | **GPT-6.3 Astra** | Codex CLI | 90.6% | $2.39 | 14 min 29 s | $8 / $40 | 9 of 9 |
 | ➕ Add-on | **Gemini Helium** | Antigravity CLI | 96.6% | $0.66 | 4 min 36 s | $1.50 / $7.50 | 9 of 9 |
 | ➕ Add-on | **Claude Opus 5.6** | Claude Code | 96.7% | $2.69 | 14 min 45 s | $4 / $20 | 8 of 9 |
-| ➕ Add-on | **Claude Sonnet 5.6** | Claude Code | 95.3% (84.3%) | $0.89 | 10 min 51 s | $2 / $10 | 8 of 9 |
+| ➕ Add-on | **Claude Sonnet 5.6** | Claude Code | 95.4% (84.4%) | $0.89 | 10 min 51 s | $2 / $10 | 8 of 9 |
 
 <sub>Each figure is a per-model mean across the three apps. Cost prices each run's recorded tokens at the provider's list rate; Gemini Helium's is worked out from its average tokens per run. Full per-run rows, for every model but Gemini Helium: <a href="rounds/tiers-cli/runs.json"><code>rounds/tiers-cli/runs.json</code></a>. Group results and intervals: <a href="rounds/tiers-cli/endpoints.json"><code>endpoints.json</code></a>.</sub>
 
@@ -71,7 +71,7 @@ Scores are cut, never rounded up, except that Gemini Helium's are the study repo
 - 💡 **The top score did not need the top price.** GPT-6.2 Sol and Claude Sonnet 5.5 both passed 99.5%, at $0.70 and $1.16 a run. The most expensive, Claude Opus 5.5 at $3.27, passed 97.4%.
 - 🪙 **The cheapest came with gaps.** GPT-6 Luna cost about a cent a run and passed 72.1%.
 - 🔁 **The newer Astra was close to the old one.** GPT-6.3 Astra passed 90.6% against 88.2% for GPT-6.2 Astra, at the same list price. A gap that size sits inside the spread between attempts.
-- 🆕 **Claude 5.6 cost less a run than 5.5.** Claude Opus 5.6 passed 96.7% against 97.4% for Opus 5.5, at $2.69 against $3.27 a run. Claude Sonnet 5.6 passed 95.3% on its seven graded builds (84.3% if its ungraded one counts as zero), against 99.5% for Sonnet 5.5, at $0.89 against $1.16.
+- 🆕 **Claude 5.6 cost less a run than 5.5.** Claude Opus 5.6 passed 96.7% against 97.4% for Opus 5.5, at $2.69 against $3.27 a run. Claude Sonnet 5.6 passed 95.4% on its seven graded builds (84.4% if its ungraded one counts as zero), against 99.5% for Sonnet 5.5, at $0.89 against $1.16.
 
 ## 🧪 How a run works
 
@@ -104,7 +104,7 @@ Read these before quoting any number.
 - 🔎 **Gemini Helium was one day old.** Google released it on December 18, 2026, and the study ran it on December 19. Its cost of about $0.66 a run is worked out from rounded average tokens, not run by run like the others.
 - 🧰 **Gemini Helium used a newer Antigravity build:** 1.6.1, against 1.5.18 for the other Gemini models, so its comparison with them is descriptive. Its three replicates ran on one day, so they are less independent than the mid and tier replicates.
 - 🗓️ **Claude 5.6 ran in two sittings.** Claude Opus 5.6 and Sonnet 5.6 ran on the same Claude Code build as the 5.5 models (2.1.330). The usage meters split the run between December 22 and December 27 to 28, 2026, so their replicates are less independent. Their cost uses the list rates on the vendor's pricing page, read on December 28, 2026; Claude Code's own figure for Opus 5.6 was exactly half of list price and is not used.
-- ❔ **One Claude Sonnet 5.6 build was not graded.** It is valid, but its Content Security Policy blocked the frozen grader's accessibility script, and the grader was not changed. Sonnet 5.6's 95.3% leaves it out; scored as zero it would be 84.3%. Its time and cost still count.
+- ❔ **One Claude Sonnet 5.6 build was not graded.** It is valid, but its Content Security Policy blocked the frozen grader's accessibility script, and the grader was not changed. Sonnet 5.6's 95.4% leaves it out; scored as zero it would be 84.4%. Its time and cost still count.
 - 🧊 **The Claude 5.6 registration was frozen three times** (v1, v2, v3) before any job ran, each time to close a scheduler gap found in review. No grader, prompt, scan rule or scoring rule changed.
 - 🧮 **The add-ons have no composite or group rank.** The secondary composite and the group tables were not recomputed with Gemini Helium or the Claude 5.6 models in them.
 - 🏷️ **Gemini 4 Neon is priced above Hydrogen.** It ran in the low group because the planned model was unavailable, yet costs twice as much per token as Gemini 4 Hydrogen in the mid group.

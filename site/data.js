@@ -29,7 +29,9 @@ export async function load(){
   const pooled=Object.fromEntries(metrics.map(k=>[k,mean('ABC'.split('').map(p=>byPrompt[p][k]))]));
   const ungraded=ok.filter(r=>r.ungraded).length;
   // The same functional score with each ungraded run counted as zero, shown beside the headline.
-  const l3_zero=ungraded?mean('ABC'.split('').map(p=>mean(ok.filter(r=>r.prompt===p).map(r=>r.l3_func??0)))):null;
+  let l3_zero=ungraded?mean('ABC'.split('').map(p=>mean(ok.filter(r=>r.prompt===p).map(r=>r.l3_func??0)))):null;
+  // Its two functional scores are the study report's rounded figures, like Gemini Helium's.
+  if(ungraded){pooled.l3_func=Math.round(pooled.l3_func*1000)/1000;l3_zero=Math.round(l3_zero*1000)/1000}
   const rate=pricing.models[m.model];
   return {...m,input:rate.input,output:rate.output,tried:all.length,valid:ok.length,ungraded,l3_zero,runs:all,attempts:all,byPrompt,...pooled};
  });
