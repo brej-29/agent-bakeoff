@@ -218,7 +218,7 @@ const mediaPins={
   "site/wall/c10592c6d311.webp": "6d165f7382d24770633c14357a7a6d872620057185b7acf4d4f56c88df26f8dd",
   "site/wall/e08f5c3adcbf-l.webp": "89905394c9931011404e5ca4fa8c92662c5830b0f8959b8de5db25602395daf0",
   "site/wall/e08f5c3adcbf.webp": "5beada23bdab6d51f65b3ecdfb9953d3251c6b1ea4ab25f5d6f829365dba4b80",
-  "site/share.png": "e404fb05c0b3efe7d093c7e2a4451f5c80eb3ad3008b1034246008d7f7dcf7f9"
+  "site/share.png": "4ecbd2d8b31d67fa1ba882aec43e237f592d108bc8a6c9e51be39d24efa715de"
 };
 function safeFile(file,relative){
  const s=fs.lstatSync(file);
