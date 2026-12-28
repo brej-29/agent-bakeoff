@@ -49,4 +49,4 @@ Each add-on has one arm, so it has no between-arm bootstrap or composite. The co
 
 ## What stays private
 
-The hidden functional tests, their oracles, rubrics and ground truth, raw run folders, session logs, tool traces, screenshots, quota ledgers and credentials stay private. Their bytes are committed only through the SHA-256 digests above. No contestant builds from these studies are published, and no screenshots of the Claude 5.6 builds.
+The hidden functional tests, their oracles, rubrics and ground truth, raw run folders, session logs, tool traces, screenshots, quota ledgers and credentials stay private. Their bytes are committed only through the SHA-256 digests above. No contestant builds from these studies are published. The site shows the top of the grader's 1280-pixel screenshot of each valid build, the Claude 5.6 builds included.

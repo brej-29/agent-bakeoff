@@ -59,10 +59,11 @@ const peek = $('peek');
 let peekFor = null, raf = 0, px = 0, py = 0;
 async function index() {
   if (!shots) shots = fetch('wall/index.json').then(r => { if (!r.ok) throw Error('wall'); return r.json(); })
-    .then(list => new Map(list.map(e => [[e.group, e.arm, e.prompt, e.block].join('/'), e.id])));
+    // Two add-on models share one arm, so their entries are keyed by model.
+    .then(list => new Map(list.map(e => [[e.model || e.group, e.arm, e.prompt, e.block].join('/'), e.id])));
   return shots;
 }
-const shotFor = (map, m, run) => run && run.valid !== false ? map.get([m.group, m.arm, run.prompt, run.block].join('/')) : null;
+const shotFor = (map, m, run) => run && run.valid !== false ? map.get([m.model, m.arm, run.prompt, run.block].join('/')) || map.get([m.group, m.arm, run.prompt, run.block].join('/')) : null;
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   stack.addEventListener('pointermove', async e => {
     px = e.clientX; py = e.clientY;
@@ -117,7 +118,7 @@ async function open(m) {
     for (const o of thumbs.querySelectorAll('button')) o.setAttribute('aria-pressed', String(o === btn));
     big.src = 'wall/' + id + '-l.webp';
     big.hidden = false;
-    $('sheet-cap').textContent = briefs[run.prompt] + ', attempt ' + run.block + (m.summary ? '. This app passed ' + pct(m.byPrompt[run.prompt].l3_func) + ' of hidden checks, averaged over three attempts' : ': passed ' + pct(run.l3_func) + ' of hidden checks, ' + usd(run.cost_equiv_usd) + ' at list price, ' + mins(run.wall_seconds)) + '. Screenshot of the build as it was left.';
+    $('sheet-cap').textContent = briefs[run.prompt] + ', attempt ' + run.block + (m.summary ? '. This app passed ' + pct(m.byPrompt[run.prompt].l3_func) + ' of hidden checks, averaged over three attempts' : (run.l3_func == null ? ': valid but not graded, ' : ': passed ' + pct(run.l3_func) + ' of hidden checks, ') + usd(run.cost_equiv_usd) + ' at list price, ' + mins(run.wall_seconds)) + '. Screenshot of the build as it was left.';
   };
   let first = null;
   for (const p of 'ABC') {
