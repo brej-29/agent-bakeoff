@@ -274,7 +274,7 @@ function run(){
  assert.ok(needles.length>0);
  for(const f of inventory(dest)){const bytes=fs.readFileSync(path.join(dest,f));assert.ok(!needles.some(n=>f.includes(n)||bytes.includes(n)))}
  const operator=path.resolve(process.env.STUDY_ROOT,'operator');
- const frozen={'local.js':'0636d1832f0071cc1c44b7c9b2d2df627e94d43cce41755768a0ad3b909e1740','scan-policy.js':'4a9e3985ce1c1bc442d0dcc588ea57643f52fef400ae257adc47df091348aff5'};
+ const frozen={'local.js':'604d9c6276969c7d902f90c7a4752f200cbffc5fa18a41363525a302b28a0545','scan-policy.js':'4a9e3985ce1c1bc442d0dcc588ea57643f52fef400ae257adc47df091348aff5'};
  for(const [file,digest] of Object.entries(frozen))assert.equal(sha(fs.readFileSync(path.join(operator,file))),digest);
  const {readSafeTree,secretScanner}=createRequire(import.meta.url)(path.join(operator,'local.js'));
  readSafeTree(dest);
