@@ -161,5 +161,60 @@
         "id": "sha256:57da98fae0d1088dc46145e722c70288857b6d518d1f42aa22d2d8b37c6d79e5"
       }
     }
+  },
+  {
+    "version": "claude56-v3",
+    "record_sha256": "8e3ad0e6f687a45a68fb80885795fffb70e45ba3208b5192cdb8650da15bee85",
+    "inputs": {
+      "prompt_A_script_explorer.md": "689d25ea36924eb4a55d0ecf2b08c2b9ccb8a012d4896fe761cd14e1b0fa9ca5",
+      "prompt_B_festival_timeline.md": "26b283842f604332c4451aefa4ec405f256845eff6eddda212ac303343164b86",
+      "prompt_C_data_explorer.md": "a235a075062885166326119b9df45d589112fb60f581fa00a756314c9dfa00b0",
+      "grade_run.js": "b9a0a0a9bd8e0514c1ec2e116ecddd0085ee2016053e96a2fd95543337823724",
+      "hidden/grade_hidden.js": "c86e6923e09a942d04f729c85bad3f0596709ff122fe739b855d1eb64b298da3",
+      "hidden/prompt-a.js": "ff5f788cdaced899bec0e2b472e03cf7779879c3974dc1008ea3ec9c6b5b8837",
+      "hidden/unicode_oracle.js": "c05339c3181854c7eb3b0024b9ee0c8241cba8cc4fb7a39c39ebf169b2be4139",
+      "hidden/test_refs.js": "897fbbccf152fc36585c01fe5dca0d3cd04d3d4fa0b19b0fc0a52311631e0185",
+      "hidden/RUBRIC.md": "aae22312bf6a33b6fba39967dc611c4c1f796a824efec2bb534df31446c043cc",
+      "hidden/INDIC_GROUND_TRUTH.md": "1c0482492b15b17fb7fa1f60ea25b956beb5b535a604fcc1dbb30a9302e17bcc",
+      "hidden/ORACLE_DISAGREEMENTS.md": "90b9dd6384ffd3a7b0b95dba5c5a3f20aff2050d8249480975d98cd8a901019b",
+      "amendment-2/grade_hidden.js": "e309eb4a5424502c61a52a80e64b86e3951d1cb52abb294e1778aabea2d23f25",
+      "amendment-2/pagination.js": "dd48cc62f0bbb764cdfaf3846a007990719502cd82e470aefc0f99f9c273e172",
+      "amendment-2/prompt-a.js": "128ed8cd6aa775291315fb7c4af05e085098a0c77e4771f38b6823328bf38803",
+      "amendment-2/unicode_oracle.js": "c05339c3181854c7eb3b0024b9ee0c8241cba8cc4fb7a39c39ebf169b2be4139",
+      "harness/run_arm.ps1": "96fe4c5b0b5b511a6a9be5b6c51a4b15222ab593cdd587abe5a49e466ed11d47",
+      "harness/entry/run_cli.sh": "945f7f928700e19bcc246e26024ccc08c6958bda53d1b608cebbbcb868635e4e",
+      "harness/entry/scrub_env.sh": "de222b862aa8ad45497e5cd299d9ff1780daa830af7b17b471cb37c012ab05db",
+      "harness/audit/parse_run.js": "b392b276d788f6e23c646d1126f298f80cd772cd1f2f4b1b32b7a6110b07e1f2",
+      "harness/audit/validity.js": "447d10fe238a14c846ca0f13e7aaa973369906e7b6e71f93b0875be9cbaeecb7",
+      "harness/audit/quota_windows.js": "d7f0a635d20dbd7d5fe6c42a1515a0109ec4547e83baa033acf6ed723fe7677c",
+      "harness/audit/cost.js": "a2dd5dbe560942fb313e2abb8d2b1d936bda35ab6f60b346099670ad4997ed1c",
+      "harness/audit/pricing.json": "36595fd5a395373375d7db7d3920a61300ccfeef743902a87a66477405cb3fe8",
+      "harness/proxy/allowlists.json": "43cbc1817d5f6feef81485b8bec6ef533c2a49c027509dd704c34ba85bfde5c5",
+      "harness/proxy/egress_proxy.js": "a204f743a31c962bb27330563e1f75827363ff1035ddfd1767293dd1c025be90",
+      "harness/scheduler.js": "5cb7c610e9420513286ed5ba055fe76725e7837b7a012d5f4316edb6850dc23e",
+      "harness/quota_reader.js": "cff8e31d87fc6cf5f025179e42f21028dd5727da07aec37127f228c1b69b7456",
+      "harness/quota_reader.test.js": "1f2868ad87ad5f2d000c37fee921d6162bb398daf725d214269335e381bbc5d1",
+      "harness/aggregate.js": "c5e39d4d59e39c3b3bd67835bd58ab9acf13907e115324fabda96034199fb5f6",
+      "harness/layer_rankings.js": "92e3769c9d57f932339701ddbda565f93f80a8457b451fff2cef3b26bc2b0291",
+      "operator/local.js": "604d9c6276969c7d902f90c7a4752f200cbffc5fa18a41363525a302b28a0545",
+      "operator/scan-policy.js": "4a9e3985ce1c1bc442d0dcc588ea57643f52fef400ae257adc47df091348aff5",
+      "operator/manual-quota.js": "a279d7e4c5bc78f8abbcdb4beaf3343eab5f00e47b427b983a94a119a54cd7e3",
+      "operator/operator-usage.js": "9ee5f9160a21dc8dab619634e753a2511bfecb245cfe2ed7196b6d512e08ccf6",
+      "operator/freeze-preregistration.ps1": "028f7e383c560150b6d086688e13cf49298ce671c55314a9b7df0babeccc80f4",
+      "harness/claude56.js": "8c7ca716747c609930e5902a730eb895fdf920aae6c2113fe3cb0969a188496f",
+      "harness/claude56.test.js": "e97a00d223bf508a32f5a434454b640a6b126ecbf579028130c7379a3b5886d8",
+      "harness/claude56_post.js": "2a027fe24b0c21b76cf34e2fb49b78729dda781697e84daa8fc8f35bfd3b1d20",
+      "operator/run-claude56.ps1": "2a7679a8b33b1f1e2c7cca0c1f4bc03c85100a25a547abe44b0069b5f84257b6"
+    },
+    "image_ids": {
+      "contestant": {
+        "id": "sha256:912bbe0d3ef3e91446290db597debb5b9b934e72e79ce8fbbe07ff9fc079b524",
+        "tools": "Claude Code 2.1.330, codex-cli 0.171.0, agy 1.5.18"
+      },
+      "grader": {
+        "id": "sha256:57da98fae0d1088dc46145e722c70288857b6d518d1f42aa22d2d8b37c6d79e5"
+      }
+    },
+    "note": "Third freeze of the Claude 5.6 registration. claude56-v1 and claude56-v2 were frozen and replaced before any job ran, each to close a scheduler gap found in review; no grader, prompt, scan rule or scoring rule changed."
   }
 ]

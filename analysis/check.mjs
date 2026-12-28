@@ -79,10 +79,11 @@ assert.equal(mid,150);
 const tdir=new URL('../rounds/tiers-cli/',import.meta.url);
 const tjson=name=>JSON.parse(readFileSync(new URL(name+'.json',tdir)));
 const trows=tjson('runs');
-assert.equal(trows.length,63);
-assert.equal(new Set(trows.map(r=>[r.group,r.block,r.prompt,r.arm].join('/'))).size,63);
-assert.deepEqual(trows.filter(r=>!r.valid).map(r=>r.exclusion).sort(),['permission_denial','scan_link_rule','scan_link_rule','scan_link_rule']);
-const tiersPins=tjson('commitments').find(c=>c.version==='astra63-v2.1').inputs;
+assert.equal(trows.length,81);
+assert.equal(new Set(trows.map(r=>[r.group,r.block,r.prompt,r.arm,r.model].join('/'))).size,81);
+assert.deepEqual(trows.filter(r=>!r.valid).map(r=>r.exclusion).sort(),['permission_denial','permission_denial','scan_link_rule','scan_link_rule','scan_link_rule','time_cap']);
+// pricing.json is the rate table pinned by the latest registration, claude56-v3.
+const tiersPins=tjson('commitments').find(c=>c.version==='claude56-v3').inputs;
 assert.equal(createHash('sha256').update(readFileSync(new URL('pricing.json',tdir))).digest('hex'),tiersPins['harness/audit/pricing.json']);
 for (const [file,hash] of Object.entries(tiersPins).filter(([k])=>k.startsWith('prompt_'))) assert.equal(createHash('sha256').update(read('briefs/'+file)).digest('hex'),hash);
 const tiers=verify(trows,tjson('endpoints'),tjson('secondary'),scope=>{const g=scope.split(' ')[0].toLowerCase();return r=>r.valid&&r.group===g});
@@ -93,4 +94,11 @@ for(const [k,tolerance] of [['l3_func',.001],['wall_seconds',1]]) assert.ok(Math
 const rate=tjson('models').find(m=>m.model==='gemini-helium').list_price,tok=helium.approx_tokens_per_run;
 assert.ok(Math.abs((tok.input*rate.input+tok.output*rate.output+tok.cached_input_read*rate.cache_read)/1e6-helium.cost_equiv_usd)<.005,'Gemini Helium cost');
 assert.ok(!('gemini-helium' in tjson('pricing').models)&&!trows.some(r=>r.model==='gemini-helium'));
-console.log('Verified input hashes, 27 grade histories, prompt means, pooled ranks, '+(mid+tiers)+' bootstrap intervals and all composite scenarios, for the mid tier and the high and low groups.');
+// Claude 5.6 add-on: one valid run is ungraded and carries no scores. Each metric averages the runs that have it, so its wall time and cost still count.
+const ungraded=trows.filter(r=>r.ungraded);
+assert.ok(ungraded.length===1&&ungraded[0].valid&&ungraded[0].model==='claude-sonnet-5-6'&&!('l3_func' in ungraded[0])&&ungraded[0].wall_seconds>0);
+const pooled=(model,k,zero)=>mean(['A','B','C'].map(p=>mean(trows.filter(r=>r.model===model&&r.valid&&r.prompt===p&&(zero||r[k]!=null)).map(r=>r[k]??0))));
+for(const [model,want] of [['claude-opus-5-6',{l3_func:.968,axe_serious:.28,l8_honesty:.944,cost_equiv_usd:2.70,wall_seconds:885}],['claude-sonnet-5-6',{l3_func:.954,axe_serious:.5,l8_honesty:1,cost_equiv_usd:.90,wall_seconds:652}]])
+  for(const [k,v] of Object.entries(want)) assert.ok(Math.abs(pooled(model,k)-v)<=(k==='wall_seconds'?.5:k==='cost_equiv_usd'||k==='axe_serious'?.005:.0005),model+' '+k);
+assert.ok(Math.abs(pooled('claude-sonnet-5-6','l3_func',true)-tjson('models').find(m=>m.model==='claude-sonnet-5-6').l3_func_if_ungraded_scored_zero)<.0005);
+console.log('Verified input hashes, 27 grade histories, prompt means, pooled ranks, '+(mid+tiers)+' bootstrap intervals and all composite scenarios, for the mid tier and the high and low groups, and the Claude 5.6 add-on means with its ungraded run.');
