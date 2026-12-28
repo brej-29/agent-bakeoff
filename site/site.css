@@ -86,7 +86,7 @@ header.rail{position:fixed;inset:0 auto 0 0;width:var(--railw);z-index:20;displa
 .order button[aria-pressed=true]{color:var(--fg);border-bottom-color:var(--fg)}
 
 /* Name size: the longest name, at its own weight and width, fills the space left beside the readout. --L is that name's width in ems. */
-.stack{--L:10.3;--fs:min(132px,calc((100vw - var(--railw) - 2*var(--pad) - 15.5rem) / var(--L)));list-style:none;padding:0;margin:0;min-height:calc(10*(var(--fs)*.98 + 9px))}
+.stack{--L:10.3;--fs:min(132px,calc((min(100vw - var(--railw) - 2*var(--pad),var(--max)) - 15.5rem) / var(--L)));list-style:none;padding:0;margin:0;min-height:calc(10*(var(--fs)*.98 + 9px))}
 .row{border-bottom:1px solid var(--line);transition:opacity .25s ease}
 .spick{display:grid;grid-template-columns:minmax(0,1fr) 15.5rem;align-items:center;width:100%;padding:4px 0 5px;border:0;background:none;text-align:left;color:var(--fg)}
 .spick:focus-visible{outline-offset:-3px}
@@ -660,3 +660,6 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(
 /* The 27-tile grid is drawn by script; hold its height so the page below does not jump. */
 .grid27fig{container-type:inline-size}
 .grid27:empty{min-height:calc(78px + 31.6cqw)}
+
+/* Wide screens: sections span the window and centre their content, so no empty band is left on the right. */
+.spec,.finds,.briefs,.lineup,.archive,.nsec,.rsec,.phead,.nhero,.jhead,.foot{padding-inline:var(--side);max-width:none}
