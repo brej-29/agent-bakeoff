@@ -79,7 +79,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
           const id = shotFor(map, m, run);
           return id ? `<img src="wall/${id}.webp" alt="" width="320" height="200">` : '';
         }).join('');
-        peek.className = 'peek on ' + m.arm;
+        // Models without published screenshots show no proof sheet.
+        peek.className = peek.innerHTML ? 'peek on ' + m.arm : 'peek';
       } catch { peek.className = 'peek'; }
     }
     if (!raf) raf = requestAnimationFrame(() => { raf = 0; peek.style.translate = `${px + 28}px ${py - 70}px`; });
@@ -98,12 +99,12 @@ async function open(m) {
   name.style.setProperty('--wg', weight(m.l3_func));
   name.style.setProperty('--wd', stretch(m.cost_equiv_usd) + '%');
   const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
-  $('sheet-stats').innerHTML = stat('Hidden checks passed', pct(m.l3_func)) + stat('Cost per run', usd(m.cost_equiv_usd))
+  $('sheet-stats').innerHTML = stat('Hidden checks passed', pct(m.l3_func) + (m.l3_zero != null ? ` <small>on graded builds; ${pct(m.l3_zero)} if its ungraded build scored zero</small>` : '')) + stat('Cost per run', usd(m.cost_equiv_usd))
     + stat('Build time', mins(m.wall_seconds)) + stat('Serious accessibility issues per run', cut(m.axe_serious, 2))
     + stat('List price per 1M tokens, in / out', priceText(m)) + stat('Valid builds', m.valid + ' of ' + m.tried);
   $('sheet-note').hidden = !m.note;
   $('sheet-note').textContent = m.note ? m.note + '.' : '';
-  $('sheet-links').innerHTML = `<a href="results.html#table">Compare all eleven in the numbers</a>` + (m.group === 'mid' ? `<a href="judge.html">Try its live builds in the blind test</a>` : '');
+  $('sheet-links').innerHTML = `<a href="results.html#table">Compare all thirteen in the numbers</a>` + (m.group === 'mid' ? `<a href="judge.html">Try its live builds in the blind test</a>` : '');
   const thumbs = $('sheet-thumbs');
   thumbs.replaceChildren();
   if (!big) { big = document.createElement('img'); big.alt = ''; big.width = 640; big.height = 400; $('sheet-big').prepend(big); }
@@ -135,6 +136,12 @@ async function open(m) {
         btn.setAttribute('aria-pressed', 'false');
         btn.addEventListener('click', () => show(btn, run, id));
         first ??= () => show(btn, run, id);
+      } else if (run && run.valid !== false) {
+        // A valid build with no published screenshot.
+        btn.disabled = true;
+        btn.className = 'gone';
+        btn.textContent = 'No picture';
+        btn.setAttribute('aria-label', briefs[p] + ', attempt ' + b + ', no screenshot published');
       } else {
         btn.disabled = true;
         btn.className = 'gone';
@@ -144,7 +151,8 @@ async function open(m) {
       thumbs.append(btn);
     }
   }
-  first?.();
+  if (first) first();
+  else $('sheet-cap').textContent = 'No screenshots of these builds are published. The numbers above come from the per-build rows.';
 }
 $('sheet-close').addEventListener('click', () => sheet.close());
 sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });

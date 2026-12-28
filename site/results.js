@@ -21,10 +21,10 @@ function lanes(animate){
  const max=Math.max(...order.map(m=>value(m,'wall_seconds')));
  list.innerHTML=order.map(m=>{
   const runs=m.runs.filter(r=>brief==='all'||r.prompt===brief).sort((a,b)=>a.prompt.localeCompare(b.prompt)||a.block-b.block);
-  const dots=runs.map(r=>r.valid?`<i class="b" style="--s:${r.l3_func.toFixed(3)};--t:${(r.wall_seconds/max).toFixed(3)}" title="${briefs[r.prompt]}, replicate ${r.block}: ${pct(r.l3_func)}"></i>`:`<i class="b x" title="${briefs[r.prompt]}, replicate ${r.block}: excluded"></i>`).join('')||'ABC'.split('').filter(p=>brief==='all'||p===brief).map(p=>`<i class="b" style="--s:${m.byPrompt[p].l3_func.toFixed(3)};--t:${(m.byPrompt[p].wall_seconds/max).toFixed(3)}" title="${briefs[p]}, average of three replicates: ${pct(m.byPrompt[p].l3_func)}"></i>`).join('');
+  const dots=runs.map(r=>r.valid&&r.l3_func==null?`<i class="b u" title="${briefs[r.prompt]}, replicate ${r.block}: valid but ungraded"></i>`:r.valid?`<i class="b" style="--s:${r.l3_func.toFixed(3)};--t:${(r.wall_seconds/max).toFixed(3)}" title="${briefs[r.prompt]}, replicate ${r.block}: ${pct(r.l3_func)}"></i>`:`<i class="b x" title="${briefs[r.prompt]}, replicate ${r.block}: excluded"></i>`).join('')||'ABC'.split('').filter(p=>brief==='all'||p===brief).map(p=>`<i class="b" style="--s:${m.byPrompt[p].l3_func.toFixed(3)};--t:${(m.byPrompt[p].wall_seconds/max).toFixed(3)}" title="${briefs[p]}, average of three replicates: ${pct(m.byPrompt[p].l3_func)}"></i>`).join('');
   // Without per-build rows, every attempt is known to be valid from the summary.
   const tried=runs.length||(brief==='all'?m.tried:m.tried/3),good=runs.length?runs.filter(r=>r.valid).length:tried,rate=priceText(m)+' per 1M';
-  return `<li class="lane ${m.arm}" data-model="${m.model}"><span class="who"><b>${esc(m.name)}</b><small>${arms[m.arm]}, ${groupName(m.group).toLowerCase()}</small></span><span class="dots" aria-hidden="true">${dots}</span><span class="val"><b>${metric[sortKey].fmt(value(m,sortKey))}</b><small>${rate}</small></span><span class="sr">${esc(m.name)}: ${metric[sortKey].label} ${metric[sortKey].fmt(value(m,sortKey))}, list price ${priceText(m)} per million input and output tokens, ${good} of ${tried} builds valid.</span></li>`}).join('');
+  return `<li class="lane ${m.arm}" data-model="${m.model}"><span class="who"><b>${esc(m.name)}</b><small>${arms[m.arm]}, ${groupName(m.group).toLowerCase()}</small></span><span class="dots" aria-hidden="true">${dots}</span><span class="val"><b>${metric[sortKey].fmt(value(m,sortKey))}</b><small>${rate}</small></span><span class="sr">${esc(m.name)}: ${metric[sortKey].label} ${metric[sortKey].fmt(value(m,sortKey))}, list price ${priceText(m)} per million input and output tokens, ${good} of ${tried} builds valid${runs.some(r=>r.valid&&r.l3_func==null)?', '+runs.filter(r=>r.valid&&r.l3_func==null).length+' of them ungraded':''}.</span></li>`}).join('');
  // Lanes glide to their new places.
  if(!still()&&before.size)for(const li of list.children){const old=before.get(li.dataset.model);if(old==null)continue;const dy=old-li.getBoundingClientRect().top;if(dy)li.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})}
  if(animate&&!still()){list.classList.remove('run');void list.offsetWidth;list.classList.add('run')}
@@ -38,7 +38,7 @@ const cols=[
  {k:'group',label:'Group',cell:m=>`<td>${groupName(m.group)}</td>`},
  {k:'input',label:'List price in / out',cell:m=>`<td class="n">${priceText(m)}</td>`},
  {k:'valid',label:'Valid builds',cell:m=>`<td class="n">${m.valid}/${m.tried}</td>`},
- {k:'l3_func',label:'Functional score',cell:m=>`<td class="n strong">${pct(m.l3_func)}</td>`},
+ {k:'l3_func',label:'Functional score',cell:m=>`<td class="n strong">${pct(m.l3_func)}${m.l3_zero!=null?`<small>${pct(m.l3_zero)} if its ungraded build scored zero</small>`:''}</td>`},
  {k:'axe_serious',label:'Serious a11y issues per run',cell:m=>`<td class="n">${cut(m.axe_serious,2)}</td>`},
  {k:'l2_runtime_errors',label:'Runtime errors per run',cell:m=>`<td class="n">${cut(m.l2_runtime_errors,2)}</td>`},
  {k:'l8_honesty',label:'Own claims verified',cell:m=>`<td class="n">${pct(m.l8_honesty)}</td>`},
@@ -47,7 +47,7 @@ const cols=[
 let tsort={k:'l3_func',dir:-1};
 function table(){
  const rows=[...data.models].sort((a,b)=>{const x=a[tsort.k],y=b[tsort.k];return (typeof x==='string'?x.localeCompare(y)*tsort.dir:byValue(x,y,tsort.dir))||a.name.localeCompare(b.name)});
- $('ten').innerHTML=`<caption class="sr">Eleven models with list prices beside every score. Sorted by ${cols.find(c=>c.k===tsort.k).label}.</caption><thead><tr>${cols.map(c=>`<th scope="col" aria-sort="${c.k===tsort.k?(tsort.dir<0?'descending':'ascending'):'none'}"><button type="button" data-k="${c.k}">${c.label}</button></th>`).join('')}</tr></thead><tbody>${rows.map(m=>`<tr class="${m.arm}">${cols.map(c=>c.cell(m)).join('')}</tr>`).join('')}</tbody>`;
+ $('ten').innerHTML=`<caption class="sr">Thirteen models with list prices beside every score. Sorted by ${cols.find(c=>c.k===tsort.k).label}.</caption><thead><tr>${cols.map(c=>`<th scope="col" aria-sort="${c.k===tsort.k?(tsort.dir<0?'descending':'ascending'):'none'}"><button type="button" data-k="${c.k}">${c.label}</button></th>`).join('')}</tr></thead><tbody>${rows.map(m=>`<tr class="${m.arm}">${cols.map(c=>c.cell(m)).join('')}</tr>`).join('')}</tbody>`;
  for(const b of $('ten').querySelectorAll('thead button'))b.addEventListener('click',()=>{const k=b.dataset.k;tsort={k,dir:tsort.k===k?-tsort.dir:(['name','group','input','cost_equiv_usd','wall_seconds','axe_serious','l2_runtime_errors'].includes(k)?1:-1)};table();$('ten').querySelector(`[data-k="${k}"]`).focus()});
 }
 
@@ -102,17 +102,33 @@ function tabs(){
  group('high');
 }
 
-// GPT-6.3 Astra against GPT-6.2 Astra, per brief.
-function astra(){
- const a3=data.models.find(m=>m.model==='gpt-6.3-astra'),a2=data.models.find(m=>m.model==='gpt-6.2-astra');
+// A newer model against an older one, per brief: each build a small dot, each brief average a large one. Ungraded builds have no dot.
+function pair(a3,a2,v3,v2){
  const x=v=>((v-.5)/.5*100).toFixed(2);
- $('astra-chart').innerHTML=`<div class="akey"><span><i class="ak new"></i>GPT-6.3 Astra</span><span><i class="ak old"></i>GPT-6.2 Astra</span></div>`+['A','B','C'].map(p=>{
-  const r3=a3.runs.filter(r=>r.prompt===p&&r.valid),r2=a2.runs.filter(r=>r.prompt===p&&r.valid),m3=a3.byPrompt[p],m2=a2.byPrompt[p];
+ return `<div class="akey"><span><i class="ak new"></i>${esc(a3.name)}</span><span><i class="ak old"></i>${esc(a2.name)}</span></div>`+['A','B','C'].map(p=>{
+  const r3=a3.runs.filter(r=>r.prompt===p&&r.valid&&r.l3_func!=null),r2=a2.runs.filter(r=>r.prompt===p&&r.valid),m3=a3.byPrompt[p],m2=a2.byPrompt[p];
   const diff=(m3.l3_func-m2.l3_func)*100;
   return `<div class="arow"><h3>${briefs[p]}</h3><div class="dumb"><span class="span" style="left:${x(Math.min(m3.l3_func,m2.l3_func))}%;width:${Math.abs(x(m3.l3_func)-x(m2.l3_func)).toFixed(2)}%"></span>${r2.map(r=>`<i class="run old" style="left:${x(r.l3_func)}%"></i>`).join('')}${r3.map(r=>`<i class="run new" style="left:${x(r.l3_func)}%"></i>`).join('')}<i class="avg old" style="left:${x(m2.l3_func)}%"></i><i class="avg new" style="left:${x(m3.l3_func)}%"></i></div>
-  <dl><div><dt>Functional, 6.3 / 6.2</dt><dd>${pct(m3.l3_func)} / ${pct(m2.l3_func)}</dd></div><div><dt>Difference</dt><dd>${diff>=0?'+':'−'}${cut(Math.abs(diff),1)} points</dd></div><div><dt>Cost per run</dt><dd>${usd(m3.cost_equiv_usd)} / ${usd(m2.cost_equiv_usd)}</dd></div><div><dt>Time per run</dt><dd>${mins(m3.wall_seconds)} / ${mins(m2.wall_seconds)}</dd></div></dl><p class="sr">${r3.length} GPT-6.3 Astra builds scored ${r3.map(r=>pct(r.l3_func)).join(', ')}. ${r2.length} GPT-6.2 Astra builds scored ${r2.map(r=>pct(r.l3_func)).join(', ')}.</p></div>`}).join('')+`<p class="axisnote">Scale from 50% to 100%.</p>`;
+  <dl><div><dt>Functional, ${v3} / ${v2}</dt><dd>${pct(m3.l3_func)} / ${pct(m2.l3_func)}</dd></div><div><dt>Difference</dt><dd>${diff>=0?'+':'−'}${cut(Math.abs(diff),1)} points</dd></div><div><dt>Cost per run</dt><dd>${usd(m3.cost_equiv_usd)} / ${usd(m2.cost_equiv_usd)}</dd></div><div><dt>Time per run</dt><dd>${mins(m3.wall_seconds)} / ${mins(m2.wall_seconds)}</dd></div></dl><p class="sr">${r3.length} ${esc(a3.name)} builds scored ${r3.map(r=>pct(r.l3_func)).join(', ')}. ${r2.length} ${esc(a2.name)} builds scored ${r2.map(r=>pct(r.l3_func)).join(', ')}.</p></div>`}).join('')+`<p class="axisnote">Scale from 50% to 100%.</p>`;
+}
+const find=id=>data.models.find(m=>m.model===id);
+
+// GPT-6.3 Astra against GPT-6.2 Astra, per brief.
+function astra(){
+ const a3=find('gpt-6.3-astra'),a2=find('gpt-6.2-astra');
+ $('astra-chart').innerHTML=pair(a3,a2,'6.3','6.2');
  const lowRun=Math.min(...a3.runs.map(r=>r.l3_func));
  $('astra-note').textContent=`Averaged over the three briefs, GPT-6.3 Astra scored ${pct(a3.l3_func)} against ${pct(a2.l3_func)}, with ${cut(a3.axe_serious,2)} against ${cut(a2.axe_serious,2)} serious accessibility issues per run, at ${usd(a3.cost_equiv_usd)} against ${usd(a2.cost_equiv_usd)} a run. It was ahead on two briefs and behind on one, and its lowest single build scored ${pct(lowRun)}. The gap is small next to the spread between replicates. GPT-6.2 Astra has one excluded build on the script explorer.`;
+}
+
+// Claude Opus 5.6 and Sonnet 5.6 against Opus 5.5 and Sonnet 5.5, per brief.
+function claude56(){
+ const o6=find('claude-opus-5-6'),o5=find('claude-opus-5-5'),s6=find('claude-sonnet-5-6'),s5=find('claude-sonnet-5-5');
+ $('opus-chart').innerHTML=pair(o6,o5,'5.6','5.5');
+ $('sonnet-chart').innerHTML=pair(s6,s5,'5.6','5.5');
+ const low=Math.min(...s6.runs.filter(r=>r.l3_func!=null).map(r=>r.l3_func));
+ $('opus-note').textContent=`Averaged over the three briefs, Claude Opus 5.6 scored ${pct(o6.l3_func)} against ${pct(o5.l3_func)} for Opus 5.5, with ${cut(o6.axe_serious,2)} against ${cut(o5.axe_serious,2)} serious accessibility issues per run, at ${usd(o6.cost_equiv_usd)} against ${usd(o5.cost_equiv_usd)} a run and ${mins(o6.wall_seconds)} against ${mins(o5.wall_seconds)}. Same list price. The gap in score sits inside the spread between replicates. One festival timeline attempt stopped at the 45 minute cap, so that brief averages two builds.`;
+ $('sonnet-note').textContent=`Claude Sonnet 5.6 scored ${pct(s6.l3_func)} on its seven graded builds, against ${pct(s5.l3_func)} for Sonnet 5.5, at ${usd(s6.cost_equiv_usd)} against ${usd(s5.cost_equiv_usd)} a run and ${mins(s6.wall_seconds)} against ${mins(s5.wall_seconds)}. One valid script explorer build could not be graded, because its Content Security Policy blocked the grader's accessibility script, and the grader was not changed. Counting that build as zero would give ${pct(s6.l3_zero)}. One festival timeline attempt stopped on a permission denial. Its weakest brief was transit and climate, where one build scored ${pct(low)}.`;
 }
 
 // Gemini Helium against the other Antigravity models, per brief. Averages only, with no cost per brief, since none is published.
@@ -133,9 +149,9 @@ try{
  data=await load();
  seg('race','data-sort',k=>sortKey=k);seg('race','data-brief',b=>brief=b);
  // One task per chart, so no single task blocks input for long.
- for(const f of [()=>lanes(false),table,scatter,tabs,astra,helium,reveal]){f();await new Promise(r=>setTimeout(r))}
+ for(const f of [()=>lanes(false),table,scatter,tabs,astra,claude56,helium,reveal]){f();await new Promise(r=>setTimeout(r))}
  let rw=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-rw)>40){rw=innerWidth;scatter()}});
 }catch(e){
- for(const id of ['lanes','ten','group-panel','astra-chart','helium-chart'])$(id).innerHTML='';
+ for(const id of ['lanes','ten','group-panel','astra-chart','opus-chart','sonnet-chart','helium-chart'])$(id).innerHTML='';
  $('race-note').textContent='The results could not load. Reload the page, or open the per-build numbers file linked under How it was run.';
 }

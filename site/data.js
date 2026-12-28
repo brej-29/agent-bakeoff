@@ -24,10 +24,14 @@ export async function load(){
   const s=m.summary;
   if(s){const pick=o=>Object.fromEntries(metrics.map(k=>[k,o[k]??null]));return {...m,input:m.list_price.input,output:m.list_price.output,tried:s.attempted,valid:s.valid,runs:[],attempts:['A','B','C'].flatMap(prompt=>[1,2,3].map(block=>({prompt,block,valid:true}))),byPrompt:Object.fromEntries(Object.entries(s.prompts).map(([p,v])=>[p,pick(v)])),...pick(s)}}
   const all=runs.filter(r=>r.model===m.model),ok=all.filter(r=>r.valid);
-  const byPrompt=Object.fromEntries('ABC'.split('').map(p=>[p,Object.fromEntries(metrics.map(k=>{const v=ok.filter(r=>r.prompt===p).map(r=>r[k]);return [k,v.length?mean(v):null]}))]));
+  // A valid run the grader could not score (ungraded) has no scores: each metric averages the runs that have it.
+  const byPrompt=Object.fromEntries('ABC'.split('').map(p=>[p,Object.fromEntries(metrics.map(k=>{const v=ok.filter(r=>r.prompt===p&&r[k]!=null).map(r=>r[k]);return [k,v.length?mean(v):null]}))]));
   const pooled=Object.fromEntries(metrics.map(k=>[k,mean('ABC'.split('').map(p=>byPrompt[p][k]))]));
+  const ungraded=ok.filter(r=>r.ungraded).length;
+  // The same functional score with each ungraded run counted as zero, shown beside the headline.
+  const l3_zero=ungraded?mean('ABC'.split('').map(p=>mean(ok.filter(r=>r.prompt===p).map(r=>r.l3_func??0)))):null;
   const rate=pricing.models[m.model];
-  return {...m,input:rate.input,output:rate.output,tried:all.length,valid:ok.length,runs:all,attempts:all,byPrompt,...pooled};
+  return {...m,input:rate.input,output:rate.output,tried:all.length,valid:ok.length,ungraded,l3_zero,runs:all,attempts:all,byPrompt,...pooled};
  });
  const groups={high:{end:tierEnd['High group'],sec:tierSec['High group']},mid:{end:midEnd['All blocks'],sec:midSec['All blocks']},low:{end:tierEnd['Low group'],sec:tierSec['Low group']}};
  return {models:list,groups,asOf:pricing.tiers_added_as_of};

@@ -123,7 +123,7 @@ header.rail{position:fixed;inset:0 auto 0 0;width:var(--railw);z-index:20;displa
 .finds ol{list-style:none;padding:0;margin-top:clamp(26px,4vw,48px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(22px,3vw,44px)}
 .finds li{border-top:2px solid var(--fg);padding-top:14px;display:grid;gap:14px;align-content:start}
 .fig{display:block;font:900 clamp(3.4rem,7.6vw,7.4rem)/.86 var(--face);font-stretch:125%;letter-spacing:-.03em}
-.finds li:nth-child(1) .fig{color:var(--c-codex)}.finds li:nth-child(2) .fig{color:var(--c-claude)}.finds li:nth-child(3) .fig{color:var(--c-agy)}
+.finds li:nth-child(1) .fig{color:var(--c-codex)}.finds li:nth-child(2) .fig{color:var(--c-claude)}.finds li:nth-child(3) .fig{color:var(--c-agy)}.finds li:nth-child(4) .fig{color:var(--c-claude)}
 .finds h3{font:750 1.22rem/1.2 var(--face);margin-bottom:6px}
 .finds p{max-width:44ch}
 .finds li>div{container-type:inline-size}
@@ -191,6 +191,7 @@ header.rail{position:fixed;inset:0 auto 0 0;width:var(--railw);z-index:20;displa
 .stats div{padding:10px 0;border-bottom:1px solid var(--line)}
 .stats dt{font-size:.8rem;font-weight:600;color:var(--muted)}
 .stats dd{font:750 1.3rem/1.2 var(--face)}
+.stats dd small,.ten td small{display:block;font:500 .8rem/1.3 var(--face);color:var(--muted);white-space:normal;max-width:22ch}
 .sheet-note{background:var(--mark);color:#111414;padding:10px 14px;font-weight:650}
 .big{display:grid;gap:8px}
 .big img{display:block;width:100%;height:auto;border:2px solid var(--fg);background:#fff}
@@ -558,7 +559,8 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(
 .agy .dots .b{transform:rotate(45deg) scale(.86)}
 .dots .b::after{content:"";position:absolute;inset:2px;border-radius:inherit;background:var(--c);transform:scale(var(--s));transform-origin:center}
 .dots .b.x{min-height:0;padding:0;border-style:dashed;border-color:var(--muted);opacity:.8}
-.dots .b.x::after{display:none}
+.dots .b.x::after,.dots .b.u::after{display:none}
+.dots .b.u{border-style:dotted}
 .dots .b:nth-child(3n){margin-right:12px}
 .lanes.run .b::after{animation:fillin .45s var(--ease) calc(var(--t,0)*80ms) both}
 @keyframes fillin{from{transform:scale(0)}}
