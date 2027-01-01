@@ -39,7 +39,7 @@ jobs:
           cd _site && sha256sum --quiet -c ../SITE-SHA256SUMS
           test "$(find . -type f | wc -l)" = "$(wc -l < ../SITE-SHA256SUMS)"
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deployment
